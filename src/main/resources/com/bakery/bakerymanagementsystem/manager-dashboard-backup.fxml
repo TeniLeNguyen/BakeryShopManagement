@@ -1,0 +1,864 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root"
+            xmlns="http://javafx.com/javafx/27"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bakery.bakerymanagementsystem.ManagerDashboardController"
+            prefWidth="1280"
+            prefHeight="820"
+            styleClass="dashboard-root"
+            stylesheets="@manager-dashboard.css">
+
+    <!-- ====================================== -->
+    <!-- SIDEBAR -->
+    <!-- ====================================== -->
+
+    <left>
+        <VBox prefWidth="235" styleClass="sidebar" spacing="0">
+            <padding>
+                <Insets top="30" right="20" bottom="25" left="20"/>
+            </padding>
+
+            <children>
+
+                <VBox spacing="5" styleClass="sidebar-brand">
+                    <Label text="L V T" styleClass="sidebar-monogram"/>
+                    <Label text="MAISON" styleClass="sidebar-brand-name"/>
+                    <Label text="ARTISAN PÂTISSERIE" styleClass="sidebar-subtitle"/>
+                </VBox>
+
+                <Separator styleClass="sidebar-separator"/>
+
+                <Label text="MAIN MENU" styleClass="menu-heading"/>
+
+                <Button fx:id="dashboardButton"
+                        text="   ◈   Dashboard"
+                        maxWidth="Infinity"
+                        onAction="#showDashboard"
+                        styleClass="nav-item, nav-active"/>
+
+                <Button fx:id="productsButton"
+                        text="   ▧   Products"
+                        maxWidth="Infinity"
+                        onAction="#showProducts"
+                        styleClass="nav-item"/>
+
+                <Button text="   ◫   Orders"
+                        maxWidth="Infinity"
+                        styleClass="nav-item"/>
+
+                <Button text="   ♙   Employees"
+                        maxWidth="Infinity"
+                        styleClass="nav-item"/>
+
+                <Button text="   ◉   Inventory"
+                        maxWidth="Infinity"
+                        styleClass="nav-item"/>
+
+                <Button text="   ▤   Customers"
+                        maxWidth="Infinity"
+                        styleClass="nav-item"/>
+
+                <Separator styleClass="sidebar-separator"/>
+
+                <Label text="ANALYTICS" styleClass="menu-heading"/>
+
+                <Button text="   ◷   Revenue"
+                        maxWidth="Infinity"
+                        styleClass="nav-item"/>
+
+                <Button text="   ▥   Reports"
+                        maxWidth="Infinity"
+                        styleClass="nav-item"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <VBox styleClass="sidebar-footer" spacing="5">
+                    <Label text="LVT MAISON" styleClass="footer-brand"/>
+                    <Label text="Where sweetness meets elegance."
+                           styleClass="footer-caption"
+                           wrapText="true"/>
+                </VBox>
+
+            </children>
+        </VBox>
+    </left>
+
+    <!-- ====================================== -->
+    <!-- MAIN PAGE CONTAINER -->
+    <!-- ====================================== -->
+
+    <center>
+        <StackPane fx:id="pageContainer"
+                   styleClass="page-container">
+
+            <!-- ================================== -->
+            <!-- PAGE 1: DASHBOARD -->
+            <!-- ================================== -->
+
+            <VBox fx:id="dashboardPage"
+                  styleClass="main-content"
+                  spacing="25">
+
+                <padding>
+                    <Insets top="32" right="38" bottom="30" left="38"/>
+                </padding>
+
+                <children>
+
+                    <!-- HEADER -->
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+
+                        <VBox spacing="5">
+                            <Label text="Dashboard"
+                                   styleClass="page-title"/>
+
+                            <Label text="Welcome back. Here's what's happening today."
+                                   styleClass="page-subtitle"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <VBox alignment="CENTER_RIGHT" spacing="4">
+                            <Label text="STORE MANAGER"
+                                   styleClass="profile-role"/>
+
+                            <Label text="LVT Maison"
+                                   styleClass="profile-name"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Separator styleClass="content-separator"/>
+
+                    <!-- OVERVIEW -->
+                    <VBox spacing="5">
+                        <Label text="OVERVIEW"
+                               styleClass="section-eyebrow"/>
+
+                        <Label text="Your bakery at a glance"
+                               styleClass="section-title"/>
+                    </VBox>
+
+                    <!-- STATISTICS -->
+                    <HBox spacing="17">
+
+                        <VBox HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="TOTAL REVENUE"
+                                   styleClass="stat-label"/>
+
+                            <Label text="₫24,850,000"
+                                   styleClass="stat-value"/>
+
+                            <Label text="+12.8% from last month"
+                                   styleClass="stat-positive"/>
+                        </VBox>
+
+                        <VBox HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="TOTAL ORDERS"
+                                   styleClass="stat-label"/>
+
+                            <Label text="486"
+                                   styleClass="stat-value"/>
+
+                            <Label text="+8.4% from last month"
+                                   styleClass="stat-positive"/>
+                        </VBox>
+
+                        <VBox HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="PRODUCTS"
+                                   styleClass="stat-label"/>
+
+                            <Label text="33"
+                                   styleClass="stat-value"/>
+
+                            <Label text="Across 7 product bases"
+                                   styleClass="stat-neutral"/>
+                        </VBox>
+
+                        <VBox HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="CUSTOMERS"
+                                   styleClass="stat-label"/>
+
+                            <Label text="1,284"
+                                   styleClass="stat-value"/>
+
+                            <Label text="+15.2% from last month"
+                                   styleClass="stat-positive"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- REVENUE AND BEST SELLERS -->
+                    <HBox spacing="18">
+
+                        <VBox HBox.hgrow="ALWAYS"
+                              styleClass="content-card"
+                              spacing="18">
+
+                            <children>
+
+                                <VBox spacing="5">
+                                    <Label text="REVENUE OVERVIEW"
+                                           styleClass="card-eyebrow"/>
+
+                                    <Label text="Weekly performance"
+                                           styleClass="card-title"/>
+                                </VBox>
+
+                                <HBox alignment="BOTTOM_CENTER"
+                                      spacing="18"
+                                      prefHeight="155">
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="65"
+                                                styleClass="chart-bar"/>
+                                        <Label text="MON"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="95"
+                                                styleClass="chart-bar"/>
+                                        <Label text="TUE"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="75"
+                                                styleClass="chart-bar"/>
+                                        <Label text="WED"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="125"
+                                                styleClass="chart-bar"/>
+                                        <Label text="THU"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="100"
+                                                styleClass="chart-bar"/>
+                                        <Label text="FRI"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="145"
+                                                styleClass="chart-bar-highlight"/>
+                                        <Label text="SAT"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                    <VBox alignment="BOTTOM_CENTER" spacing="8">
+                                        <Region prefWidth="35"
+                                                prefHeight="115"
+                                                styleClass="chart-bar"/>
+                                        <Label text="SUN"
+                                               styleClass="chart-label"/>
+                                    </VBox>
+
+                                </HBox>
+
+                            </children>
+                        </VBox>
+
+                        <!-- BEST SELLERS -->
+                        <VBox prefWidth="260"
+                              styleClass="content-card"
+                              spacing="15">
+
+                            <Label text="BEST SELLERS"
+                                   styleClass="card-eyebrow"/>
+
+                            <Label text="Customer favourites"
+                                   styleClass="card-title"/>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="01   Croissant"
+                                       styleClass="product-rank"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="128 sold"
+                                       styleClass="product-quantity"/>
+                            </HBox>
+
+                            <Separator styleClass="content-separator"/>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="02   Macarons"
+                                       styleClass="product-rank"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="96 sold"
+                                       styleClass="product-quantity"/>
+                            </HBox>
+
+                            <Separator styleClass="content-separator"/>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="03   Fruit Tart"
+                                       styleClass="product-rank"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="82 sold"
+                                       styleClass="product-quantity"/>
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- RECENT ORDERS -->
+                    <VBox styleClass="content-card" spacing="15">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <VBox spacing="5">
+                                <Label text="RECENT ORDERS"
+                                       styleClass="card-eyebrow"/>
+
+                                <Label text="Latest transactions"
+                                       styleClass="card-title"/>
+                            </VBox>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button text="View all"
+                                    styleClass="view-all-button"/>
+                        </HBox>
+
+                        <Separator styleClass="content-separator"/>
+
+                        <HBox styleClass="table-header">
+                            <Label text="ORDER ID" HBox.hgrow="ALWAYS"/>
+                            <Label text="CUSTOMER" HBox.hgrow="ALWAYS"/>
+                            <Label text="PRODUCT" HBox.hgrow="ALWAYS"/>
+                            <Label text="AMOUNT" HBox.hgrow="ALWAYS"/>
+                            <Label text="STATUS" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox styleClass="table-row">
+                            <Label text="#LVT001" HBox.hgrow="ALWAYS"/>
+                            <Label text="Nguyen An" HBox.hgrow="ALWAYS"/>
+                            <Label text="Croissant Set" HBox.hgrow="ALWAYS"/>
+                            <Label text="₫250,000" HBox.hgrow="ALWAYS"/>
+                            <Label text="Completed"
+                                   styleClass="status-completed"
+                                   HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox styleClass="table-row">
+                            <Label text="#LVT002" HBox.hgrow="ALWAYS"/>
+                            <Label text="Tran Minh" HBox.hgrow="ALWAYS"/>
+                            <Label text="Macaron Box" HBox.hgrow="ALWAYS"/>
+                            <Label text="₫180,000" HBox.hgrow="ALWAYS"/>
+                            <Label text="Pending"
+                                   styleClass="status-pending"
+                                   HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox styleClass="table-row">
+                            <Label text="#LVT003" HBox.hgrow="ALWAYS"/>
+                            <Label text="Le Thu" HBox.hgrow="ALWAYS"/>
+                            <Label text="Fruit Tart" HBox.hgrow="ALWAYS"/>
+                            <Label text="₫320,000" HBox.hgrow="ALWAYS"/>
+                            <Label text="Completed"
+                                   styleClass="status-completed"
+                                   HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                    </VBox>
+
+                </children>
+            </VBox>
+
+            <!-- ================================== -->
+            <!-- PAGE 2: PRODUCTS -->
+            <!-- ================================== -->
+
+            <ScrollPane fx:id="productsPage"
+                        fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        visible="false"
+                        managed="false"
+                        styleClass="products-scroll">
+
+                <content>
+                    <VBox styleClass="products-content"
+                          spacing="22">
+
+                        <padding>
+                            <Insets top="32" right="38" bottom="35" left="38"/>
+                        </padding>
+
+                        <children>
+
+                            <!-- PRODUCTS HEADER -->
+                            <HBox alignment="CENTER_LEFT" spacing="15">
+
+                                <VBox spacing="5">
+                                    <Label text="Our Collection"
+                                           styleClass="page-title"/>
+
+                                    <Label text="The LVT Maison signature product collection."
+                                           styleClass="page-subtitle"/>
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <VBox alignment="CENTER_RIGHT" spacing="4">
+                                    <Label text="PRODUCT CATALOGUE"
+                                           styleClass="profile-role"/>
+
+                                    <Label text="33 varieties · 7 bases"
+                                           styleClass="profile-name"/>
+                                </VBox>
+
+                            </HBox>
+
+                            <Separator styleClass="content-separator"/>
+
+                            <!-- COLLECTION HEADER AND SEARCH -->
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+
+                                <VBox spacing="4">
+                                    <Label text="THE COLLECTION"
+                                           styleClass="section-eyebrow"/>
+
+                                    <Label text="Explore our creations"
+                                           styleClass="section-title"/>
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <TextField fx:id="productSearch"
+                                           promptText="Search by name, code or flavour..."
+                                           styleClass="product-search"/>
+
+                            </HBox>
+
+                            <!-- PRODUCT GRID -->
+                            <FlowPane fx:id="productGrid"
+                                      hgap="18"
+                                      vgap="18"
+                                      prefWrapLength="920"
+                                      alignment="TOP_LEFT"
+                                      styleClass="product-grid">
+
+                                <!-- B01 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB01Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B01-vanilla-strawberry-sponge.jpeg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B01" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="6 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Sponge Cake Base"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Vanilla · Chocolate · Matcha · Strawberry · Coffee · Orange"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 3 pts each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <!-- B02 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB02Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B02-blueberry-cheesecake.jpg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B02" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="5 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Cheesecake Base"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Classic · Blueberry · Matcha · Oreo · Strawberry"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 3 pts each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <!-- B03 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB03Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B03-butter-croissant.jpg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B03" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="5 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Croissant Dough"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Butter · Almond · Chocolate · Cheese · Matcha"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 2 pts each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <!-- B04 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB04Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B04-plain-milk-bread.jpg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B04" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="5 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Milk Bread Dough"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Plain · Cheese · Red Bean · Coconut · Raisin"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 1 pt each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <!-- B05 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB05Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B05-chocolate-chip-cookie.jpg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B05" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="4 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Cookie Dough"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Chocolate Chip · Oatmeal Raisin · Matcha White Choc · Double Chocolate"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 1 pt each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <!-- B06 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB06Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B06-blueberry-muffin.jpg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B06" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="4 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Muffin Batter"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Blueberry · Chocolate Chip · Banana · Lemon"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 2 pts each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <!-- B07 -->
+                                <VBox prefWidth="285"
+                                      styleClass="product-category-card"
+                                      spacing="10"
+                                      onMouseClicked="#showB07Details">
+
+                                    <ImageView fitWidth="261"
+                                               fitHeight="150"
+                                               preserveRatio="false"
+                                               smooth="true">
+                                        <image>
+                                            <Image url="@images/B07-chocolate-ganache-tart.jpeg"/>
+                                        </image>
+                                    </ImageView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="B07" styleClass="product-code"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="4 FLAVOURS" styleClass="product-count"/>
+                                    </HBox>
+
+                                    <Label text="Sweet Tart Shell"
+                                           styleClass="product-card-title"/>
+
+                                    <Label text="Egg Custard · Lemon Curd · Strawberry Cream · Chocolate Ganache"
+                                           wrapText="true"
+                                           styleClass="product-variants"/>
+
+                                    <Label text="Same base · Bonus 2 pts each"
+                                           styleClass="product-bonus"/>
+                                </VBox>
+
+                                <Label fx:id="noResultsMessage"
+                                       text="No products found. Try another keyword."
+                                       visible="false"
+                                       managed="false"
+                                       wrapText="true"
+                                       styleClass="product-empty-state"/>
+
+                            </FlowPane>
+
+                        </children>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <!-- ================================== -->
+            <!-- PAGE 3: PRODUCT DETAILS -->
+            <!-- ================================== -->
+
+            <ScrollPane fx:id="detailPage"
+                        fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        visible="false"
+                        managed="false"
+                        styleClass="detail-scroll">
+
+                <content>
+                    <VBox styleClass="detail-content"
+                          spacing="24">
+
+                        <padding>
+                            <Insets top="30" right="38" bottom="40" left="38"/>
+                        </padding>
+
+                        <children>
+
+                            <!-- BACK BUTTON -->
+                            <HBox alignment="CENTER_LEFT" spacing="12"
+                                  styleClass="detail-toolbar">
+
+                                <Button text="←   ALL PRODUCTS"
+                                        onAction="#showProducts"
+                                        styleClass="detail-back-button"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="PRODUCT MANAGEMENT"
+                                       styleClass="profile-role"/>
+                            </HBox>
+
+                            <Separator styleClass="content-separator"/>
+
+                            <!-- PRODUCT HEADING -->
+                            <VBox spacing="9" styleClass="detail-heading-block">
+
+                                <Label text="LVT MAISON  /  PRODUCT COLLECTION"
+                                       styleClass="detail-heading-eyebrow"/>
+
+                                <Label fx:id="detailCode"
+                                       text="B01"
+                                       styleClass="detail-code"/>
+
+                                <Label fx:id="detailName"
+                                       text="Sponge Cake Base"
+                                       styleClass="detail-title"/>
+
+                                <Label fx:id="detailDescription"
+                                       text="Product description"
+                                       wrapText="true"
+                                       styleClass="detail-description"/>
+
+                            </VBox>
+
+                            <!-- IMAGE AND PRODUCT INFORMATION -->
+                            <HBox spacing="25"
+                                  alignment="TOP_LEFT">
+
+                                <VBox HBox.hgrow="ALWAYS"
+                                      styleClass="detail-image-card">
+
+                                    <ImageView fx:id="detailImage"
+                                               fitWidth="520"
+                                               fitHeight="330"
+                                               preserveRatio="false"
+                                               smooth="true"
+                                               styleClass="detail-image"/>
+                                </VBox>
+
+                                <VBox prefWidth="260"
+                                      styleClass="detail-info-card"
+                                      spacing="18">
+
+                                    <VBox spacing="5">
+                                        <Label text="PRODUCT CODE"
+                                               styleClass="detail-info-label"/>
+
+                                        <Label fx:id="detailInfoCode"
+                                               text="B01"
+                                               styleClass="detail-info-value"/>
+                                    </VBox>
+
+                                    <Separator styleClass="content-separator"/>
+
+                                    <VBox spacing="5">
+                                        <Label text="AVAILABLE VARIETIES"
+                                               styleClass="detail-info-label"/>
+
+                                        <Label fx:id="detailCount"
+                                               text="6 varieties"
+                                               styleClass="detail-info-value"/>
+                                    </VBox>
+
+                                    <Separator styleClass="content-separator"/>
+
+                                    <VBox spacing="5">
+                                        <Label text="LOYALTY REWARD"
+                                               styleClass="detail-info-label"/>
+
+                                        <Label fx:id="detailBonus"
+                                               text="3 points"
+                                               styleClass="detail-bonus-value"/>
+
+                                        <Label text="Earned per variety"
+                                               styleClass="detail-description"/>
+                                    </VBox>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- VARIANTS -->
+                            <VBox styleClass="detail-variants-card"
+                                  spacing="17">
+
+                                <VBox spacing="6">
+                                    <Label text="THE COLLECTION"
+                                           styleClass="section-eyebrow"/>
+
+                                    <Label text="Discover the flavours"
+                                           styleClass="section-title"/>
+
+                                    <Label text="A signature selection, prepared with care by LVT Maison."
+                                           styleClass="detail-collection-subtitle"
+                                           wrapText="true"/>
+                                </VBox>
+
+                                <VBox fx:id="variantsContainer"
+                                      spacing="9"/>
+
+                            </VBox>
+
+                        </children>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+        </StackPane>
+    </center>
+</BorderPane>

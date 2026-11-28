@@ -1,0 +1,137 @@
+/* LVT MAISON - VINTAGE FRENCH PATISSERIE / MODERN ONLINE STORE */
+.customer-root { -fx-background-color: #F5EBDD; -fx-font-family: "Arial"; -fx-font-size: 11px; }
+.announcement-bar { -fx-background-color: #B9C9D8; -fx-padding: 6px; }
+.announcement-text { -fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #4A2027; -fx-letter-spacing: 1.4px; }
+.topbar { -fx-background-color: #3A1118; }
+.brand-lockup { -fx-padding: 0 8px 0 0; -fx-cursor: hand; }
+.brand-lockup:hover .brand-monogram { -fx-text-fill: #D6B98F; }
+.brand-monogram { -fx-font-family: "Georgia"; -fx-font-size: 34px; -fx-text-fill: #F7EBDD; }
+.brand-caption { -fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #D6B98F; -fx-letter-spacing: 1.2px; }
+.top-link { -fx-background-color: transparent; -fx-text-fill: #F8EEE2; -fx-font-size: 9px; -fx-font-weight: bold; -fx-padding: 10px 8px; -fx-cursor: hand; }
+.top-link:hover { -fx-text-fill: #B9C9D8; }
+.bag-indicator { -fx-border-color: #B99A6B; -fx-border-width: 1px; -fx-padding: 6px 14px; -fx-min-width: 70px; }
+.bag-caption { -fx-font-size: 7px; -fx-text-fill: #DCC5A5; }
+.bag-count { -fx-font-family: "Georgia"; -fx-font-size: 18px; -fx-text-fill: #FFF8EE; }
+.hero-strip { -fx-background-color: #4A2027; -fx-border-color: #B99A6B; -fx-border-width: 0 0 1px 0; }
+.hero-eyebrow, .section-eyebrow { -fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #B99A6B; -fx-letter-spacing: 1.5px; }
+.hero-title { -fx-font-family: "Georgia"; -fx-font-size: 31px; -fx-text-fill: #FFF8EE; }
+.hero-description { -fx-font-family: "Georgia"; -fx-font-size: 12px; -fx-text-fill: #E8D8C7; }
+.hero-button { -fx-background-color: #B9C9D8; -fx-text-fill: #3A1118; -fx-font-size: 8px; -fx-font-weight: bold; -fx-padding: 10px 16px; -fx-background-radius: 2px; -fx-cursor: hand; }
+.hero-button:hover { -fx-background-color: #D7E0E8; }
+.hero-seal { -fx-border-color: #C6A878; -fx-border-width: 1.2px; -fx-border-radius: 100px; -fx-background-radius: 100px; -fx-min-width: 145px; -fx-min-height: 145px; -fx-max-width: 145px; -fx-max-height: 145px; -fx-background-color: #F5EBDD; }
+.seal-monogram { -fx-font-family: "Georgia"; -fx-font-size: 33px; -fx-text-fill: #3A1118; }
+.seal-caption { -fx-font-size: 8px; -fx-text-fill: #765C46; -fx-letter-spacing: 2px; }
+.seal-rule { -fx-max-width: 58px; -fx-background-color: #B99A6B; }
+.seal-small { -fx-font-size: 7px; -fx-text-fill: #8B7254; -fx-text-alignment: center; -fx-alignment: center; }
+.service-ribbon { -fx-background-color: #B9C9D8; -fx-padding: 9px; }
+.service-text { -fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #4A2027; -fx-letter-spacing: 1px; }
+.main-content { -fx-background-color: #F5EBDD; }
+.home-banner-frame { -fx-background-color: #3A1118; -fx-pref-height: 360px; -fx-min-height: 250px; -fx-max-height: 440px; -fx-border-color: #B99A6B; -fx-border-width: 0 0 1px 0; }
+.home-banner-fallback { -fx-font-family: "Georgia"; -fx-font-size: 25px; -fx-text-fill: #3A1118; }
+.category-panel, .cart-panel { -fx-background-color: #FFFAF3; -fx-background-radius: 5px; -fx-border-color: #E5D4BF; -fx-border-radius: 5px; -fx-padding: 17px; }
+.category-heading, .cart-heading { -fx-font-family: "Georgia"; -fx-font-size: 24px; -fx-text-fill: #3A1118; }
+.gold-separator { -fx-background-color: #DCC7A9; }
+.category-button { -fx-background-color: transparent; -fx-text-fill: #624A3B; -fx-alignment: CENTER_LEFT; -fx-padding: 9px 8px; -fx-font-size: 10px; -fx-background-radius: 3px; -fx-cursor: hand; }
+.category-button:hover { -fx-background-color: #E8EEF2; -fx-text-fill: #3A1118; }
+.sidebar-note { -fx-background-color: #F1E4D4; -fx-padding: 12px; -fx-background-radius: 4px; }
+.note-heading { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 14px; -fx-text-fill: #7D3037; }
+.category-note { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 12px; -fx-text-fill: #8B7254; }
+.page-title { -fx-font-family: "Georgia"; -fx-font-size: 27px; -fx-text-fill: #3A1118; }
+.search-field { -fx-background-color: #FFFAF3; -fx-border-color: #DCC7A9; -fx-border-radius: 3px; -fx-background-radius: 3px; -fx-padding: 10px 12px; -fx-prompt-text-fill: #AA9987; -fx-font-size: 10px; }
+.search-field:focused { -fx-border-color: #8B5A52; }
+.product-scroll, .cart-scroll { -fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent; }
+.product-grid { -fx-padding: 2px 4px 14px 2px; }
+.product-card { -fx-background-color: #FFFCF7; -fx-background-radius: 5px; -fx-border-color: #E6D6C4; -fx-border-radius: 5px; -fx-padding: 9px; -fx-effect: dropshadow(gaussian, rgba(58,17,24,0.07), 9, 0, 0, 3); }
+.product-card:hover { -fx-border-color: #B99A6B; -fx-effect: dropshadow(gaussian, rgba(58,17,24,0.15), 13, 0, 0, 4); }
+.product-image-frame { -fx-background-color: #E9EEF1; -fx-background-radius: 3px; -fx-border-radius: 3px; }
+.placeholder-icon { -fx-font-family: "Georgia"; -fx-font-size: 32px; -fx-text-fill: #A88A65; }
+.placeholder-text { -fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #927D68; }
+.placeholder-code { -fx-font-size: 8px; -fx-text-fill: #B09B84; }
+.product-category { -fx-font-size: 7px; -fx-font-weight: bold; -fx-text-fill: #9A7551; -fx-letter-spacing: 1px; }
+.product-name { -fx-font-family: "Georgia"; -fx-font-size: 15px; -fx-text-fill: #493126; }
+.product-code { -fx-font-size: 8px; -fx-text-fill: #A69482; }
+.product-price { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3A1118; }
+.add-button { -fx-background-color: #3A1118; -fx-text-fill: #FFF8EE; -fx-font-size: 8px; -fx-font-weight: bold; -fx-padding: 9px; -fx-background-radius: 3px; -fx-cursor: hand; }
+.add-button:hover, .checkout-button:hover { -fx-background-color: #6A3038; }
+.empty-label { -fx-font-family: "Georgia"; -fx-font-size: 16px; -fx-text-fill: #8B7254; -fx-padding: 20px; }
+.cart-empty { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 13px; -fx-text-fill: #9A8876; -fx-padding: 12px 2px; }
+.cart-row { -fx-padding: 8px 0; -fx-border-color: transparent transparent #E9DCCB transparent; -fx-border-width: 0 0 1px 0; }
+.cart-item-name { -fx-font-size: 9px; -fx-text-fill: #493126; -fx-wrap-text: true; }
+.cart-item-price { -fx-font-size: 8px; -fx-text-fill: #927D68; }
+.quantity-button { -fx-background-color: #E8EEF2; -fx-text-fill: #3A1118; -fx-min-width: 23px; -fx-min-height: 23px; -fx-padding: 2px; -fx-background-radius: 3px; -fx-cursor: hand; }
+.subtotal-label { -fx-font-size: 10px; -fx-text-fill: #806B59; }
+.subtotal-value { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3A1118; }
+.checkout-button { -fx-background-color: #3A1118; -fx-text-fill: #FFF8EE; -fx-font-size: 8px; -fx-font-weight: bold; -fx-padding: 12px 7px; -fx-background-radius: 3px; -fx-cursor: hand; }
+.cart-footnote { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 10px; -fx-text-fill: #A18C76; -fx-alignment: CENTER; -fx-text-alignment: center; }
+.footer { -fx-background-color: #3A1118; }
+.footer-text { -fx-font-size: 8px; -fx-text-fill: #DCC5A5; -fx-letter-spacing: 1px; }
+
+/* Whole storefront scrolls vertically as one continuous page. */
+.customer-page-scroll { -fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent; }
+.customer-page-scroll > .viewport { -fx-background-color: transparent; }
+.customer-page-scroll > .scroll-bar:vertical { -fx-background-color: #F5EBDD; -fx-pref-width: 11px; }
+.customer-page-scroll > .scroll-bar:vertical .thumb { -fx-background-color: #B99A6B; -fx-background-radius: 8px; }
+
+/* Dedicated Collection page */
+.collection-page { -fx-background-color: #F5EBDD; }
+.collection-hero { -fx-background-color: #4A2027; -fx-border-color: #B99A6B; -fx-border-width: 0 0 1px 0; }
+.collection-title { -fx-font-family: "Georgia"; -fx-font-size: 39px; -fx-text-fill: #FFF8EE; }
+.collection-subtitle { -fx-font-family: "Georgia"; -fx-font-size: 14px; -fx-text-fill: #E8D8C7; }
+.collection-stamp { -fx-background-color: #F5EBDD; -fx-border-color: #B99A6B; -fx-border-width: 1.3px; -fx-background-radius: 100px; -fx-border-radius: 100px; -fx-min-width: 112px; -fx-min-height: 112px; -fx-max-width: 112px; -fx-max-height: 112px; }
+.stamp-number { -fx-font-family: "Georgia"; -fx-font-size: 35px; -fx-text-fill: #3A1118; }
+.stamp-caption { -fx-font-size: 7px; -fx-font-weight: bold; -fx-text-fill: #8B7254; -fx-text-alignment: center; -fx-alignment: center; }
+.collection-intro { -fx-padding: 16px 32px 8px 32px; }
+.collection-count { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 12px; -fx-text-fill: #8B7254; }
+
+
+/* Compact horizontal image carousel for the seven pastry categories */
+.collection-content { -fx-padding: 12px 30px 24px 30px; -fx-background-color: #F5EBDD; }
+.category-carousel-section { -fx-background-color: #F5EBDD; }
+.category-slider-scroll { -fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent; -fx-pref-height: 132px; }
+.category-slider-scroll > .viewport { -fx-background-color: transparent; }
+.category-slider-scroll > .scroll-bar:horizontal { -fx-background-color: transparent; -fx-pref-height: 7px; }
+.category-slider-scroll > .scroll-bar:horizontal .thumb { -fx-background-color: #B99A6B; -fx-background-radius: 8px; }
+.category-slider { -fx-padding: 3px 2px 8px 2px; }
+.category-tile { -fx-background-color: #FFFAF3; -fx-padding: 6px; -fx-background-radius: 4px; -fx-border-color: #E5D4BF; -fx-border-radius: 4px; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(58,17,24,0.06), 6, 0, 0, 2); }
+.category-tile:hover { -fx-border-color: #B99A6B; -fx-background-color: #FFFDF9; }
+.category-tile-photo { -fx-background-color: #E9EEF1; -fx-background-radius: 2px; -fx-clip: true; }
+.category-tile-name { -fx-font-family: "Georgia"; -fx-font-size: 13px; -fx-text-fill: #3A1118; }
+.category-tile-note { -fx-font-size: 6.5px; -fx-font-weight: bold; -fx-text-fill: #A1845F; -fx-letter-spacing: 0.8px; }
+.category-tile-fallback { -fx-font-family: "Georgia"; -fx-font-size: 10px; -fx-text-fill: #8B7254; }
+.carousel-hint { -fx-font-size: 7px; -fx-font-weight: bold; -fx-text-fill: #9A8062; -fx-letter-spacing: 1px; }
+.collection-lower-content { -fx-background-color: #F5EBDD; }
+
+
+/* Transparent welcome poster layered over the live Home page. */
+.customer-scene { -fx-background-color: #F5EBDD; }
+.welcome-overlay { -fx-alignment: CENTER; -fx-background-color: transparent; -fx-padding: 18px; }
+.welcome-card { -fx-alignment: CENTER; -fx-background-color: transparent; -fx-border-color: transparent; -fx-border-width: 0; -fx-padding: 8px; }
+.poster-placeholder-title { -fx-font-family: "Georgia"; -fx-font-size: 26px; -fx-text-fill: #3A1118; }
+.welcome-enter-button { -fx-background-color: #3A1118; -fx-text-fill: #FFF8EE; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 13px 30px; -fx-background-radius: 2px; -fx-border-color: #B99A6B; -fx-border-width: 1px; -fx-cursor: hand; }
+.welcome-enter-button:hover { -fx-background-color: #6A3038; }
+
+/* Customer navigation dialogs */
+.maison-dialog {
+    -fx-background-color: #F5EBDD;
+    -fx-border-color: #B99A6B;
+    -fx-border-width: 1px;
+}
+.maison-dialog > .header-panel {
+    -fx-background-color: #3A1118;
+}
+.maison-dialog > .header-panel .label {
+    -fx-text-fill: #FFF8EE;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 20px;
+}
+.maison-dialog .content.label {
+    -fx-text-fill: #493126;
+    -fx-font-family: "Arial";
+    -fx-font-size: 12px;
+}
+.maison-dialog .button {
+    -fx-background-color: #3A1118;
+    -fx-text-fill: #FFF8EE;
+    -fx-background-radius: 3px;
+    -fx-padding: 8px 18px;
+}

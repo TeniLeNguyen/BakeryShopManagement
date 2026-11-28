@@ -1,0 +1,2058 @@
+/* =========================================================
+   LVT MAISON â€” COMPLETE JAVA FX STYLESHEET
+   Palette: chocolate brown, warm ivory, champagne beige
+   ========================================================= */
+
+/* ---------- GLOBAL / ROOT ---------- */
+
+.dashboard-root {
+    -fx-background-color: #F4EBDD;
+    -fx-font-family: "Avenir Next";
+}
+
+.page-container,
+.main-content,
+.products-content,
+.detail-content {
+    -fx-background-color: #F4EBDD;
+}
+
+.page-container {
+    -fx-padding: 0;
+}
+
+.scroll-pane,
+.products-scroll,
+.detail-scroll,
+.dashboard-scroll {
+    -fx-background-color: #F4EBDD;
+    -fx-background: #F4EBDD;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport,
+.products-scroll > .viewport,
+.detail-scroll > .viewport,
+.dashboard-scroll > .viewport {
+    -fx-background-color: #F4EBDD;
+}
+
+.scroll-pane > .scroll-bar:vertical,
+.products-scroll > .scroll-bar:vertical,
+.detail-scroll > .scroll-bar:vertical,
+.dashboard-scroll > .scroll-bar:vertical {
+    -fx-background-color: #F4EBDD;
+    -fx-pref-width: 10px;
+}
+
+.scroll-pane > .scroll-bar:vertical > .thumb,
+.products-scroll > .scroll-bar:vertical > .thumb,
+.detail-scroll > .scroll-bar:vertical > .thumb,
+.dashboard-scroll > .scroll-bar:vertical > .thumb {
+    -fx-background-color: #c9b49f;
+    -fx-background-radius: 8px;
+}
+
+.scroll-pane > .scroll-bar:vertical > .track,
+.products-scroll > .scroll-bar:vertical > .track,
+.detail-scroll > .scroll-bar:vertical > .track,
+.dashboard-scroll > .scroll-bar:vertical > .track {
+    -fx-background-color: #eee6dc;
+    -fx-background-radius: 8px;
+}
+
+/* ---------- SIDEBAR / BRAND ---------- */
+
+.sidebar {
+    -fx-background-color: #3B1319;
+    -fx-padding: 30px 20px 25px 20px;
+}
+
+.sidebar-brand {
+    -fx-padding: 0 0 12px 0;
+}
+
+.sidebar-monogram {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 39px;
+    -fx-text-fill: #f4e9d9;
+}
+
+.sidebar-brand-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 23px;
+    -fx-text-fill: #fff8ef;
+}
+
+.sidebar-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.sidebar-separator {
+    -fx-background-color: #7B694E;
+    -fx-padding: 0;
+    -fx-opacity: 0.8;
+}
+
+.sidebar-separator .line {
+    -fx-border-color: #7B694E;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.menu-heading {
+    -fx-padding: 16px 0 8px 2px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.sidebar-footer {
+    -fx-padding: 18px 0 0 0;
+}
+
+.footer-brand {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-text-fill: #ead8c4;
+}
+
+.footer-caption {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #c8b29e;
+}
+
+/* ---------- NAVIGATION BUTTONS ---------- */
+
+.nav-item {
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: transparent;
+    -fx-background-radius: 7px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 7px;
+    -fx-text-fill: #E9D8C2;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 13px;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: #5B3030;
+    -fx-text-fill: #fffaf4;
+}
+
+.nav-item:pressed {
+    -fx-background-color: #280B0F;
+}
+
+.nav-item.nav-active {
+    -fx-background-color: #7B694E;
+    -fx-text-fill: #fffaf4;
+    -fx-border-color: #8d6a52;
+    -fx-border-radius: 7px;
+}
+
+/* ---------- PAGE HEADINGS / TYPOGRAPHY ---------- */
+
+.page-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 30px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #3B1319;
+}
+
+.page-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-text-fill: #9a8573;
+}
+
+.profile-role {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.profile-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 16px;
+    -fx-text-fill: #70513d;
+}
+
+.content-separator {
+    -fx-background-color: #D8C5AD;
+    -fx-padding: 0;
+}
+
+.content-separator .line {
+    -fx-border-color: #D8C5AD;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.section-eyebrow,
+.card-eyebrow {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ad8c6d;
+}
+
+.section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #563c2e;
+}
+
+.card-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #563c2e;
+}
+
+/* ---------- ORIGINAL DASHBOARD COMPONENTS ---------- */
+
+.stat-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 11px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 11px;
+    -fx-border-width: 1px;
+    -fx-padding: 19px 20px;
+    -fx-spacing: 9px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.07), 12, 0.12, 0, 3);
+}
+
+.stat-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.stat-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 25px;
+    -fx-text-fill: #3B1319;
+}
+
+.stat-positive {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #72866b;
+}
+
+.stat-neutral {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #9a8573;
+}
+
+.content-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 11px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 11px;
+    -fx-border-width: 1px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+
+.chart-bar {
+    -fx-background-color: #c7a889;
+    -fx-background-radius: 5px 5px 0 0;
+}
+
+.chart-bar-highlight {
+    -fx-background-color: #76513a;
+    -fx-background-radius: 5px 5px 0 0;
+}
+
+.chart-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9a8573;
+}
+
+.product-rank {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #604534;
+}
+
+.product-quantity {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #9a8573;
+}
+
+.view-all-button {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 6px;
+    -fx-border-color: #e4d3c1;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #7B694E;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 13px;
+    -fx-cursor: hand;
+}
+
+.view-all-button:hover {
+    -fx-background-color: #e8d7c5;
+}
+
+/* ---------- RECENT ORDERS TABLE ---------- */
+
+.table-header {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 6px;
+    -fx-padding: 12px 10px;
+    -fx-spacing: 12px;
+}
+
+.table-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #96775d;
+}
+
+.table-row {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 13px 10px;
+    -fx-spacing: 12px;
+}
+
+.table-row:hover {
+    -fx-background-color: #faf5ef;
+}
+
+.table-row .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #604b3d;
+}
+
+.status-completed {
+    -fx-text-fill: #718365 !important;
+    -fx-font-weight: bold;
+}
+
+.status-pending {
+    -fx-text-fill: #b18a58 !important;
+    -fx-font-weight: bold;
+}
+
+/* =========================================================
+   PRODUCTS PAGE
+   ========================================================= */
+
+.products-content {
+    -fx-background-color: #F4EBDD;
+}
+
+.product-grid {
+    -fx-padding: 2px 0 10px 0;
+}
+
+.product-category-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 11px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 11px;
+    -fx-border-width: 1px;
+    -fx-padding: 11px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.07), 12, 0.12, 0, 3);
+}
+
+.product-category-card:hover {
+    -fx-background-color: #fffaf3;
+    -fx-border-color: #c8a989;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.14), 15, 0.16, 0, 4);
+}
+
+.product-category-card:pressed {
+    -fx-background-color: #f4eadf;
+}
+
+.product-category-card ImageView {
+    -fx-background-radius: 7px;
+}
+
+.product-code {
+    -fx-background-color: #f1e6d8;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 8px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #987656;
+}
+
+.product-count {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #aa927c;
+}
+
+.product-card-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #543a2d;
+}
+
+.product-variants {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #756253;
+    -fx-line-spacing: 2px;
+}
+
+.product-bonus {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #ad8b68;
+}
+
+/* ---------- PRODUCT SEARCH ---------- */
+
+.product-search {
+    -fx-pref-width: 300px;
+    -fx-pref-height: 42px;
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 9px;
+    -fx-border-color: #e5d7c8;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 14px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-text-fill: #3B1319;
+    -fx-prompt-text-fill: #aa9685;
+}
+
+.product-search:focused {
+    -fx-border-color: #a77d5d;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(112, 76, 52, 0.10), 8, 0.15, 0, 2);
+}
+
+.product-empty-state {
+    -fx-padding: 32px 24px;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 17px;
+    -fx-text-fill: #92765f;
+}
+
+/* =========================================================
+   PRODUCT DETAIL PAGE
+   ========================================================= */
+
+.detail-scroll {
+    -fx-background-color: #F4EBDD;
+    -fx-background: #F4EBDD;
+    -fx-border-color: transparent;
+}
+
+.detail-scroll > .viewport {
+    -fx-background-color: #F4EBDD;
+}
+
+.detail-content {
+    -fx-background-color: #F4EBDD;
+}
+
+.detail-toolbar {
+    -fx-padding: 2px 0 5px 0;
+}
+
+.detail-back-button {
+    -fx-background-color: #3B1319;
+    -fx-background-radius: 8px;
+    -fx-border-color: #3B1319;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #fffaf3;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+}
+
+.detail-back-button:hover {
+    -fx-background-color: #76533e;
+    -fx-border-color: #76533e;
+    -fx-effect: dropshadow(gaussian, rgba(65, 42, 29, 0.18), 9, 0.15, 0, 3);
+}
+
+.detail-back-button:pressed {
+    -fx-background-color: #280B0F;
+}
+
+.detail-heading-block {
+    -fx-padding: 9px 0 4px 0;
+}
+
+.detail-heading-eyebrow {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.detail-code {
+    -fx-background-color: #eadcc9;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 9px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8b674b;
+}
+
+.detail-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 31px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #3B1319;
+}
+
+.detail-description {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 12px;
+    -fx-text-fill: #8c7969;
+    -fx-line-spacing: 3px;
+}
+
+.detail-image-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.07), 12, 0.12, 0, 3);
+}
+
+.detail-image {
+    -fx-background-radius: 7px;
+}
+
+.detail-info-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 23px 22px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+
+.detail-info-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.detail-info-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-text-fill: #3B1319;
+}
+
+.detail-bonus-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9a704d;
+}
+
+.detail-variants-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 24px 26px 26px 26px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+
+.detail-collection-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-text-fill: #9b8878;
+}
+
+.detail-variant-item {
+    -fx-background-color: #faf6f0;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent transparent #eee5da transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 12px 15px;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 14px;
+    -fx-text-fill: #50392d;
+}
+
+.detail-variant-item:hover {
+    -fx-background-color: #E9D8C2;
+}
+
+.detail-variant-row {
+    -fx-alignment: center-left;
+    -fx-background-color: #faf6f0;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent transparent #eee5da transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 11px 13px;
+    -fx-spacing: 14px;
+}
+
+.detail-variant-row:hover {
+    -fx-background-color: #E9D8C2;
+}
+
+.detail-variant-number {
+    -fx-min-width: 30px;
+    -fx-min-height: 26px;
+    -fx-alignment: center;
+    -fx-background-color: #eadcc9;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #8b674b;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.detail-variant-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 14px;
+    -fx-text-fill: #50392d;
+}
+
+/* =========================================================
+   DASHBOARD REFRESH â€” LVT MAISON
+   ========================================================= */
+
+.dashboard-scroll {
+    -fx-background-color: #F4EBDD;
+    -fx-background: #F4EBDD;
+    -fx-border-color: transparent;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: #F4EBDD;
+}
+
+.dashboard-content {
+    -fx-background-color: #F4EBDD;
+}
+
+.dashboard-greeting {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 27px;
+    -fx-text-fill: #3B1319;
+}
+
+.dashboard-date {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+/* ---------- KPI CARDS ---------- */
+
+.dashboard-kpi-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px 17px;
+    -fx-spacing: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.07), 12, 0.12, 0, 3);
+}
+
+.dashboard-kpi-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.dashboard-kpi-icon {
+    -fx-min-width: 27px;
+    -fx-min-height: 27px;
+    -fx-alignment: center;
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8c684c;
+}
+
+.dashboard-kpi-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 25px;
+    -fx-text-fill: #3B1319;
+}
+
+.dashboard-kpi-positive {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #718365;
+}
+
+.dashboard-kpi-caption {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #9a8573;
+}
+
+/* ---------- DASHBOARD PANELS ---------- */
+
+.dashboard-panel {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 17px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+
+.dashboard-list-name {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #695344;
+}
+
+.dashboard-list-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+    -fx-text-fill: #3B1319;
+}
+
+.dashboard-panel-footnote {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #a18d7b;
+}
+
+/* ---------- DELIVERY PROGRESS BARS ---------- */
+
+.progress-track {
+    -fx-background-color: #f0e8df;
+    -fx-background-radius: 5px;
+    -fx-pref-height: 6px;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+}
+
+.progress-pending,
+.progress-preparing,
+.progress-delivery,
+.progress-delivered {
+    -fx-background-radius: 5px;
+    -fx-pref-height: 6px;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+}
+
+.progress-pending {
+    -fx-background-color: #c8a477;
+}
+
+.progress-preparing {
+    -fx-background-color: #b68c68;
+}
+
+.progress-delivery {
+    -fx-background-color: #8d705a;
+}
+
+.progress-delivered {
+    -fx-background-color: #829477;
+}
+
+/* ---------- BEST SELLERS ---------- */
+
+.best-seller-row,
+.inventory-alert-row {
+    -fx-padding: 7px 0;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.best-seller-rank {
+    -fx-min-width: 28px;
+    -fx-min-height: 28px;
+    -fx-alignment: center;
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11px;
+    -fx-text-fill: #8b674b;
+}
+
+.best-seller-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 12px;
+    -fx-text-fill: #563c2e;
+}
+
+.best-seller-caption {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #a18d7b;
+}
+
+.best-seller-count {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #92765f;
+}
+
+/* ---------- INVENTORY ALERTS ---------- */
+
+.inventory-alert-icon {
+    -fx-min-width: 25px;
+    -fx-min-height: 25px;
+    -fx-alignment: center;
+    -fx-background-color: #f4eadf;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #987656;
+}
+
+.inventory-warning {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #b18a58;
+}
+
+.inventory-danger {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #ad6d5c;
+}
+
+.inventory-low-tag,
+.inventory-out-tag {
+    -fx-background-radius: 5px;
+    -fx-padding: 4px 6px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+}
+
+.inventory-low-tag {
+    -fx-background-color: #f5ead8;
+    -fx-text-fill: #a17a49;
+}
+
+.inventory-out-tag {
+    -fx-background-color: #f4e2dc;
+    -fx-text-fill: #a45f4e;
+}
+
+/* ---------- REVENUE LINE CHART ---------- */
+
+.revenue-line-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 2px 0 0 0;
+}
+
+.revenue-line-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.revenue-line-chart .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.revenue-line-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #eee5dc;
+    -fx-stroke-dash-array: 3 4;
+}
+
+.revenue-line-chart .chart-series-line {
+    -fx-stroke: #8D3A3C;
+    -fx-stroke-width: 2px;
+}
+
+.revenue-line-chart .chart-line-symbol {
+    -fx-background-color: #8D3A3C, #FFF9F0;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6px;
+    -fx-padding: 4px;
+}
+
+.revenue-line-chart .axis {
+    -fx-tick-label-fill: #9a8573;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+}
+
+.revenue-line-chart .axis .axis-line,
+.revenue-line-chart .axis .tick-mark {
+    -fx-stroke: #e5d9cc;
+}
+
+/* ---------- NEW RECENT ORDERS TABLE ---------- */
+
+.orders-table-header {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 8px;
+}
+
+.orders-table-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #96775d;
+}
+
+.orders-table-row {
+    -fx-padding: 10px 8px;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.orders-table-row .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #604b3d;
+}
+
+.status-delivered {
+    -fx-text-fill: #718365 !important;
+    -fx-font-weight: bold;
+}
+
+.status-preparing {
+    -fx-text-fill: #98714f !important;
+    -fx-font-weight: bold;
+}
+
+.status-pending-pill {
+    -fx-text-fill: #b18a58 !important;
+    -fx-font-weight: bold;
+}
+
+/* ---------- FOCUS / ACCESSIBILITY ---------- */
+
+.button:focused,
+.text-field:focused {
+    -fx-focus-color: #b18b68;
+    -fx-faint-focus-color: rgba(177, 139, 104, 0.12);
+}
+
+
+
+/* =========================================================
+   ORDERS MANAGEMENT â€” LVT MAISON
+   ========================================================= */
+
+.orders-scroll,
+.orders-scroll > .viewport,
+.orders-content {
+    -fx-background-color: #F4EBDD;
+}
+
+.orders-stat-card,
+.orders-panel {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+
+.orders-stat-card {
+    -fx-padding: 17px 19px;
+}
+
+.orders-stat-label,
+.order-detail-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A;
+}
+
+.orders-stat-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 27px;
+    -fx-text-fill: #3B1319;
+}
+
+.orders-stat-caption {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #9a8573;
+}
+
+.orders-panel {
+    -fx-padding: 20px;
+}
+
+.order-search {
+    -fx-pref-width: 275px;
+    -fx-pref-height: 39px;
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e5d7c8;
+    -fx-border-radius: 8px;
+    -fx-padding: 0 12px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #3B1319;
+    -fx-prompt-text-fill: #aa9685;
+}
+
+.order-search:focused {
+    -fx-border-color: #a77d5d;
+}
+
+.order-filter-row {
+    -fx-padding: 2px 0 5px 0;
+}
+
+.order-filter-button {
+    -fx-background-color: #f7f1e9;
+    -fx-background-radius: 7px;
+    -fx-border-color: #e8ddd1;
+    -fx-border-radius: 7px;
+    -fx-text-fill: #80664f;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 12px;
+    -fx-cursor: hand;
+}
+
+.order-filter-button:hover {
+    -fx-background-color: #eee2d5;
+}
+
+.order-filter-button.order-filter-active {
+    -fx-background-color: #3B1319;
+    -fx-border-color: #3B1319;
+    -fx-text-fill: #fffaf3;
+}
+
+.orders-directory-header {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 7px;
+    -fx-padding: 12px 11px;
+}
+
+.orders-directory-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #96775d;
+}
+
+.orders-directory-row {
+    -fx-padding: 13px 11px;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.orders-directory-row:hover {
+    -fx-background-color: #faf5ef;
+}
+
+.orders-directory-row .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #604b3d;
+}
+
+.order-row-id,
+.order-row-total {
+    -fx-font-weight: bold;
+    -fx-text-fill: #563c2e !important;
+}
+
+.order-status {
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 7px;
+    -fx-font-size: 8px !important;
+    -fx-font-weight: bold;
+}
+
+.order-status-pending {
+    -fx-background-color: #f5ead8;
+    -fx-text-fill: #a17a49 !important;
+}
+
+.order-status-preparing {
+    -fx-background-color: #eee5d9;
+    -fx-text-fill: #8e6b4d !important;
+}
+
+.order-status-delivery {
+    -fx-background-color: #e8e9e0;
+    -fx-text-fill: #697b61 !important;
+}
+
+.order-status-delivered {
+    -fx-background-color: #e7eee4;
+    -fx-text-fill: #718365 !important;
+}
+
+.order-status-cancelled {
+    -fx-background-color: #f4e2dc;
+    -fx-text-fill: #a45f4e !important;
+}
+
+.order-view-button,
+.order-update-button {
+    -fx-background-color: #3B1319;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #fffaf3;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 12px;
+    -fx-cursor: hand;
+}
+
+.order-view-button:hover,
+.order-update-button:hover {
+    -fx-background-color: #76533e;
+}
+
+.orders-empty-state {
+    -fx-padding: 22px 10px;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-text-fill: #92765f;
+}
+
+.order-detail-panel {
+    -fx-padding: 22px;
+}
+
+.order-detail-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+    -fx-text-fill: #563c2e;
+}
+
+.orders-sample-tag {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 9px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8b674b;
+}
+
+.order-status-choice {
+    -fx-background-color: #FFF9F0;
+    -fx-border-color: #e5d7c8;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+}
+
+.orders-footnote {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #a18d7b;
+}
+
+
+/* =========================================================
+   ORDER DETAIL PAGE
+   ========================================================= */
+.order-detail-hero {
+    -fx-background-color: #3B1319;
+    -fx-background-radius: 12px;
+    -fx-padding: 22px 25px;
+}
+.order-detail-hero .order-detail-label {
+    -fx-text-fill: #d7bda5;
+}
+.order-detail-hero-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 27px;
+    -fx-text-fill: #fffaf3;
+}
+.order-detail-date {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #e2cdb9;
+}
+.order-items-header {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 12px;
+}
+.order-items-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #96775d;
+}
+.order-item-row {
+    -fx-padding: 13px 12px;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.order-item-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 12px;
+    -fx-text-fill: #563c2e;
+}
+.order-item-meta {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #8f7966;
+}
+.order-item-price {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #563c2e;
+}
+.order-total-caption {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #8f7966;
+}
+.order-total-value {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #604b3d;
+}
+.order-grand-total-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #80664f;
+}
+.order-grand-total-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 20px;
+    -fx-text-fill: #3B1319;
+}
+.order-timeline-marker,
+.order-timeline-marker-done {
+    -fx-min-width: 27px;
+    -fx-min-height: 27px;
+    -fx-alignment: center;
+    -fx-background-radius: 20px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.order-timeline-marker {
+    -fx-background-color: #eee5dc;
+    -fx-text-fill: #9a8573;
+}
+.order-timeline-marker-done {
+    -fx-background-color: #718365;
+    -fx-text-fill: white;
+}
+.order-timeline-label,
+.order-timeline-label-done {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-alignment: center;
+}
+.order-timeline-label {
+    -fx-text-fill: #aa9685;
+}
+.order-timeline-label-done {
+    -fx-text-fill: #718365;
+    -fx-font-weight: bold;
+}
+.order-timeline-cancelled {
+    -fx-background-color: #f4e2dc;
+    -fx-background-radius: 6px;
+    -fx-padding: 12px 16px;
+    -fx-text-fill: #a45f4e;
+    -fx-font-family: "Avenir Next";
+    -fx-font-weight: bold;
+}
+
+
+
+/* =========================================================
+   EMPLOYEES MANAGEMENT â€” LVT MAISON
+   ========================================================= */
+.employees-scroll,
+.employees-scroll > .viewport,
+.employees-content {
+    -fx-background-color: #F4EBDD;
+}
+.employee-stat-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 17px 19px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+.employee-filter {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 7px;
+    -fx-border-color: #e5d7c8;
+    -fx-border-radius: 7px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+}
+.employee-table-header {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 7px;
+    -fx-padding: 12px 11px;
+}
+.employee-table-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #96775d;
+}
+.employee-table-row {
+    -fx-padding: 11px 10px;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.employee-table-row:hover {
+    -fx-background-color: #faf5ef;
+}
+.employee-avatar {
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-pref-width: 34px;
+    -fx-pref-height: 34px;
+    -fx-alignment: center;
+    -fx-background-color: #eadbca;
+    -fx-background-radius: 30px;
+    -fx-text-fill: #684a37;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11px;
+}
+.employee-row-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11px;
+    -fx-text-fill: #563c2e;
+}
+.employee-row-email {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #a18d7b;
+}
+.employee-table-row > .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #604b3d;
+}
+.employee-status {
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 7px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+}
+.employee-status-active {
+    -fx-background-color: #e7eee4;
+    -fx-text-fill: #718365;
+}
+.employee-status-leave {
+    -fx-background-color: #f5ead8;
+    -fx-text-fill: #a17a49;
+}
+.employee-status-inactive {
+    -fx-background-color: #eee8e2;
+    -fx-text-fill: #897b70;
+}
+.employee-profile-hero {
+    -fx-background-color: #3B1319;
+    -fx-background-radius: 12px;
+    -fx-padding: 26px;
+}
+.employee-profile-eyebrow {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d7bda5;
+}
+.employee-profile-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 28px;
+    -fx-text-fill: #fffaf3;
+}
+.employee-profile-role {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-text-fill: #e2cdb9;
+}
+
+
+/* EMPLOYEE PROFILE EDIT CONTROLS */
+.employee-edit-field {
+    -fx-pref-height: 37px;
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 7px;
+    -fx-border-color: #e5d7c8;
+    -fx-border-radius: 7px;
+    -fx-padding: 0 11px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #563c2e;
+    -fx-prompt-text-fill: #aa9685;
+}
+.employee-edit-field:focused {
+    -fx-border-color: #a77d5d;
+}
+.employee-cancel-button {
+    -fx-background-color: #f4ece3;
+    -fx-background-radius: 6px;
+    -fx-border-color: #e5d7c8;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #765b45;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+
+/* =========================================================
+   INVENTORY MANAGEMENT â€” LVT MAISON
+   ========================================================= */
+.inventory-scroll,
+.inventory-scroll > .viewport,
+.inventory-content {
+    -fx-background-color: #F4EBDD;
+}
+.inventory-stat-card {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 12px;
+    -fx-border-color: #D8C5AD;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 17px 19px;
+    -fx-effect: dropshadow(gaussian, rgba(76, 51, 35, 0.06), 12, 0.12, 0, 3);
+}
+.inventory-table-header {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 7px;
+    -fx-padding: 12px 11px;
+}
+.inventory-table-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #96775d;
+}
+.inventory-table-row {
+    -fx-padding: 12px 10px;
+    -fx-border-color: transparent transparent #eee5dc transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.inventory-table-row:hover {
+    -fx-background-color: #faf5ef;
+}
+.inventory-row-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11px;
+    -fx-text-fill: #563c2e;
+}
+.inventory-row-code {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #a18d7b;
+}
+.inventory-table-row > .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #604b3d;
+}
+.inventory-status {
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 7px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+}
+.inventory-status-good {
+    -fx-background-color: #e7eee4;
+    -fx-text-fill: #718365;
+}
+.inventory-status-low {
+    -fx-background-color: #f5ead8;
+    -fx-text-fill: #a17a49;
+}
+.inventory-status-out {
+    -fx-background-color: #f2e1dc;
+    -fx-text-fill: #a45f50;
+}
+
+
+/* INVENTORY TABLE â€” ALIGNED EDITORIAL LAYOUT */
+.inventory-table-header {
+    -fx-background-color: #efe5da;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 13px;
+    -fx-alignment: center-left;
+}
+.inventory-table-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #92745b;
+    -fx-wrap-text: true;
+}
+.inventory-rows-container {
+    -fx-background-color: transparent;
+}
+.inventory-table-row {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 8px;
+    -fx-border-color: #eee4d9;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 11px 13px;
+    -fx-min-height: 64px;
+}
+.inventory-table-row:hover {
+    -fx-background-color: #faf4ed;
+    -fx-border-color: #d9c5b1;
+}
+.inventory-row-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #563c2e;
+}
+.inventory-row-code {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-text-fill: #a18d7b;
+}
+.inventory-cell-text {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #604b3d;
+}
+.inventory-status {
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 7px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+.inventory-status-good {
+    -fx-background-color: #e7eee4;
+    -fx-text-fill: #718365;
+}
+.inventory-status-low {
+    -fx-background-color: #f5ead8;
+    -fx-text-fill: #a17a49;
+}
+.inventory-status-out {
+    -fx-background-color: #f2e1dc;
+    -fx-text-fill: #a45f50;
+}
+
+
+/* LVT MAISON â€” CUSTOM INVENTORY MODALS */
+.inventory-dialog {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 15px;
+    -fx-border-color: #e8d9ca;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 0;
+}
+.inventory-dialog > .header-panel {
+    -fx-background-color: #f5eee6;
+    -fx-background-radius: 15px 15px 0 0;
+    -fx-padding: 22px 25px 17px 25px;
+    -fx-border-color: transparent transparent #eadfd4 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.inventory-dialog > .header-panel .label {
+    -fx-text-fill: #563c2e;
+}
+.inventory-dialog-eyebrow {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C6B39A !important;
+}
+.inventory-dialog-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 21px;
+    -fx-text-fill: #3B1319 !important;
+}
+.inventory-dialog-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #9a8572 !important;
+}
+.inventory-dialog > .content {
+    -fx-background-color: #FFF9F0;
+    -fx-padding: 20px 25px 22px 25px;
+}
+.inventory-dialog-content {
+    -fx-background-color: #FFF9F0;
+    -fx-pref-width: 390px;
+}
+.inventory-dialog-item-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #563c2e;
+}
+.inventory-dialog-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #987b61;
+}
+.inventory-dialog-field-group {
+    -fx-min-width: 0;
+}
+.inventory-dialog-field {
+    -fx-pref-height: 37px;
+    -fx-background-color: #fff;
+    -fx-background-radius: 7px;
+    -fx-border-color: #e6d9cc;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 10px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-text-fill: #563c2e;
+    -fx-prompt-text-fill: #b3a292;
+}
+.inventory-dialog-field:focused {
+    -fx-border-color: #C6B39A;
+    -fx-effect: dropshadow(gaussian, rgba(167,137,110,0.13), 5, 0.1, 0, 1);
+}
+.inventory-dialog > .button-bar {
+    -fx-background-color: #FFF9F0;
+    -fx-padding: 0 25px 20px 25px;
+}
+.inventory-dialog-cancel,
+.inventory-dialog-primary {
+    -fx-background-radius: 6px;
+    -fx-padding: 9px 16px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.inventory-dialog-cancel {
+    -fx-background-color: #f4ece4;
+    -fx-border-color: #e7d9cc;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #765d49;
+}
+.inventory-dialog-cancel:hover {
+    -fx-background-color: #eee2d6;
+}
+.inventory-dialog-primary {
+    -fx-background-color: #3B1319;
+    -fx-text-fill: #fffaf4;
+}
+.inventory-dialog-primary:hover {
+    -fx-background-color: #684936;
+}
+
+
+/* CUSTOMER MANAGEMENT */
+.customers-scroll,
+.customers-scroll > .viewport,
+.customers-content {
+    -fx-background-color: #F4EBDD;
+}
+.customer-tier-pill {
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 7px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+.customer-tier-vip {
+    -fx-background-color: #eee2d0;
+    -fx-text-fill: #88633d;
+}
+.customer-tier-gold {
+    -fx-background-color: #f5ecd9;
+    -fx-text-fill: #9a7944;
+}
+.customer-tier-silver {
+    -fx-background-color: #e9e7e2;
+    -fx-text-fill: #77736d;
+}
+.customer-tier-member {
+    -fx-background-color: #e8eee5;
+    -fx-text-fill: #718365;
+}
+.customer-tier-guest {
+    -fx-background-color: #f0e9e3;
+    -fx-text-fill: #947b68;
+}
+.customer-dialog-content {
+    -fx-background-color: #FFF9F0;
+    -fx-pref-width: 390px;
+}
+.customer-detail-line {
+    -fx-padding: 9px 0;
+    -fx-border-color: transparent transparent #eee4da transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.customer-detail-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 12px;
+    -fx-text-fill: #563c2e;
+}
+
+
+/* REVENUE ANALYTICS & REPORT CENTRE */
+.revenue-scroll, .revenue-scroll > .viewport, .revenue-content,
+.reports-scroll, .reports-scroll > .viewport, .reports-content {
+    -fx-background-color: #F4EBDD;
+}
+.revenue-bars-container {
+    -fx-background-color: #FFF9F0;
+    -fx-padding: 8px 0;
+}
+.revenue-bar-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #806954;
+}
+.revenue-bar-value, .revenue-breakdown-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5b3d2d;
+}
+.revenue-progress {
+    -fx-accent: #9b7658;
+    -fx-pref-height: 10px;
+    -fx-background-radius: 6px;
+}
+.revenue-progress > .track {
+    -fx-background-color: #f0e7dd;
+    -fx-background-radius: 6px;
+}
+.revenue-progress > .bar {
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+}
+.report-sample-pill {
+    -fx-background-color: #E9D8C2;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 9px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #967557;
+}
+.report-preview-row {
+    -fx-background-color: #FFF9F0;
+    -fx-background-radius: 7px;
+    -fx-border-color: #eee4da;
+    -fx-border-radius: 7px;
+    -fx-padding: 13px 12px;
+    -fx-min-height: 43px;
+}
+.report-metric-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 10px;
+    -fx-text-fill: #563c2e;
+}
+.report-metric-value {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #705b49;
+}
+
+
+/* =========================================================
+   LVT MAISON â€” TYPOGRAPHY REFINEMENT
+   Modern readable UI font + restrained editorial headings.
+   ========================================================= */
+
+.root {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+}
+
+.label, .button, .text-field, .text-area, .combo-box,
+.choice-box, .check-box, .radio-button, .table-view {
+    -fx-font-family: "Avenir Next";
+}
+
+.button {
+    -fx-font-size: 12px;
+}
+
+/* Navigation and page hierarchy */
+.nav-item {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 13px 14px;
+}
+.page-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 32px;
+}
+.page-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+}
+.profile-role, .card-eyebrow, .menu-heading {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+.profile-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 17px;
+}
+.card-title, .section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 20px;
+}
+
+/* Dashboard readability */
+.dashboard-greeting {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 30px;
+}
+.dashboard-date, .dashboard-kpi-label, .dashboard-kpi-caption,
+.dashboard-kpi-positive, .dashboard-panel-footnote,
+.best-seller-caption, .best-seller-count, .inventory-warning,
+.inventory-danger, .inventory-out-tag, .chart-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+}
+.dashboard-kpi-value, .stat-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 28px;
+}
+.dashboard-list-name, .best-seller-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 14px;
+}
+.dashboard-list-value {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+}
+
+/* Product cards and product details */
+.product-code, .product-count, .product-variants, .product-bonus,
+.detail-heading-eyebrow, .detail-code, .detail-info-label,
+.detail-collection-subtitle, .detail-variant-number {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+}
+.product-card-title, .detail-variant-item, .detail-variant-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 16px;
+}
+.product-search {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+}
+.detail-description {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 14px;
+    -fx-line-spacing: 2px;
+}
+.detail-info-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 19px;
+}
+
+/* Orders, employees, inventory and customers tables */
+.table-header .label, .orders-table-header .label,
+.orders-directory-header .label, .order-items-header .label,
+.employee-table-header .label, .inventory-table-header .label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+.table-row .label, .orders-table-row .label,
+.orders-directory-row .label, .order-item-meta,
+.order-item-price, .order-detail-label,
+.employee-row-email, .inventory-row-code,
+.inventory-cell-text, .report-metric-value {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11.5px;
+}
+.product-count, .orders-sample-tag, .order-status,
+.employee-status, .inventory-status, .customer-tier-pill,
+.report-sample-pill {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+}
+.product-card-title, .inventory-row-name, .employee-row-name,
+.order-item-name, .report-metric-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+}
+.orders-stat-label, .orders-stat-caption, .stat-label,
+.order-detail-date, .orders-footnote, .inventory-dialog-label,
+.inventory-dialog-eyebrow, .inventory-dialog-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+}
+.orders-stat-value {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 29px;
+}
+.order-search, .product-search, .employee-edit-field,
+.inventory-dialog-field, .employee-filter, .order-status-choice {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+}
+.order-filter-button, .order-update-button, .detail-back-button,
+.employee-cancel-button, .inventory-dialog-primary {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+}
+.order-detail-value, .customer-detail-value {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 14px;
+}
+
+/* Inventory and customer data should be easy to scan */
+.inventory-row-name {
+    -fx-font-size: 13px;
+}
+.inventory-row-code {
+    -fx-font-size: 10px;
+}
+.inventory-dialog-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 23px;
+}
+.customer-tier-pill {
+    -fx-padding: 6px 9px;
+    -fx-font-size: 10px;
+}
+.customer-detail-value {
+    -fx-font-size: 14px;
+}
+
+/* Revenue and reports */
+.revenue-bar-label, .revenue-bar-value, .revenue-breakdown-value {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 12px;
+}
+.report-metric-name {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+.report-metric-value {
+    -fx-font-size: 11.5px;
+}
+.report-sample-pill {
+    -fx-font-size: 10px;
+}
+
+/* Larger, more comfortable interactive targets */
+.text-field, .combo-box-base {
+    -fx-min-height: 38px;
+}
+.order-view-button, .order-update-button, .employee-secondary-button {
+    -fx-min-height: 34px;
+}
+
+
+/* =========================================================
+   MAISON REWARDS â€” MEMBERSHIP PAGE
+   ========================================================= */
+.membership-scroll, .membership-scroll > .viewport, .membership-content {
+    -fx-background-color: #F4EBDD;
+}
+.membership-stat-card, .membership-panel {
+    -fx-background-color: #FFF9F0; -fx-background-radius: 14px;
+    -fx-border-color: #D8C5AD; -fx-border-radius: 14px; -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(40, 11, 15, 0.07), 14, 0.12, 0, 3);
+}
+.membership-stat-card { -fx-padding: 18px 20px; }
+.membership-panel { -fx-padding: 22px; }
+.membership-tier-card { -fx-padding: 17px; -fx-background-radius: 11px; -fx-border-radius: 11px; -fx-border-width: 1px; -fx-min-height: 135px; }
+.membership-standard { -fx-background-color: #F4EBDD; -fx-border-color: #D8C5AD; }
+.membership-silver { -fx-background-color: #E9E4DD; -fx-border-color: #C9BFB2; }
+.membership-gold { -fx-background-color: #E9D8C2; -fx-border-color: #C6B39A; }
+.membership-diamond { -fx-background-color: #3B1319; -fx-border-color: #7B694E; }
+.membership-tier-eyebrow { -fx-font-family: "Georgia"; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8D3A3C; }
+.membership-tier-title { -fx-font-family: "Georgia"; -fx-font-size: 17px; -fx-font-style: italic; -fx-text-fill: #3B1319; }
+.membership-tier-copy { -fx-font-family: "Georgia"; -fx-font-size: 12px; -fx-font-style: italic; -fx-text-fill: #7B694E; }
+.membership-diamond .membership-tier-eyebrow, .membership-diamond .membership-tier-title, .membership-diamond .membership-tier-copy { -fx-text-fill: #F4EBDD; }
+.membership-table-row { -fx-padding: 12px 9px; -fx-alignment: center-left; -fx-border-color: transparent transparent #E9D8C2 transparent; -fx-border-width: 0 0 1px 0; }
+.membership-member-name { -fx-font-family: "Georgia"; -fx-font-size: 13px; -fx-text-fill: #3B1319; }
+.membership-points { -fx-font-family: "Georgia"; -fx-font-size: 14px; -fx-text-fill: #8D3A3C; }
+.membership-next-step { -fx-font-family: "Georgia"; -fx-font-size: 12px; -fx-font-style: italic; -fx-text-fill: #7B694E; }
+.cake-studio-dialog { -fx-background-color: #F4EBDD; }
+.cake-studio-preview { -fx-background-color: #E9D8C2; -fx-background-radius: 9px; -fx-padding: 13px; -fx-font-family: "Georgia"; -fx-font-size: 13px; -fx-font-style: italic; -fx-text-fill: #3B1319; }
+
+
+/* ---------- EDITORIAL TYPOGRAPHY REFINEMENT ---------- */
+.page-title, .dashboard-greeting, .section-title, .card-title,
+.product-card-title, .detail-title, .profile-name {
+    -fx-font-family: "Georgia";
+    -fx-font-style: italic;
+    -fx-font-weight: normal;
+}
+.page-title { -fx-font-size: 32px; }
+.dashboard-greeting { -fx-font-size: 29px; }
+.card-title { -fx-font-size: 19px; }
+.page-subtitle { -fx-font-size: 12px; }
+.nav-item { -fx-font-size: 13px; }
+.membership-ledger-item, .membership-ledger-earned {
+    -fx-background-color: #F4EBDD; -fx-background-radius: 10px;
+    -fx-border-color: #D8C5AD; -fx-border-radius: 10px;
+    -fx-padding: 13px 15px;
+}
+.membership-ledger-earned { -fx-background-color: #3B1319; -fx-border-color: #7B694E; }
+.membership-ledger-title { -fx-font-family: "Avenir Next"; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7B694E; }
+.membership-ledger-earned .membership-ledger-title { -fx-text-fill: #C6B39A; }
+.membership-ledger-total { -fx-font-family: "Georgia"; -fx-font-size: 21px; -fx-font-style: italic; -fx-text-fill: #F4EBDD; }
