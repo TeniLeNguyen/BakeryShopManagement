@@ -1,110 +1,92 @@
-# BakeryShopManagement
-Dưới đây là file `README.md` chuẩn, chuyên nghiệp, mô tả đúng kiến trúc MVC 3 tầng thuần Java và phân công công việc của nhóm 3 người theo đúng yêu cầu đề bài.
+# Bakery Shop Management
 
-Bạn chỉ cần tạo một file tên là `README.md` nằm ngay ở thư mục gốc (root) của dự án trên GitHub và dán nội dung này vào:
+Hệ thống quản lý tiệm bánh viết bằng **Java** và **PostgreSQL**, theo mô hình **MVC 3 tầng**. Không dùng ORM, không dùng MongoDB, không dùng Spring Boot ở tầng Controller và Database (chỉ giao diện được phép).
 
-```markdown
-# 🥐 Bakery Management System (Hệ Thống Quản Lý Tiệm Bánh)
+## Chức năng
 
-Hệ thống quản lý tiệm bánh theo mô hình kiến trúc MVC 3-tier (3 tầng) được lập trình bằng ngôn ngữ Java và cơ sở dữ liệu PostgreSQL. Dự án không sử dụng các ORM framework (như Hibernate/JPA) hay Spring Boot ở tầng Controller & Database.
+| Người dùng | Chức năng |
+| :--- | :--- |
+| Customer | Chọn bánh từ menu (thêm món, xóa món, hủy đơn), lọc bánh (theo tên, loại, nguyên liệu, khoảng giá), xem chi tiết sản phẩm, xem lịch sử đơn hàng |
+| Cashier | Tính tiền và xử lý thanh toán, xác nhận đơn của khách, xem hồ sơ khách (tìm theo số điện thoại), kiểm tra tồn kho, xem doanh thu theo ngày và nhiều ngày |
 
----
+Quy tắc kho: đơn của khách ở trạng thái `PENDING` **chưa** trừ kho. Kho chỉ bị trừ khi cashier xác nhận (`CONFIRMED`). Khách chỉ hủy được đơn `PENDING`. Nếu cashier hủy đơn đã `CONFIRMED` thì hàng được cộng lại vào kho. Đơn đã `PAID` không hủy được.
 
-## 📌 Kiến Trúc Hệ Thống (3-Tier MVC Architecture)
+## Kiến trúc 3 tầng
 
-Hệ thống được thiết kế và chia làm 3 tầng rõ ràng:
+```
+GUI (View)  ──>  Controller (bus)  ──>  Database (dao.postgres)  ──>  PostgreSQL
+                       │                         ▲
+                       └── dùng interface dao.I*DAO và dto ──┘
+```
 
-1. **Database Layer (DAO - Data Access Object):** 
-   - Quản lý kết nối PostgreSQL bằng JDBC.
-   - Viết các câu lệnh SQL trực tiếp (PreparedStatement) để thực hiện các thao tác CRUD.
-2. **Controller Layer (Business Logic):** 
-   - Xử lý các quy tắc nghiệp vụ (tính lương, giảm giá, tính tổng tiền đơn hàng, kiểm tra tồn kho).
-   - Tiếp nhận dữ liệu từ UI và tương tác với tầng Database.
-3. **GUI / UI Layer (View):** 
-   - Giao diện người dùng tương tác hiển thị dữ liệu và tiếp nhận yêu cầu từ phía người dùng.
-
----
-
-## 👥 Phân Công Nhiệm Vụ Trong Nhóm (Group Members)
-
-| Họ và tên | Vai trò | Trách nhiệm chính |
+| Tầng | Package (trong module `Logic`) | Nội dung |
 | :--- | :--- | :--- |
-| **Thành viên 1** *(Nhóm trưởng)* | **Database Engine** | Thiết kế DB Schema, viết script PostgreSQL, xây dựng kết nối JDBC (`DatabaseConnection`), viết tất cả các lớp DAO (`ProductDAO`, `OrderDAO`, `StaffDAO`,...). |
-| **Thành viên 2** | **Controller Layer** | Xây dựng các lớp xử lý nghiệp vụ (`AuthController`, `OrderController`, `InventoryController`, `PayrollController`, `CustomerController`). |
-| **Thành viên 3** | **UI/UX (GUI Layer)** | Thiết kế giao diện người dùng (Màn hình đăng nhập, Bảng điều khiển chính, Quản lý đơn hàng, Quản lý kho, Quản lý nhân sự). |
+| View | (chưa có) | Giao diện web, chỉ gọi các lớp `bus` |
+| Controller | `bus`, `dto`, `exception`, `dao` (interface) | `AuthBUS`, `CakeBUS`, `OrderBUS`, `ManagementBUS`; các lớp dữ liệu `Cake`, `Order`, `OrderDetail`, `User`, `Customer`, `Cashier`; interface `ICakeDAO`, `IOrderDAO`, `IUserDAO` |
+| Database | `dao.postgres`, thư mục `database/` | `PostgresCakeDAO`, `PostgresOrderDAO`, `PostgresUserDAO`, `DBConnection`; `schema.sql`, `seed.sql`. Mọi câu SQL được viết tay và chạy bằng `PreparedStatement` |
 
----
+`dao.mock` chứa dữ liệu giả để Controller test khi chưa có database. Để dùng PostgreSQL, thay `new MockXxxDAO()` bằng `new PostgresXxxDAO()`.
 
-## 📁 Cấu Trúc Thư Mục Dự Án (Project Structure)
+## Cấu trúc thư mục
 
 ```text
-BakeryManagementSystem/
-├── .gitignore
+BakeryShopManagement/
 ├── README.md
-├── database_script.sql          # Script tạo bảng & chèn dữ liệu PostgreSQL
-└── src/
-    └── main/
-        ├── java/
-        │   └── com/bakery/
-        │       ├── database/    # Tầng Database (DAO, JDBC Connection)
-        │       ├── model/       # Tầng Model / Entities (Person, Product, Order,...)
-        │       ├── controller/  # Tầng Controller (Business Logic)
-        │       └── view/        # Tầng GUI / UI
-        └── resources/           # File cấu hình (db.properties, icons, images)
-
+├── db.properties.example        # mẫu cấu hình kết nối (copy thành db.properties)
+├── database/
+│   ├── schema.sql               # tạo 7 bảng
+│   ├── seed.sql                 # 40 bánh, tài khoản, khách mẫu, đơn hàng mẫu
+│   ├── controller_changes.patch # các chỗ đã sửa nhẹ trong code Controller
+│   └── README_DATABASE.md
+└── Logic/
+    ├── lib/postgresql-42.7.2.jar
+    └── src/
+        ├── bus/                 # Controller: logic nghiệp vụ
+        ├── dto/                 # các lớp dữ liệu
+        ├── exception/
+        ├── dao/                 # interface của tầng Database
+        │   ├── mock/            # DAO giả (dữ liệu trong bộ nhớ)
+        │   └── postgres/        # DAO thật dùng PostgreSQL
+        └── main/                # MainTest (Mock), PostgresDemoTest (PostgreSQL)
 ```
 
----
+## Cài đặt và chạy
 
-## 🛠️ Công Nghệ Sử Dụng (Tech Stack)
+1. Cài **JDK 17+** và **PostgreSQL**.
+2. Tạo database và nạp dữ liệu:
+   ```
+   createdb -U postgres bakery_db
+   psql -U postgres -d bakery_db -f database/schema.sql
+   psql -U postgres -d bakery_db -f database/seed.sql
+   ```
+3. Copy `db.properties.example` thành `db.properties` (cùng thư mục với README này) và sửa user, password PostgreSQL của bạn. File này không được commit.
+4. Trong IntelliJ: File > Project Structure > Libraries > + > Java > chọn `Logic/lib/postgresql-42.7.2.jar`.
+5. Chạy `main.PostgresDemoTest` để xem toàn bộ luồng Customer và Cashier in ra terminal (mong đợi dòng cuối `RESULT: 42 passed, 0 failed`). Chạy lại `schema.sql` và `seed.sql` trước mỗi lần chạy vì chương trình thay đổi dữ liệu.
 
-* **Ngôn ngữ:** Java (JDK 17+)
-* **Cơ sở dữ liệu:** PostgreSQL
-* **Kết nối DB:** Java Database Connectivity (JDBC)
-* **Giao diện:** Swing / JavaFX / Web
-* **Công cụ quản lý mã nguồn:** Git & GitHub
+## Tài khoản đăng nhập
 
----
+| Vai trò | Username | Password |
+| :--- | :--- | :--- |
+| Customer | `Customer` | `1234` |
+| Cashier | `Cashier` | `5678` |
 
-## 🚀 Hướng Dẫn Cài Đặt & Chạy Dự Án (Setup Instructions)
+Mật khẩu được lưu dạng bcrypt (pgcrypto) và kiểm tra ngay trong PostgreSQL.
 
-### 1. Yêu cầu môi trường
+## Phân công
 
-* Cài đặt Java Development Kit (JDK 17 trở lên).
-* Cài đặt hệ quản trị CSDL PostgreSQL và pgAdmin.
+| Thành viên | Vai trò | Phần việc |
+| :--- | :--- | :--- |
+| [Tên] | Database | `database/`, `dao.postgres` |
+| [Tên] | Controller | `bus`, `dto`, `exception`, interface `dao`, `dao.mock` |
+| [Tên] | GUI | Giao diện web |
 
-### 2. Thiết lập Database
+## Quy trình Git
 
-1. Mở **pgAdmin** hoặc PostgreSQL CLI.
-2. Tạo một cơ sở dữ liệu mới tên là `bakery_db`.
-3. Chạy file `database_script.sql` ở thư mục gốc để khởi tạo các bảng và dữ liệu mẫu.
-
-### 3. Cấu hình kết nối Java
-
-Chỉnh sửa thông tin `URL`, `USER`, `PASSWORD` trong file:
-`src/main/java/com/bakery/database/DatabaseConnection.java` phù hợp với tài khoản PostgreSQL local của bạn.
-
-### 4. Chạy ứng dụng
-
-Mở dự án trên IDE (IntelliJ IDEA / Eclipse / NetBeans) và khởi chạy file:
-`src/main/java/com/bakery/view/MainDashboard.java` (hoặc `LoginFrame.java`).
-
----
-
-## 🌿 Quy Trình Làm Việc Với Git (Git Workflow)
-
-1. Không push code trực tiếp lên nhánh `main`.
-2. Mỗi tính năng mới tạo một nhánh riêng từ `main`:
-```bash
-git checkout main
-git pull origin main
-git checkout -b feature/ten-tinh-nang
-
-```
-
-
-3. Sau khi hoàn thành, tạo **Pull Request (PR)** trên GitHub để Trưởng nhóm review và merge vào `main`.
-
-```
-
-```
+1. Không push trực tiếp lên nhánh `main`.
+2. Mỗi tính năng tạo một nhánh riêng từ `main`:
+   ```
+   git checkout main
+   git pull origin main
+   git checkout -b feature/ten-tinh-nang
+   ```
+3. Hoàn thành thì tạo Pull Request để cả nhóm review rồi merge vào `main`.

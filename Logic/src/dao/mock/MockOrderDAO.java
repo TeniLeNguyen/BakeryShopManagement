@@ -8,6 +8,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 public class MockOrderDAO implements IOrderDAO {
@@ -78,5 +80,22 @@ public class MockOrderDAO implements IOrderDAO {
                 .filter(o -> o.getStatus() == OrderStatus.PAID)
                 .filter(o -> o.getOrderDate() != null && o.getOrderDate().toLocalDate().equals(date))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public Map<LocalDate, Double> getRevenueByDateRange(LocalDate from, LocalDate to) {
+        Map<LocalDate, Double> result = new TreeMap<>();
+        for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) {
+            result.put(d, 0.0);
+        }
+        for (Order o : orders) {
+            if (o.getStatus() == OrderStatus.PAID && o.getOrderDate() != null) {
+                LocalDate d = o.getOrderDate().toLocalDate();
+                if (result.containsKey(d)) {
+                    result.merge(d, o.getTotalAmount(), Double::sum);
+                }
+            }
+        }
+        return result;
     }
 }

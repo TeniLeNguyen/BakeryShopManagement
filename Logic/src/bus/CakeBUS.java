@@ -33,8 +33,13 @@ public class CakeBUS {
         return filterCakes(null, null, minPrice, maxPrice);
     }
 
-    // Overloading Method 3: Filter cake by all criteria
+    // Overloading Method 3: Filter cake by keyword, category and price range
     public List<Cake> filterCakes(String keyword, String category, Double minPrice, Double maxPrice) {
+        return filterCakes(keyword, category, null, minPrice, maxPrice);
+    }
+
+    // Overloading Method 4: Filter cake by all criteria (including ingredient)
+    public List<Cake> filterCakes(String keyword, String category, String ingredient, Double minPrice, Double maxPrice) {
         List<Cake> allCakes = cakeDAO.getAllCakes();
         if (allCakes == null) return new ArrayList<>();
 
@@ -43,6 +48,8 @@ public class CakeBUS {
                          c.getName().toLowerCase().contains(keyword.trim().toLowerCase()))
             .filter(c -> category == null || category.trim().isEmpty() || category.equalsIgnoreCase("ALL") ||
                          c.getCategory().equalsIgnoreCase(category.trim()))
+            .filter(c -> ingredient == null || ingredient.trim().isEmpty() ||
+                         c.getIngredients().stream().anyMatch(i -> i.toLowerCase().contains(ingredient.trim().toLowerCase())))
             .filter(c -> minPrice == null || c.getPrice() >= minPrice)
             .filter(c -> maxPrice == null || c.getPrice() <= maxPrice)
             .collect(Collectors.toList());

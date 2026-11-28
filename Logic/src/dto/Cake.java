@@ -1,5 +1,8 @@
 package dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Cake {
     private int id;
     private String name;
@@ -8,6 +11,7 @@ public class Cake {
     private int stock;
     private String description;
     private String imagePath;
+    private List<String> ingredients = new ArrayList<>();
 
     public Cake() {
     }
@@ -42,4 +46,7 @@ public class Cake {
 
     public String getImagePath() { return imagePath; }
     public void setImagePath(String imagePath) { this.imagePath = imagePath; }
+
+    public List<String> getIngredients() { return ingredients; }
+    public void setIngredients(List<String> ingredients) { this.ingredients = ingredients; }
 }
