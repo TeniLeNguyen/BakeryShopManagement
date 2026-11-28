@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/27"
+           xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="1180"
+           prefHeight="720"
+           stylesheets="@login.css">
+
+    <children>
+        <HBox spacing="0" styleClass="page-shell">
+
+            <!-- LEFT PANEL -->
+            <VBox prefWidth="490"
+                  minWidth="430"
+                  styleClass="brand-panel"
+                  alignment="CENTER_LEFT"
+                  spacing="0">
+
+                <padding>
+                    <Insets top="55" right="55"
+                            bottom="45" left="65"/>
+                </padding>
+
+                <children>
+
+                    <VBox spacing="7">
+                        <Label text="L V T"
+                               styleClass="brand-monogram"/>
+
+                        <Label text="MAISON"
+                               styleClass="brand-name"/>
+
+                        <Label text="A R T I S A N   P Â T I S S E R I E"
+                               styleClass="brand-subtitle"/>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <VBox spacing="18">
+                        <Label text="THE ART OF"
+                               styleClass="hero-eyebrow"/>
+
+                        <Label text="Sweet&#10;Moments."
+                               styleClass="hero-title"
+                               wrapText="true"/>
+
+                        <Region maxHeight="1"
+                                styleClass="gold-line"/>
+
+                        <Label text="Where craftsmanship meets elegance.&#10;Made with passion, served with love."
+                               styleClass="hero-description"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <Label text="EST. 2026  |  MADE WITH LOVE"
+                           styleClass="brand-footer"/>
+
+                </children>
+            </VBox>
+
+            <!-- RIGHT PANEL: TRUE CENTER ALIGNMENT -->
+            <StackPane HBox.hgrow="ALWAYS"
+                       styleClass="form-panel"
+                       alignment="CENTER">
+
+                <children>
+
+                    <VBox prefWidth="390"
+                          maxWidth="390"
+                          alignment="CENTER_LEFT"
+                          spacing="19"
+                          styleClass="login-content">
+
+                        <children>
+
+                            <Label text="WELCOME BACK"
+                                   styleClass="form-eyebrow"/>
+
+                            <Label text="A little sweetness&#10;awaits you."
+                                   styleClass="form-title"
+                                   wrapText="true"/>
+
+                            <Label text="Sign in to access your bakery workspace."
+                                   styleClass="form-description"
+                                   wrapText="true"/>
+
+                            <Region prefHeight="17"/>
+
+                            <!-- USERNAME -->
+                            <VBox spacing="9">
+                                <Label text="USERNAME"
+                                       styleClass="field-label"/>
+
+                                <TextField promptText="Enter your username"
+                                           styleClass="input-field"
+                                           prefHeight="49"/>
+                            </VBox>
+
+                            <!-- PASSWORD -->
+                            <VBox spacing="9">
+                                <Label text="PASSWORD"
+                                       styleClass="field-label"/>
+
+                                <PasswordField promptText="Enter your password"
+                                               styleClass="input-field"
+                                               prefHeight="49"/>
+                            </VBox>
+
+                            <!-- OPTIONS -->
+                            <HBox alignment="CENTER_LEFT">
+                                <CheckBox text="Remember me"
+                                          styleClass="remember-check"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Hyperlink text="Forgot password?"
+                                           styleClass="forgot-link"/>
+                            </HBox>
+
+                            <!-- BUTTON -->
+                            <Button text="SIGN IN"
+                                    maxWidth="Infinity"
+                                    prefHeight="51"
+                                    styleClass="sign-in-button"/>
+
+                            <Label text="SECURE ACCESS  •  LVT MAISON"
+                                   styleClass="security-note"
+                                   maxWidth="Infinity"
+                                   alignment="CENTER"/>
+
+                        </children>
+                    </VBox>
+
+                </children>
+            </StackPane>
+
+        </HBox>
+    </children>
+</StackPane>
