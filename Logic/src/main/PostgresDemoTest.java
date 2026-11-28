@@ -55,7 +55,7 @@ public class PostgresDemoTest {
         for (Cake c : cakes) {
             System.out.println(String.format(Locale.US, "   #%-2d %-32s %-14s %10s%s   %s",
                     c.getId(), c.getName(), c.getCategory(), vnd(c.getPrice()),
-                    showStock ? "   stock: " + c.getStock() : "", c.getImagePath()));
+                    showStock ? "   stock: " + c.getStock() : "", c.getImagePath().replace("images/products/", "")));
         }
     }
 
@@ -87,8 +87,9 @@ public class PostgresDemoTest {
 
         title("CUSTOMER: MENU, FILTER, DETAILS");
         List<Cake> menu = cakeBUS.getMenu();
-        check("menu has 40 cakes", menu.size() == 40);
-        check("images are pic1, pic2, ...", menu.get(0).getImagePath().equals("pic1") && menu.get(39).getImagePath().equals("pic40"));
+        check("menu has 33 cakes (the menu of the GUI)", menu.size() == 33);
+        check("images are the files of the GUI (images/products/M101..., M704...)",
+                menu.get(0).getImagePath().startsWith("images/products/M101") && menu.get(32).getImagePath().startsWith("images/products/M704"));
         System.out.println("   First 5 cakes of the menu (customers do not see the stock):");
         printCakes(menu.subList(0, 5), false);
 
@@ -99,7 +100,7 @@ public class PostgresDemoTest {
         check("price range 15,000 - 18,000 -> 4 cookies", cakeBUS.filterCakes(15000.0, 18000.0).size() == 4);
         check("name contains 'matcha' -> 4 cakes", cakeBUS.filterCakes("matcha").size() == 4);
         List<Cake> oreo = cakeBUS.filterCakes(null, null, "oreo", null, null);
-        check("ingredient 'oreo' -> Oreo cheesecake slice", oreo.size() == 1 && oreo.get(0).getName().equals("Oreo cheesecake slice"));
+        check("ingredient 'oreo' -> Oreo Cheesecake Slice", oreo.size() == 1 && oreo.get(0).getName().equals("Oreo Cheesecake Slice"));
         check("ingredient 'almond' -> Almond croissant", cakeBUS.filterCakes(null, null, "almond", null, null).size() == 1);
 
         Cake detail = cakeBUS.getProductDetails(1);
@@ -151,7 +152,7 @@ public class PostgresDemoTest {
         System.out.println("   Low stock (<= 12 units):");
         List<Cake> low = cakeBUS.getLowStockCakes(12);
         printCakes(low, true);
-        check("3 cakes have 12 units or less", low.size() == 3);
+        check("2 cakes have 12 units or less", low.size() == 2);
 
         List<Customer> byPhone = managementBUS.searchCustomers("0901112222");
         System.out.println("   Search customer by phone 0901112222: " + byPhone.get(0).getProfileSummary());
@@ -205,7 +206,7 @@ public class PostgresDemoTest {
         check("7 days in the range", week.size() == 7);
         check("revenue 6 days ago = 162,000", week.get(LocalDate.now().minusDays(6)) == 162000.0);
         check("revenue 3 days ago = 95,000", week.get(LocalDate.now().minusDays(3)) == 95000.0);
-        check("total of 7 days = 993,000 (cancelled orders not counted)", total == 993000.0);
+        check("total of 7 days = 990,000 (cancelled orders not counted)", total == 990000.0);
         authBUS.logout();
 
         title("RULES AFTER PAYMENT");

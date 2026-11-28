@@ -21,7 +21,7 @@ GUI (View)  ──>  Controller (bus)  ──>  Database (dao.postgres)  ──>
 
 | Tầng | Package (trong module `Logic`) | Nội dung |
 | :--- | :--- | :--- |
-| View | (chưa có) | Giao diện web, chỉ gọi các lớp `bus` |
+| View | `src/main/java/com/bakery/bakerymanagementsystem` | Giao diện JavaFX (đăng nhập, Customer, dashboard). Hiện chưa nối với `bus`; màn hình Cashier đang được làm |
 | Controller | `bus`, `dto`, `exception`, `dao` (interface) | `AuthBUS`, `CakeBUS`, `OrderBUS`, `ManagementBUS`; các lớp dữ liệu `Cake`, `Order`, `OrderDetail`, `User`, `Customer`, `Cashier`; interface `ICakeDAO`, `IOrderDAO`, `IUserDAO` |
 | Database | `dao.postgres`, thư mục `database/` | `PostgresCakeDAO`, `PostgresOrderDAO`, `PostgresUserDAO`, `DBConnection`; `schema.sql`, `seed.sql`. Mọi câu SQL được viết tay và chạy bằng `PreparedStatement` |
 
@@ -35,9 +35,10 @@ BakeryShopManagement/
 ├── db.properties.example        # mẫu cấu hình kết nối (copy thành db.properties)
 ├── database/
 │   ├── schema.sql               # tạo 7 bảng
-│   ├── seed.sql                 # 40 bánh, tài khoản, khách mẫu, đơn hàng mẫu
+│   ├── seed.sql                 # 33 bánh (menu của GUI), tài khoản, khách mẫu, đơn hàng mẫu
 │   ├── controller_changes.patch # các chỗ đã sửa nhẹ trong code Controller
 │   └── README_DATABASE.md
+├── pom.xml, src/main/       # giao diện JavaFX (Maven)
 └── Logic/
     ├── lib/postgresql-42.7.2.jar
     └── src/
@@ -52,7 +53,7 @@ BakeryShopManagement/
 
 ## Cài đặt và chạy
 
-1. Cài **JDK 17+** và **PostgreSQL**.
+1. Cài **JDK** (đúng phiên bản trong `pom.xml`) và **PostgreSQL**.
 2. Tạo database và nạp dữ liệu:
    ```
    createdb -U postgres bakery_db
