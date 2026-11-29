@@ -578,11 +578,22 @@ public class CustomerController {
         }
 
         // 2) Search the resource folder when it is available as a normal directory.
+
         URL folderUrl = getClass().getResource(resourceFolder);
+
         if (folderUrl != null && "file".equalsIgnoreCase(folderUrl.getProtocol())) {
-            URL found = findMatchingFile(Paths.get(folderUrl.getPath()), productId);
-            if (found != null) return found;
+            try {
+                Path folderPath = Paths.get(folderUrl.toURI());
+
+                URL found = findMatchingFile(folderPath, productId);
+                if (found != null) return found;
+
+            } catch (Exception e) {
+                System.err.println("Cannot access product image folder: "
+                        + e.getMessage());
+            }
         }
+
 
         // 3) Fallback for IntelliJ projects where images were copied beside
         //    the source package or resources have not yet been rebuilt.
