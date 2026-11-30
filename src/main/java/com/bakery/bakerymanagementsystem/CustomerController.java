@@ -1,5 +1,6 @@
 package com.bakery.bakerymanagementsystem;
 
+
 import bus.AuthBUS;
 import bus.CakeBUS;
 import bus.OrderBUS;
@@ -13,6 +14,7 @@ import dto.Order;
 import dto.OrderDetail;
 import dto.OrderStatus;
 import exception.BakeryException;
+
 
 import javafx.application.Platform;
 import javafx.animation.KeyFrame;
@@ -39,6 +41,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
 import javafx.stage.StageStyle;
 
+
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -48,6 +51,7 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+
 
 public class CustomerController {
     @FXML private FlowPane productGrid;
@@ -92,11 +96,13 @@ public class CustomerController {
     @FXML private ImageView welcomePosterImage;
     @FXML private Label posterPlaceholderLabel;
 
+
     private final ICakeDAO cakeDAO = new PostgresCakeDAO();
     private final IOrderDAO orderDAO = new PostgresOrderDAO();
     private final CakeBUS cakeBUS = new CakeBUS(cakeDAO);
     private final OrderBUS orderBUS = new OrderBUS(orderDAO, cakeDAO);
     private final dao.IUserDAO userDAO = new dao.postgres.PostgresUserDAO();
+
 
     private final ObservableList<Product> cart = FXCollections.observableArrayList();
     private final List<Product> products = new ArrayList<>();
@@ -116,6 +122,7 @@ public class CustomerController {
     private double pendingStorefrontPixelOffset = Double.NaN;
     private double pendingMainCartPixelOffset = Double.NaN;
     private double pendingCollectionCartPixelOffset = Double.NaN;
+
 
     @FXML
     public void initialize() {
@@ -157,6 +164,7 @@ public class CustomerController {
         if (maxPriceField != null) maxPriceField.textProperty().addListener((obs, oldValue, newValue) -> renderProducts());
     }
 
+
     private void syncAccountFromSession() {
         if (AuthBUS.currentUser != null) {
             if (AuthBUS.currentUser.getFullName() != null && !AuthBUS.currentUser.getFullName().isBlank()) {
@@ -171,6 +179,7 @@ public class CustomerController {
         }
     }
 
+
     private void loadBrandLogos() {
         URL logoUrl = firstExistingResource(
                 "/com/bakery/bakerymanagementsystem/images/lvt-maison-logo.png",
@@ -184,6 +193,7 @@ public class CustomerController {
                     "src/main/resources/com/bakery/bakerymanagementsystem/images/");
             return;
         }
+
 
         try {
             Image logo = new Image(logoUrl.toExternalForm(), false);
@@ -203,8 +213,10 @@ public class CustomerController {
         }
     }
 
+
     private void loadWelcomePoster() {
         if (welcomePosterImage == null || welcomeOverlay == null) return;
+
 
         welcomeOverlay.setStyle("-fx-background-color: transparent;");
         welcomeOverlay.setPickOnBounds(false);
@@ -212,6 +224,7 @@ public class CustomerController {
         welcomePosterImage.setSmooth(true);
         welcomePosterImage.fitWidthProperty().bind(welcomeOverlay.widthProperty().multiply(0.62));
         welcomePosterImage.fitHeightProperty().bind(welcomeOverlay.heightProperty().multiply(0.72));
+
 
         URL posterUrl = firstExistingResource(
                 "/com/bakery/bakerymanagementsystem/images/welcome-poster.png",
@@ -223,6 +236,7 @@ public class CustomerController {
             posterUrl = findImageOnDisk("welcome-poster", ".png", ".jpg", ".jpeg");
             if (posterUrl == null) posterUrl = findImageOnDisk("banner-01", ".jpg", ".png", ".jpeg");
         }
+
 
         if (posterUrl != null) {
             Image poster = new Image(posterUrl.toExternalForm(), true);
@@ -244,13 +258,16 @@ public class CustomerController {
         }
     }
 
+
     private void loadHomeBanners() {
         if (homeBannerImage == null || homeBannerFrame == null) return;
+
 
         homeBannerImage.setPreserveRatio(true);
         homeBannerImage.setSmooth(true);
         homeBannerImage.fitWidthProperty().bind(homeBannerFrame.widthProperty());
         homeBannerImage.fitHeightProperty().bind(homeBannerFrame.heightProperty());
+
 
         for (int i = 1; i <= 5; i++) {
             String fileName = String.format(Locale.ROOT, "banner-%02d", i);
@@ -271,6 +288,7 @@ public class CustomerController {
             }
         }
 
+
         if (homeBanners.isEmpty()) {
             homeBannerImage.setImage(null);
             if (homeBannerFallback != null) {
@@ -280,11 +298,13 @@ public class CustomerController {
             return;
         }
 
+
         if (homeBannerFallback != null) {
             homeBannerFallback.setVisible(false);
             homeBannerFallback.setManaged(false);
         }
         showBanner(0);
+
 
         if (homeBanners.size() > 1) {
             bannerTimeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
@@ -296,12 +316,14 @@ public class CustomerController {
         }
     }
 
+
     private void showBanner(int index) {
         if (homeBannerImage != null && !homeBanners.isEmpty()) {
             activeBannerIndex = Math.floorMod(index, homeBanners.size());
             homeBannerImage.setImage(homeBanners.get(activeBannerIndex));
         }
     }
+
 
     private URL findImageOnDisk(String baseName, String... extensions) {
         Path project = Paths.get(System.getProperty("user.dir"));
@@ -327,6 +349,7 @@ public class CustomerController {
         return null;
     }
 
+
     private URL firstExistingResource(String... paths) {
         for (String path : paths) {
             URL url = getClass().getResource(path);
@@ -334,6 +357,7 @@ public class CustomerController {
         }
         return null;
     }
+
 
     @FXML private void enterMaison() {
         if (welcomeOverlay != null) {
@@ -345,6 +369,7 @@ public class CustomerController {
             storefrontScroll.setManaged(true);
         }
     }
+
 
     private void buildCategorySlider() {
         if (categorySlider == null) return;
@@ -397,9 +422,11 @@ public class CustomerController {
         }
     }
 
+
     private void loadProducts() {
         products.clear();
         productIdToCakeId.clear();
+
 
         List<Cake> dbCakes = cakeBUS.getMenu();
         if (dbCakes != null && !dbCakes.isEmpty()) {
@@ -412,6 +439,7 @@ public class CustomerController {
             }
             return;
         }
+
 
         add("M101","Vanilla Sponge Cake Slice","Sponge Cake","35,000");
         add("M102","Chocolate Sponge Cake Slice","Sponge Cake","38,000");
@@ -448,6 +476,7 @@ public class CustomerController {
         add("M704","Chocolate Ganache Tart","Tarts","35,000");
     }
 
+
     private String extractProductCode(Cake cake, int index, Pattern codePattern) {
         String source = (cake.getImagePath() != null ? cake.getImagePath() + " " : "")
                 + (cake.getDescription() != null ? cake.getDescription() : "");
@@ -458,6 +487,7 @@ public class CustomerController {
         return "C" + String.format(Locale.ROOT, "%03d", cake.getId() > 0 ? cake.getId() : index + 1);
     }
 
+
     private int resolveCakeId(Product product) {
         Integer mapped = productIdToCakeId.get(product.id);
         if (mapped != null) return mapped;
@@ -465,9 +495,11 @@ public class CustomerController {
         return byCode != null ? byCode.getId() : -1;
     }
 
+
     private void add(String id, String name, String category, String price) {
         products.add(new Product(id, name, category, Integer.parseInt(price.replace(",", ""))));
     }
+
 
     @FXML private void showHome() {
         if (pageStack != null) {
@@ -478,6 +510,7 @@ public class CustomerController {
         }
         if (storefrontScroll != null) storefrontScroll.setVvalue(0);
     }
+
 
     @FXML private void showCollection() {
         activeCategory = "All";
@@ -491,6 +524,7 @@ public class CustomerController {
         if (storefrontScroll != null) storefrontScroll.setVvalue(0);
     }
 
+
     @FXML private void showAll() { activeCategory = "All"; pageTitleLabel.setText("Our Pâtisserie"); renderProducts(); }
     @FXML private void showSponge() { setCategory("Sponge Cake"); }
     @FXML private void showCheesecake() { setCategory("Cheesecake"); }
@@ -500,11 +534,13 @@ public class CustomerController {
     @FXML private void showMuffins() { setCategory("Muffins"); }
     @FXML private void showTarts() { setCategory("Tarts"); }
 
+
     private void setCategory(String category) {
         activeCategory = category;
         pageTitleLabel.setText(category);
         renderProducts();
     }
+
 
     private void renderProducts() {
         if (productGrid == null) return;
@@ -516,6 +552,7 @@ public class CustomerController {
         String ingredient = ingredientFilter == null || ingredientFilter.getValue() == null
                 ? "All ingredients" : ingredientFilter.getValue();
 
+
         List<Product> filtered = products.stream()
                 .filter(p -> activeCategory.equals("All") || p.category.equalsIgnoreCase(activeCategory))
                 .filter(p -> query.isEmpty() || p.name.toLowerCase(Locale.ROOT).contains(query) || p.id.toLowerCase(Locale.ROOT).contains(query))
@@ -523,6 +560,7 @@ public class CustomerController {
                 .filter(p -> ingredient.equals("All ingredients") || productInfoFor(p.id).ingredients.toLowerCase(Locale.ROOT).contains(ingredient.toLowerCase(Locale.ROOT)))
                 .collect(Collectors.toList());
         if (filterCountLabel != null) filterCountLabel.setText(filtered.size() + " / " + products.size() + " pastries");
+
 
         for (Product product : filtered) {
             productGrid.getChildren().add(createProductCard(product));
@@ -536,6 +574,7 @@ public class CustomerController {
         }
     }
 
+
     private long readPriceFilter(TextField field, long fallback) {
         if (field == null || field.getText() == null || field.getText().trim().isEmpty()) return fallback;
         try {
@@ -543,6 +582,7 @@ public class CustomerController {
             return digits.isEmpty() ? fallback : Long.parseLong(digits);
         } catch (NumberFormatException ex) { return fallback; }
     }
+
 
     @FXML private void resetFilters() {
         if (searchField != null) searchField.clear();
@@ -554,11 +594,13 @@ public class CustomerController {
         renderProducts();
     }
 
+
     private VBox createProductCard(Product product) {
         VBox card = new VBox(9);
         card.getStyleClass().add("product-card");
         card.setPrefWidth(220);
         card.setMaxWidth(220);
+
 
         StackPane imageFrame = new StackPane();
         imageFrame.getStyleClass().add("product-image-frame");
@@ -589,6 +631,7 @@ public class CustomerController {
             imageFrame.getChildren().add(placeholder);
         } else imageFrame.getChildren().add(imageView);
 
+
         Label category = new Label(product.category.toUpperCase(Locale.ROOT));
         category.getStyleClass().add("product-category");
         Label name = new Label(product.name);
@@ -603,13 +646,16 @@ public class CustomerController {
         addButton.setMaxWidth(Double.MAX_VALUE);
         addButton.setOnAction(e -> addToCart(product, 1, addButton));
 
+
         card.setStyle("-fx-cursor: hand;");
         card.setOnMouseClicked(event -> showProductDetails(product));
         addButton.addEventFilter(MouseEvent.MOUSE_CLICKED, MouseEvent::consume);
 
+
         card.getChildren().addAll(imageFrame, category, name, code, price, addButton);
         return card;
     }
+
 
     private void showProductDetails(Product product) {
         final double pagePositionBeforeDialog = scrollPixelOffset(storefrontScroll);
@@ -621,9 +667,11 @@ public class CustomerController {
         dialog.getDialogPane().setPrefWidth(700);
         dialog.getDialogPane().setPrefHeight(455);
 
+
         HBox layout = new HBox(22);
         layout.setPadding(new Insets(20, 24, 20, 24));
         layout.setAlignment(javafx.geometry.Pos.TOP_LEFT);
+
 
         StackPane photoFrame = new StackPane();
         photoFrame.setMinSize(245, 285);
@@ -644,6 +692,7 @@ public class CustomerController {
             placeholder.setStyle("-fx-font-family: 'Georgia'; -fx-font-size: 18px; -fx-text-fill: #8B7254;");
             photoFrame.getChildren().add(placeholder);
         }
+
 
         VBox details = new VBox(9);
         details.setPrefWidth(390);
@@ -675,6 +724,7 @@ public class CustomerController {
         quantityRow.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         quantityRow.getChildren().get(0).setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #9A7952;");
 
+
         VBox detailText = new VBox(9, category, name, price, description, new Separator(),
                 ingredientsHeading, ingredients, allergenHeading, allergens, quantityRow);
         detailText.getStyleClass().add("detail-text-panel");
@@ -687,6 +737,7 @@ public class CustomerController {
         VBox.setVgrow(detailScroll, Priority.ALWAYS);
         layout.getChildren().addAll(photoFrame, details);
         dialog.getDialogPane().setContent(layout);
+
 
         ButtonType addType = new ButtonType("ADD TO BAG  ✦", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(addType, ButtonType.CLOSE);
@@ -712,6 +763,7 @@ public class CustomerController {
         restoreStorefrontPositionAfterDialog(pagePositionBeforeDialog);
     }
 
+
     private void restoreStorefrontPositionAfterDialog(double pixelOffset) {
         if (storefrontScroll == null) return;
         Platform.runLater(() -> Platform.runLater(() -> Platform.runLater(() -> {
@@ -720,6 +772,7 @@ public class CustomerController {
             lastStableStorefrontV = storefrontScroll.getVvalue();
         })));
     }
+
 
     private ProductInfo productInfoFor(String id) {
         int cakeId = productIdToCakeId.getOrDefault(id, -1);
@@ -736,6 +789,7 @@ public class CustomerController {
         }
         return defaultInfoByCode(id);
     }
+
 
     private ProductInfo defaultInfoByCode(String id) {
         switch (id) {
@@ -776,6 +830,7 @@ public class CustomerController {
         }
     }
 
+
     private static class ProductInfo {
         final String description;
         final String ingredients;
@@ -787,14 +842,17 @@ public class CustomerController {
         }
     }
 
+
     private URL findProductImage(String productId) {
         String resourceFolder = "/com/bakery/bakerymanagementsystem/images/products/";
         String[] extensions = {".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"};
+
 
         for (String extension : extensions) {
             URL exact = getClass().getResource(resourceFolder + productId + extension);
             if (exact != null) return exact;
         }
+
 
         URL folderUrl = getClass().getResource(resourceFolder);
         if (folderUrl != null && "file".equalsIgnoreCase(folderUrl.getProtocol())) {
@@ -803,6 +861,7 @@ public class CustomerController {
                 if (found != null) return found;
             } catch (Exception ignored) { }
         }
+
 
         Path project = Paths.get(System.getProperty("user.dir"));
         List<Path> possibleFolders = Arrays.asList(
@@ -814,15 +873,18 @@ public class CustomerController {
                 project.resolve("src/main/java/com/bakery/bakerymanagementsystem/images")
         );
 
+
         for (Path folder : possibleFolders) {
             URL found = findMatchingFile(folder, productId);
             if (found != null) return found;
         }
 
+
         System.err.println("Product image not found for " + productId
                 + ". Expected it in images/products with a filename starting with " + productId);
         return null;
     }
+
 
     private URL findMatchingFile(Path folder, String productId) {
         if (folder == null || !Files.isDirectory(folder)) return null;
@@ -848,10 +910,12 @@ public class CustomerController {
         }
     }
 
+
     private void prepareMaisonDialog(Dialog<?> dialog) {
         String headingText = dialog.getDialogPane().getHeaderText();
         String heading = (headingText == null || headingText.trim().isEmpty())
                 ? "A LITTLE MOMENT AT THE MAISON" : headingText;
+
 
         dialog.initStyle(StageStyle.TRANSPARENT);
         if (productGrid != null && productGrid.getScene() != null
@@ -859,6 +923,7 @@ public class CustomerController {
             dialog.initOwner(productGrid.getScene().getWindow());
         }
         dialog.initModality(javafx.stage.Modality.WINDOW_MODAL);
+
 
         DialogPane pane = dialog.getDialogPane();
         URL maisonStyles = CustomerController.class.getResource("customer.css");
@@ -868,6 +933,7 @@ public class CustomerController {
         pane.getStyleClass().add("maison-dialog");
         pane.setGraphic(null);
         pane.setHeaderText(null);
+
 
         Label brand = new Label("LVT  ·  MAISON PÂTISSERIE");
         brand.getStyleClass().add("maison-dialog-brand");
@@ -888,6 +954,7 @@ public class CustomerController {
                 + "-fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; "
                 + "-fx-padding: 0; -fx-background-radius: 12px; -fx-border-radius: 12px; "
                 + "-fx-effect: dropshadow(gaussian, rgba(48,17,22,0.28), 24, 0.18, 0, 9);");
+
 
         dialog.setOnShown(event -> Platform.runLater(() -> {
             if (pane.getScene() != null) {
@@ -928,6 +995,7 @@ public class CustomerController {
             }
         }));
 
+
         final double[] dragOffset = new double[2];
         customHeader.setOnMousePressed(event -> {
             if (pane.getScene() != null && pane.getScene().getWindow() != null) {
@@ -943,6 +1011,7 @@ public class CustomerController {
         });
     }
 
+
     @FXML
     private void showBag() {
         Dialog<ButtonType> dialog = new Dialog<>();
@@ -953,6 +1022,7 @@ public class CustomerController {
         dialog.getDialogPane().setPrefHeight(Region.USE_COMPUTED_SIZE);
         dialog.getDialogPane().setMaxHeight(620);
 
+
         VBox content = new VBox(13);
         content.setPadding(new Insets(18, 22, 14, 22));
         Label title = new Label("Your shopping bag");
@@ -961,6 +1031,7 @@ public class CustomerController {
                 ? "A little sweetness is waiting to be discovered."
                 : "Everything you have chosen, gathered in one place.");
         subtitle.getStyleClass().add("orders-subtitle");
+
 
         VBox rows = new VBox(9);
         rows.getStyleClass().add("bag-dialog-rows");
@@ -982,6 +1053,7 @@ public class CustomerController {
                 row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
                 row.getStyleClass().add("bag-dialog-row");
 
+
                 VBox info = new VBox(4);
                 Label name = new Label(product.name);
                 name.getStyleClass().add("bag-dialog-name");
@@ -989,6 +1061,7 @@ public class CustomerController {
                 unitPrice.getStyleClass().add("bag-dialog-price");
                 info.getChildren().addAll(name, unitPrice);
                 HBox.setHgrow(info, Priority.ALWAYS);
+
 
                 Label quantity = new Label("× " + product.quantity);
                 quantity.getStyleClass().add("bag-dialog-quantity");
@@ -1022,6 +1095,7 @@ public class CustomerController {
             }
         }
 
+
         long total = cart.stream().mapToLong(p -> (long) p.price * p.quantity).sum();
         int count = cart.stream().mapToInt(p -> p.quantity).sum();
         HBox summary = new HBox();
@@ -1035,12 +1109,14 @@ public class CustomerController {
         totalLabel.getStyleClass().add("bag-dialog-total");
         summary.getChildren().addAll(countLabel, spacer, totalLabel);
 
+
         ScrollPane scroll = new ScrollPane(rows);
         scroll.setFitToWidth(true);
         scroll.setPrefViewportHeight(Math.min(270, Math.max(105, rows.getChildren().size() * 82)));
         scroll.getStyleClass().add("orders-scroll");
         content.getChildren().addAll(title, subtitle, scroll, new Separator(), summary);
         dialog.getDialogPane().setContent(content);
+
 
         ButtonType closeType = new ButtonType("CONTINUE SHOPPING", ButtonBar.ButtonData.CANCEL_CLOSE);
         ButtonType checkoutType = new ButtonType("CONTINUE TO CHECKOUT  ✦", ButtonBar.ButtonData.OK_DONE);
@@ -1051,6 +1127,7 @@ public class CustomerController {
         }
     }
 
+
     @FXML
     private void showMyOrders() {
         homePage.setVisible(false); homePage.setManaged(false);
@@ -1060,6 +1137,7 @@ public class CustomerController {
         renderMyOrders();
         if (storefrontScroll != null) storefrontScroll.setVvalue(0);
     }
+
 
     private List<UiOrder> loadCustomerOrdersFromBus() {
         if (!AuthBUS.isCustomer()) {
@@ -1074,6 +1152,7 @@ public class CustomerController {
             int cid = resolveCakeId(p);
             if (cid > 0) byCakeId.put(cid, p);
         }
+
 
         List<UiOrder> mapped = new ArrayList<>();
         for (Order o : dbOrders) {
@@ -1097,6 +1176,7 @@ public class CustomerController {
         return mapped;
     }
 
+
     private void renderMyOrders() {
         ordersListBox.getChildren().clear();
         List<UiOrder> ordersToShow = loadCustomerOrdersFromBus();
@@ -1115,6 +1195,7 @@ public class CustomerController {
             return;
         }
 
+
         for (UiOrder order : ordersToShow) {
             VBox card = new VBox(12);
             card.getStyleClass().add("order-history-card");
@@ -1128,6 +1209,7 @@ public class CustomerController {
             summary.getChildren().addAll(orderName, itemSummary);
             HBox.setHgrow(summary, Priority.ALWAYS);
 
+
             VBox totalBox = new VBox(5);
             totalBox.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
             Label total = new Label("₫" + money.format(order.total));
@@ -1138,12 +1220,14 @@ public class CustomerController {
             totalBox.getChildren().addAll(total, status);
             top.getChildren().addAll(summary, totalBox);
 
+
             VBox itemLines = new VBox(7);
             for (Product item : order.items) {
                 Label line = new Label(item.name + "   ×   " + item.quantity);
                 line.getStyleClass().add("order-history-item");
                 itemLines.getChildren().add(line);
             }
+
 
             HBox bottom = new HBox();
             bottom.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
@@ -1187,6 +1271,7 @@ public class CustomerController {
         }
     }
 
+
     @FXML
     private void showMyAccount() {
         syncAccountFromSession();
@@ -1199,12 +1284,14 @@ public class CustomerController {
         if (storefrontScroll != null) storefrontScroll.setVvalue(0);
     }
 
+
     @FXML
     private void enableAccountEdit() {
         setAccountEditMode(true);
         if (accountStatusLabel != null) accountStatusLabel.setText("Edit your details, then save or cancel your changes.");
         if (accountNameField != null) accountNameField.requestFocus();
     }
+
 
     @FXML
     private void cancelAccountEdit() {
@@ -1213,11 +1300,13 @@ public class CustomerController {
         if (accountStatusLabel != null) accountStatusLabel.setText("Changes discarded. Your displayed profile is unchanged.");
     }
 
+
     @FXML
     private void saveAccountProfile() {
         String name = accountNameField == null ? "" : accountNameField.getText().trim();
         String phone = accountPhoneField == null ? "" : accountPhoneField.getText().trim();
         String email = accountEmailField == null ? "" : accountEmailField.getText().trim();
+
 
         if (name.isEmpty()) {
             showAccountValidationError("Please enter your full name.", accountNameField);
@@ -1232,6 +1321,7 @@ public class CustomerController {
             return;
         }
 
+
         if (AuthBUS.currentUser != null) {
             boolean ok = userDAO.updateUserProfile(AuthBUS.currentUser.getId(), name, phone);
             if (!ok) {
@@ -1242,12 +1332,14 @@ public class CustomerController {
             AuthBUS.currentUser.setPhone(phone);
         }
 
+
         savedAccountName = name;
         savedAccountPhone = phone;
         savedAccountEmail = email;
         renderAccountProfile();
         setAccountEditMode(false);
         if (accountStatusLabel != null) accountStatusLabel.setText("Profile saved to database.");
+
 
         savedAccountName = name;
         savedAccountPhone = phone;
@@ -1257,6 +1349,7 @@ public class CustomerController {
         if (accountStatusLabel != null) accountStatusLabel.setText("Profile updated for this session.");
     }
 
+
     private void showAccountValidationError(String message, TextField field) {
         if (accountStatusLabel != null) accountStatusLabel.setText(message);
         if (field != null) {
@@ -1265,11 +1358,13 @@ public class CustomerController {
         }
     }
 
+
     private void renderAccountProfile() {
         if (accountNameField != null) accountNameField.setText(savedAccountName);
         if (accountPhoneField != null) accountPhoneField.setText(savedAccountPhone);
         if (accountEmailField != null) accountEmailField.setText(savedAccountEmail);
     }
+
 
     private void setAccountEditMode(boolean editing) {
         accountEditMode = editing;
@@ -1281,6 +1376,7 @@ public class CustomerController {
         setAccountControlVisible(accountCancelButton, editing);
     }
 
+
     private void setAccountControlVisible(Control control, boolean visible) {
         if (control != null) {
             control.setVisible(visible);
@@ -1288,17 +1384,21 @@ public class CustomerController {
         }
     }
 
+
     private void addToCart(Product product) {
         addToCart(product, 1, null);
     }
+
 
     private void addToCart(Product product, int quantity) {
         addToCart(product, quantity, null);
     }
 
+
     private void addToCart(Product product, int quantity, Node origin) {
         addToCart(product, quantity, origin, null);
     }
+
 
     private void addToCart(Product product, int quantity, Node origin, Point2D capturedPoint) {
         captureCartMutationScroll();
@@ -1314,9 +1414,11 @@ public class CustomerController {
         playConfettiBurst(origin, capturedPoint);
     }
 
+
     private void playConfettiBurst(Node origin) {
         playConfettiBurst(origin, null);
     }
+
 
     private void playConfettiBurst(Node origin, Point2D capturedPoint) {
         if (productGrid == null || productGrid.getScene() == null) return;
@@ -1332,6 +1434,7 @@ public class CustomerController {
         if (point == null) {
             point = new Point2D(layer.getWidth() * 0.5, layer.getHeight() * 0.45);
         }
+
 
         Pane burstLayer = new Pane();
         burstLayer.setMouseTransparent(true);
@@ -1379,6 +1482,7 @@ public class CustomerController {
         all.play();
     }
 
+
     private void captureCartMutationScroll() {
         pendingStorefrontPixelOffset = scrollPixelOffset(storefrontScroll);
         pendingMainCartPixelOffset = scrollPixelOffset(mainCartScroll);
@@ -1388,17 +1492,20 @@ public class CustomerController {
         }
     }
 
+
     private double scrollPixelOffset(ScrollPane pane) {
         if (pane == null || pane.getContent() == null) return 0;
         double range = pane.getContent().getBoundsInLocal().getHeight() - pane.getViewportBounds().getHeight();
         return Math.max(0, pane.getVvalue()) * Math.max(0, range);
     }
 
+
     private void restoreScrollPixelOffset(ScrollPane pane, double offset) {
         if (pane == null || pane.getContent() == null) return;
         double range = pane.getContent().getBoundsInLocal().getHeight() - pane.getViewportBounds().getHeight();
         pane.setVvalue(range <= 0 ? 0 : Math.max(0, Math.min(1, offset / range)));
     }
+
 
     private void refreshCart() {
         final double pageOffset = Double.isNaN(pendingStorefrontPixelOffset)
@@ -1408,14 +1515,17 @@ public class CustomerController {
         final double collectionOffset = Double.isNaN(pendingCollectionCartPixelOffset)
                 ? scrollPixelOffset(collectionCartScroll) : pendingCollectionCartPixelOffset;
 
+
         int count = cart.stream().mapToInt(p -> p.quantity).sum();
         long total = cart.stream().mapToLong(p -> (long) p.price * p.quantity).sum();
         if (cartCountLabel != null) cartCountLabel.setText(String.valueOf(count));
         if (cartTotalLabel != null) cartTotalLabel.setText("₫" + money.format(total));
         if (collectionCartTotalLabel != null) collectionCartTotalLabel.setText("₫" + money.format(total));
 
+
         renderCartItems(cartItemsBox);
         renderCartItems(collectionCartItemsBox);
+
 
         Platform.runLater(() -> Platform.runLater(() -> Platform.runLater(() -> {
             if (storefrontScroll != null) {
@@ -1430,6 +1540,7 @@ public class CustomerController {
             pendingCollectionCartPixelOffset = Double.NaN;
         })));
     }
+
 
     private void renderCartItems(VBox target) {
         if (target == null) return;
@@ -1464,6 +1575,7 @@ public class CustomerController {
             target.getChildren().add(row);
         }
     }
+
 
     @FXML private void checkout() {
         if (cart.isEmpty()) {
@@ -1526,6 +1638,7 @@ public class CustomerController {
                 }
             }
 
+
             String displayId = createdDbOrderId > 0
                     ? String.format(Locale.ROOT, "LVT-%04d", createdDbOrderId)
                     : String.format(Locale.ROOT, "LVT-%04d", nextUiOrderNumber++);
@@ -1546,6 +1659,7 @@ public class CustomerController {
         }
     }
 
+
     private static class UiOrder {
         final String id;
         final List<Product> items;
@@ -1554,6 +1668,7 @@ public class CustomerController {
         String status = "PENDING";
         UiOrder(String id, List<Product> items, long total) { this.id = id; this.items = items; this.total = total; }
     }
+
 
     private static class Product {
         final String id, name, category;
@@ -1566,3 +1681,4 @@ public class CustomerController {
         Product copyWithQuantity() { Product copy = copy(); copy.quantity = quantity; return copy; }
     }
 }
+

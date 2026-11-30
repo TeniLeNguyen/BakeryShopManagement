@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+
+
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.LineChart?>
@@ -21,6 +24,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+
+
+
 <BorderPane fx:id="root"
             xmlns="http://javafx.com/javafx/27"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -30,6 +36,9 @@
             styleClass="dashboard-root"
             stylesheets="@manager-dashboard.css">
 
+
+
+
     <!-- SIDEBAR -->
     <left>
         <VBox prefWidth="235" styleClass="sidebar" spacing="0">
@@ -38,13 +47,24 @@
             </padding>
             <children>
                 <VBox spacing="5" styleClass="sidebar-brand">
-                    <Label text="L V T" styleClass="sidebar-monogram"/>
-                    <Label text="MAISON" styleClass="sidebar-brand-name"/>
-                    <Label text="ARTISAN PÂTISSERIE" styleClass="sidebar-subtitle"/>
+                    <!-- Put lvt-maison-logo.png in this FXML package's images folder. -->
+                    <ImageView fitWidth="154" fitHeight="154"
+                               preserveRatio="true" smooth="true"
+                               styleClass="sidebar-logo">
+                        <image>
+                            <Image url="@images/lvt-maison-logo.png"/>
+                        </image>
+                    </ImageView>
                 </VBox>
+
+
+
 
                 <Separator styleClass="sidebar-separator"/>
                 <Label text="MAIN MENU" styleClass="menu-heading"/>
+
+
+
 
                 <Button fx:id="dashboardButton"
                         text="   ◈   Dashboard"
@@ -52,11 +72,17 @@
                         onAction="#showDashboard"
                         styleClass="nav-item, nav-active"/>
 
+
+
+
                 <Button fx:id="productsButton"
                         text="   ▧   Products"
                         maxWidth="Infinity"
                         onAction="#showProducts"
                         styleClass="nav-item"/>
+
+
+
 
                 <Button fx:id="ordersButton"
                         text="   ◫   Orders"
@@ -86,8 +112,14 @@
                         onAction="#showMembership"
                         styleClass="nav-item"/>
 
+
+
+
                 <Separator styleClass="sidebar-separator"/>
                 <Label text="OPERATIONS" styleClass="menu-heading"/>
+
+
+
 
                 <Button fx:id="revenueButton" text="   ◷   Revenue" maxWidth="Infinity"
                         onAction="#showRevenue" styleClass="nav-item"/>
@@ -95,7 +127,13 @@
                         visible="false" managed="false" maxWidth="Infinity"
                         onAction="#showReports" styleClass="nav-item"/>
 
+
+
+
                 <Region VBox.vgrow="ALWAYS"/>
+
+
+
 
                 <VBox styleClass="sidebar-footer" spacing="5">
                     <Label text="LVT MAISON" styleClass="footer-brand"/>
@@ -107,9 +145,15 @@
         </VBox>
     </left>
 
+
+
+
     <!-- MAIN PAGE CONTAINER -->
     <center>
         <StackPane fx:id="pageContainer" styleClass="page-container">
+
+
+
 
             <!-- PAGE 1: DASHBOARD -->
             <ScrollPane fx:id="dashboardPage"
@@ -123,6 +167,9 @@
                             <Insets top="28" right="34" bottom="34" left="34"/>
                         </padding>
                         <children>
+
+
+
 
                             <!-- HEADER -->
                             <HBox alignment="CENTER_LEFT" spacing="16">
@@ -142,10 +189,19 @@
                                 </VBox>
                             </HBox>
 
+
+
+
                             <Separator styleClass="content-separator"/>
+
+
+
 
                             <!-- KPI CARDS -->
                             <HBox spacing="14" styleClass="dashboard-kpi-row">
+
+
+
 
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
@@ -158,6 +214,9 @@
                                            styleClass="dashboard-kpi-positive"/>
                                 </VBox>
 
+
+
+
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
                                         <Label text="REVENUE TODAY" styleClass="dashboard-kpi-label"/>
@@ -168,6 +227,9 @@
                                     <Label text="↑ 8% compared with yesterday"
                                            styleClass="dashboard-kpi-positive"/>
                                 </VBox>
+
+
+
 
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
@@ -180,6 +242,9 @@
                                            styleClass="dashboard-kpi-caption"/>
                                 </VBox>
 
+
+
+
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
                                         <Label text="DELIVERED TODAY" styleClass="dashboard-kpi-label"/>
@@ -191,10 +256,19 @@
                                            styleClass="dashboard-kpi-caption"/>
                                 </VBox>
 
+
+
+
                             </HBox>
+
+
+
 
                             <!-- MAIN ANALYTICS ROW -->
                             <HBox spacing="15" alignment="TOP_LEFT">
+
+
+
 
                                 <!-- DELIVERY STATUS -->
                                 <VBox prefWidth="225" HBox.hgrow="NEVER"
@@ -203,6 +277,9 @@
                                         <Label text="ORDER FULFILMENT" styleClass="card-eyebrow"/>
                                         <Label text="Delivery status" styleClass="card-title"/>
                                     </VBox>
+
+
+
 
                                     <VBox spacing="13">
                                         <VBox spacing="5">
@@ -216,6 +293,9 @@
                                             </HBox>
                                         </VBox>
 
+
+
+
                                         <VBox spacing="5">
                                             <HBox alignment="CENTER_LEFT">
                                                 <Label text="Preparing" styleClass="dashboard-list-name"/>
@@ -227,6 +307,9 @@
                                             </HBox>
                                         </VBox>
 
+
+
+
                                         <VBox spacing="5">
                                             <HBox alignment="CENTER_LEFT">
                                                 <Label text="Out for delivery" styleClass="dashboard-list-name"/>
@@ -237,6 +320,9 @@
                                                 <Region prefWidth="73" styleClass="progress-delivery"/>
                                             </HBox>
                                         </VBox>
+
+
+
 
                                         <VBox spacing="5">
                                             <HBox alignment="CENTER_LEFT">
@@ -253,6 +339,9 @@
                                            styleClass="dashboard-panel-footnote"/>
                                 </VBox>
 
+
+
+
                                 <!-- BEST SELLERS -->
                                 <VBox HBox.hgrow="ALWAYS"
                                       styleClass="dashboard-panel"
@@ -268,6 +357,9 @@
                                         <Label text="TOP 4" styleClass="dashboard-date"/>
                                     </HBox>
 
+
+
+
                                     <HBox alignment="CENTER_LEFT" spacing="11"
                                           styleClass="best-seller-row">
                                         <Label text="01" styleClass="best-seller-rank"/>
@@ -277,6 +369,9 @@
                                         </VBox>
                                         <Label text="74 sold" styleClass="best-seller-count"/>
                                     </HBox>
+
+
+
 
                                     <HBox alignment="CENTER_LEFT" spacing="11"
                                           styleClass="best-seller-row">
@@ -288,6 +383,9 @@
                                         <Label text="62 sold" styleClass="best-seller-count"/>
                                     </HBox>
 
+
+
+
                                     <HBox alignment="CENTER_LEFT" spacing="11"
                                           styleClass="best-seller-row">
                                         <Label text="03" styleClass="best-seller-rank"/>
@@ -297,6 +395,9 @@
                                         </VBox>
                                         <Label text="56 sold" styleClass="best-seller-count"/>
                                     </HBox>
+
+
+
 
                                     <HBox alignment="CENTER_LEFT" spacing="11"
                                           styleClass="best-seller-row">
@@ -309,6 +410,9 @@
                                     </HBox>
                                 </VBox>
 
+
+
+
                                 <!-- REVENUE CHART -->
                                 <VBox prefWidth="340" HBox.hgrow="ALWAYS"
                                       styleClass="dashboard-panel" spacing="10">
@@ -316,6 +420,9 @@
                                         <Label text="REVENUE OVERVIEW" styleClass="card-eyebrow"/>
                                         <Label text="Weekly performance" styleClass="card-title"/>
                                     </VBox>
+
+
+
 
                                     <LineChart fx:id="revenueChart"
                                                prefHeight="220"
@@ -335,13 +442,22 @@
                                         </yAxis>
                                     </LineChart>
 
+
+
+
                                     <Label text="Illustrative weekly figures · sample data"
                                            styleClass="dashboard-panel-footnote"/>
                                 </VBox>
                             </HBox>
 
+
+
+
                             <!-- LOWER ROW -->
                             <HBox spacing="15" alignment="TOP_LEFT">
+
+
+
 
                                 <!-- INVENTORY ALERTS -->
                                 <VBox prefWidth="340" HBox.hgrow="NEVER"
@@ -350,6 +466,9 @@
                                         <Label text="STOCK CONTROL" styleClass="card-eyebrow"/>
                                         <Label text="Inventory alerts" styleClass="card-title"/>
                                     </VBox>
+
+
+
 
                                     <HBox alignment="CENTER_LEFT" spacing="10"
                                           styleClass="inventory-alert-row">
@@ -362,6 +481,9 @@
                                         <Label text="LOW" styleClass="inventory-low-tag"/>
                                     </HBox>
 
+
+
+
                                     <HBox alignment="CENTER_LEFT" spacing="10"
                                           styleClass="inventory-alert-row">
                                         <Label text="◉" styleClass="inventory-alert-icon"/>
@@ -373,6 +495,9 @@
                                         <Label text="LOW" styleClass="inventory-low-tag"/>
                                     </HBox>
 
+
+
+
                                     <HBox alignment="CENTER_LEFT" spacing="10"
                                           styleClass="inventory-alert-row">
                                         <Label text="◉" styleClass="inventory-alert-icon"/>
@@ -383,9 +508,15 @@
                                         <Label text="OUT" styleClass="inventory-out-tag"/>
                                     </HBox>
 
+
+
+
                                     <Label text="Sample stock alerts · connect inventory data later"
                                            styleClass="dashboard-panel-footnote"/>
                                 </VBox>
+
+
+
 
                                 <!-- RECENT ORDERS -->
                                 <VBox HBox.hgrow="ALWAYS"
@@ -399,6 +530,9 @@
                                         <Label text="LATEST 4" styleClass="dashboard-date"/>
                                     </HBox>
 
+
+
+
                                     <HBox styleClass="orders-table-header" spacing="8">
                                         <Label text="ORDER" HBox.hgrow="ALWAYS"/>
                                         <Label text="CUSTOMER" HBox.hgrow="ALWAYS"/>
@@ -407,6 +541,9 @@
                                         <Label text="STATUS" HBox.hgrow="ALWAYS"/>
                                         <Label text="TIME" HBox.hgrow="ALWAYS"/>
                                     </HBox>
+
+
+
 
                                     <HBox styleClass="orders-table-row" spacing="8">
                                         <Label text="#LVT241" HBox.hgrow="ALWAYS"/>
@@ -418,6 +555,9 @@
                                         <Label text="09:15" HBox.hgrow="ALWAYS"/>
                                     </HBox>
 
+
+
+
                                     <HBox styleClass="orders-table-row" spacing="8">
                                         <Label text="#LVT240" HBox.hgrow="ALWAYS"/>
                                         <Label text="Tran Minh" HBox.hgrow="ALWAYS"/>
@@ -427,6 +567,9 @@
                                                HBox.hgrow="ALWAYS"/>
                                         <Label text="08:49" HBox.hgrow="ALWAYS"/>
                                     </HBox>
+
+
+
 
                                     <HBox styleClass="orders-table-row" spacing="8">
                                         <Label text="#LVT239" HBox.hgrow="ALWAYS"/>
@@ -438,6 +581,9 @@
                                         <Label text="08:30" HBox.hgrow="ALWAYS"/>
                                     </HBox>
 
+
+
+
                                     <HBox styleClass="orders-table-row" spacing="8">
                                         <Label text="#LVT238" HBox.hgrow="ALWAYS"/>
                                         <Label text="Pham Linh" HBox.hgrow="ALWAYS"/>
@@ -448,15 +594,24 @@
                                         <Label text="Yesterday" HBox.hgrow="ALWAYS"/>
                                     </HBox>
 
+
+
+
                                     <Label text="Sample transactions · database integration comes later"
                                            styleClass="dashboard-panel-footnote"/>
                                 </VBox>
                             </HBox>
 
+
+
+
                         </children>
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
 
             <!-- PAGE 2: PRODUCTS -->
             <ScrollPane fx:id="productsPage"
@@ -472,6 +627,9 @@
                         </padding>
                         <children>
 
+
+
+
                             <!-- PRODUCTS HEADER -->
                             <HBox alignment="CENTER_LEFT" spacing="15">
                                 <VBox spacing="5">
@@ -486,7 +644,13 @@
                                 </VBox>
                             </HBox>
 
+
+
+
                             <Separator styleClass="content-separator"/>
+
+
+
 
                             <!-- COLLECTION HEADER AND SEARCH -->
                             <HBox alignment="CENTER_LEFT" spacing="12">
@@ -500,6 +664,9 @@
                                            styleClass="product-search"/>
                             </HBox>
 
+
+
+
                             <!-- PRODUCT GRID -->
                             <FlowPane fx:id="productGrid"
                                       hgap="18"
@@ -507,6 +674,9 @@
                                       prefWrapLength="920"
                                       alignment="TOP_LEFT"
                                       styleClass="product-grid">
+
+
+
 
                                 <!-- B01 -->
                                 <VBox prefWidth="285"
@@ -531,6 +701,9 @@
                                            styleClass="product-bonus"/>
                                 </VBox>
 
+
+
+
                                 <!-- B02 -->
                                 <VBox prefWidth="285"
                                       styleClass="product-category-card"
@@ -553,6 +726,9 @@
                                     <Label text="Same base · Bonus 3 pts each"
                                            styleClass="product-bonus"/>
                                 </VBox>
+
+
+
 
                                 <!-- B03 -->
                                 <VBox prefWidth="285"
@@ -577,6 +753,9 @@
                                            styleClass="product-bonus"/>
                                 </VBox>
 
+
+
+
                                 <!-- B04 -->
                                 <VBox prefWidth="285"
                                       styleClass="product-category-card"
@@ -599,6 +778,9 @@
                                     <Label text="Same base · Bonus 1 pt each"
                                            styleClass="product-bonus"/>
                                 </VBox>
+
+
+
 
                                 <!-- B05 -->
                                 <VBox prefWidth="285"
@@ -623,6 +805,9 @@
                                            styleClass="product-bonus"/>
                                 </VBox>
 
+
+
+
                                 <!-- B06 -->
                                 <VBox prefWidth="285"
                                       styleClass="product-category-card"
@@ -645,6 +830,9 @@
                                     <Label text="Same base · Bonus 2 pts each"
                                            styleClass="product-bonus"/>
                                 </VBox>
+
+
+
 
                                 <!-- B07 -->
                                 <VBox prefWidth="285"
@@ -669,6 +857,9 @@
                                            styleClass="product-bonus"/>
                                 </VBox>
 
+
+
+
                                 <Label fx:id="noResultsMessage"
                                        text="No products found. Try another keyword."
                                        visible="false"
@@ -676,11 +867,17 @@
                                        wrapText="true"
                                        styleClass="product-empty-state"/>
 
+
+
+
                             </FlowPane>
                         </children>
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
 
             <!-- PAGE 3: PRODUCT DETAILS -->
             <ScrollPane fx:id="detailPage"
@@ -696,6 +893,9 @@
                         </padding>
                         <children>
 
+
+
+
                             <!-- BACK BUTTON -->
                             <HBox alignment="CENTER_LEFT" spacing="12"
                                   styleClass="detail-toolbar">
@@ -707,7 +907,13 @@
                                        styleClass="profile-role"/>
                             </HBox>
 
+
+
+
                             <Separator styleClass="content-separator"/>
+
+
+
 
                             <!-- PRODUCT HEADING -->
                             <VBox spacing="9" styleClass="detail-heading-block">
@@ -723,6 +929,9 @@
                                        styleClass="detail-description"/>
                             </VBox>
 
+
+
+
                             <!-- IMAGE AND PRODUCT INFORMATION -->
                             <HBox spacing="25" alignment="TOP_LEFT">
                                 <VBox HBox.hgrow="ALWAYS"
@@ -735,6 +944,9 @@
                                                styleClass="detail-image"/>
                                 </VBox>
 
+
+
+
                                 <VBox prefWidth="260"
                                       styleClass="detail-info-card"
                                       spacing="18">
@@ -745,7 +957,13 @@
                                                styleClass="detail-info-value"/>
                                     </VBox>
 
+
+
+
                                     <Separator styleClass="content-separator"/>
+
+
+
 
                                     <VBox spacing="5">
                                         <Label text="AVAILABLE VARIETIES"
@@ -754,7 +972,13 @@
                                                styleClass="detail-info-value"/>
                                     </VBox>
 
+
+
+
                                     <Separator styleClass="content-separator"/>
+
+
+
 
                                     <VBox spacing="5">
                                         <Label text="LOYALTY REWARD"
@@ -766,6 +990,9 @@
                                     </VBox>
                                 </VBox>
                             </HBox>
+
+
+
 
                             <!-- VARIANTS -->
                             <VBox styleClass="detail-variants-card" spacing="17">
@@ -781,10 +1008,19 @@
                                 <VBox fx:id="variantsContainer" spacing="9"/>
                             </VBox>
 
+
+
+
                         </children>
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
+
+
+
 
 
             <!-- PAGE 4: ORDERS MANAGEMENT -->
@@ -802,6 +1038,9 @@
                         </padding>
                         <children>
 
+
+
+
                             <!-- ORDERS HEADER -->
                             <HBox alignment="CENTER_LEFT" spacing="15">
                                 <VBox spacing="5">
@@ -816,7 +1055,13 @@
                                 </VBox>
                             </HBox>
 
+
+
+
                             <Separator styleClass="content-separator"/>
+
+
+
 
                             <!-- ORDER SUMMARY -->
                             <HBox spacing="14" styleClass="orders-stat-row">
@@ -842,6 +1087,9 @@
                                 </VBox>
                             </HBox>
 
+
+
+
                             <!-- SEARCH AND FILTERS -->
                             <VBox styleClass="orders-panel" spacing="15">
                                 <HBox alignment="CENTER_LEFT" spacing="12">
@@ -855,20 +1103,24 @@
                                                styleClass="order-search"/>
                                 </HBox>
 
+
+
+
                                 <HBox spacing="8" styleClass="order-filter-row">
                                     <Button fx:id="filterAllButton" text="All Orders"
                                             onAction="#showAllOrders" styleClass="order-filter-button, order-filter-active"/>
-                                    <Button fx:id="filterPendingButton" text="NEW"
+                                    <Button fx:id="filterPendingButton" text="PENDING"
                                             onAction="#showPendingOrders" styleClass="order-filter-button"/>
-                                    <Button fx:id="filterPreparingButton" text="BAKING"
+                                    <Button fx:id="filterPreparingButton" text="CONFIRMED"
                                             onAction="#showPreparingOrders" styleClass="order-filter-button"/>
-                                    <Button fx:id="filterDeliveryButton" text="READY"
-                                            onAction="#showDeliveryOrders" styleClass="order-filter-button"/>
-                                    <Button fx:id="filterDeliveredButton" text="COMPLETED"
+                                    <Button fx:id="filterDeliveredButton" text="PAID"
                                             onAction="#showDeliveredOrders" styleClass="order-filter-button"/>
-                                    <Button fx:id="filterCancelledButton" text="Cancelled"
+                                    <Button fx:id="filterCancelledButton" text="CANCELLED"
                                             onAction="#showCancelledOrders" styleClass="order-filter-button"/>
                                 </HBox>
+
+
+
 
                                 <!-- TABLE HEADER -->
                                 <HBox styleClass="orders-directory-header" spacing="8" alignment="CENTER_LEFT">
@@ -881,7 +1133,13 @@
                                     <Label text="ACTION" minWidth="65"/>
                                 </HBox>
 
+
+
+
                                 <VBox fx:id="orderRowsContainer" spacing="0"/>
+
+
+
 
                                 <Label fx:id="noOrdersMessage"
                                        text="No orders match your search."
@@ -889,12 +1147,21 @@
                                        styleClass="orders-empty-state"/>
                             </VBox>
 
+
+
+
                             <Label text="All orders shown here are illustrative UI data. Database integration will be handled separately."
                                    styleClass="orders-footnote"/>
                         </children>
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
+
+
+
 
 
             <!-- PAGE 5: ORDER DETAIL -->
@@ -921,6 +1188,9 @@
                                 <Label text="LVT MAISON · ORDER RECORD" styleClass="profile-role"/>
                             </HBox>
 
+
+
+
                             <HBox alignment="CENTER_LEFT">
                                 <Button text="←  BACK TO ORDERS"
                                         onAction="#backToOrders"
@@ -928,6 +1198,9 @@
                                 <Region HBox.hgrow="ALWAYS"/>
                                 <Label text="SAMPLE ORDER" styleClass="orders-sample-tag"/>
                             </HBox>
+
+
+
 
                             <VBox styleClass="order-detail-hero" spacing="10">
                                 <HBox alignment="CENTER_LEFT" spacing="12">
@@ -943,6 +1216,9 @@
                                 <Label fx:id="orderDetailDate" text="27 Nov 2026 · 09:15"
                                        styleClass="order-detail-date"/>
                             </VBox>
+
+
+
 
                             <HBox spacing="16" alignment="TOP_LEFT">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="orders-panel" spacing="14">
@@ -978,6 +1254,9 @@
                                     </HBox>
                                 </VBox>
 
+
+
+
                                 <VBox prefWidth="285" styleClass="orders-panel" spacing="14">
                                     <VBox spacing="4">
                                         <Label text="CUSTOMER INFORMATION" styleClass="card-eyebrow"/>
@@ -1002,6 +1281,9 @@
                                     </VBox>
                                 </VBox>
                             </HBox>
+
+
+
 
                             <VBox styleClass="orders-panel" spacing="16">
                                 <VBox spacing="4">
@@ -1029,6 +1311,12 @@
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
+
+
+
 
 
             <!-- PAGE 6: EMPLOYEES MANAGEMENT -->
@@ -1059,6 +1347,9 @@
                             </HBox>
                             <Separator styleClass="content-separator"/>
 
+
+
+
                             <HBox spacing="14">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="employee-stat-card" spacing="7">
                                     <Label text="TOTAL EMPLOYEES" styleClass="orders-stat-label"/>
@@ -1081,6 +1372,9 @@
                                     <Label text="Store teams" styleClass="orders-stat-caption"/>
                                 </VBox>
                             </HBox>
+
+
+
 
                             <VBox styleClass="orders-panel" spacing="15">
                                 <HBox alignment="CENTER_LEFT" spacing="12">
@@ -1127,6 +1421,9 @@
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
 
             <!-- PAGE 7: EMPLOYEE PROFILE -->
             <ScrollPane fx:id="employeeProfilePage"
@@ -1219,6 +1516,9 @@
                                 </VBox>
                             </HBox>
 
+
+
+
                             <VBox fx:id="employeeEditForm"
                                   visible="false" managed="false"
                                   styleClass="orders-panel" spacing="15">
@@ -1283,6 +1583,12 @@
             </ScrollPane>
 
 
+
+
+
+
+
+
             <!-- PAGE 8: INVENTORY MANAGEMENT -->
             <ScrollPane fx:id="inventoryPage"
                         fitToWidth="true"
@@ -1311,6 +1617,9 @@
                             </HBox>
                             <Separator styleClass="content-separator"/>
 
+
+
+
                             <HBox spacing="14">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="inventory-stat-card" spacing="7">
                                     <Label text="TOTAL ITEMS" styleClass="orders-stat-label"/>
@@ -1333,6 +1642,9 @@
                                     <Label text="Ingredient groups" styleClass="orders-stat-caption"/>
                                 </VBox>
                             </HBox>
+
+
+
 
                             <VBox styleClass="orders-panel" spacing="15">
                                 <HBox alignment="CENTER_LEFT" spacing="12">
@@ -1393,6 +1705,12 @@
             </ScrollPane>
 
 
+
+
+
+
+
+
             <!-- PAGE 9: CUSTOMER MANAGEMENT -->
             <ScrollPane fx:id="customersPage"
                         fitToWidth="true"
@@ -1421,6 +1739,9 @@
                             </HBox>
                             <Separator styleClass="content-separator"/>
 
+
+
+
                             <HBox spacing="14">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="inventory-stat-card" spacing="7">
                                     <Label text="TOTAL CUSTOMERS" styleClass="orders-stat-label"/>
@@ -1443,6 +1764,9 @@
                                     <Label text="VIP customers" styleClass="orders-stat-caption"/>
                                 </VBox>
                             </HBox>
+
+
+
 
                             <VBox styleClass="orders-panel" spacing="15">
                                 <HBox alignment="CENTER_LEFT" spacing="12">
@@ -1500,6 +1824,12 @@
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
+
+
+
 
 
             <!-- PAGE 10: MEMBERSHIP & LOYALTY -->
@@ -1614,6 +1944,12 @@
             </ScrollPane>
 
 
+
+
+
+
+
+
             <!-- PAGE 11: REVENUE ANALYTICS -->
             <ScrollPane fx:id="revenuePage" fitToWidth="true"
                         hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
@@ -1635,6 +1971,9 @@
                                 </VBox>
                             </HBox>
                             <Separator styleClass="content-separator"/>
+
+
+
 
                             <HBox spacing="14">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="inventory-stat-card" spacing="7">
@@ -1659,6 +1998,9 @@
                                 </VBox>
                             </HBox>
 
+
+
+
                             <VBox styleClass="orders-panel" spacing="16">
                                 <HBox alignment="CENTER_LEFT" spacing="12">
                                     <VBox spacing="4">
@@ -1674,6 +2016,9 @@
                                 <Label text="Illustrative sales figures · Sample data only"
                                        styleClass="orders-footnote"/>
                             </VBox>
+
+
+
 
                             <HBox spacing="16">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="orders-panel" spacing="13">
@@ -1695,6 +2040,9 @@
                     </VBox>
                 </content>
             </ScrollPane>
+
+
+
 
             <!-- PAGE 12: BUSINESS REPORTS -->
             <ScrollPane fx:id="reportsPage" fitToWidth="true"
@@ -1718,6 +2066,9 @@
                             </HBox>
                             <Separator styleClass="content-separator"/>
 
+
+
+
                             <HBox spacing="14">
                                 <VBox HBox.hgrow="ALWAYS" styleClass="inventory-stat-card" spacing="7">
                                     <Label text="REPORT TEMPLATES" styleClass="orders-stat-label"/>
@@ -1735,6 +2086,9 @@
                                     <Label text="UI demonstration data" styleClass="orders-stat-caption"/>
                                 </VBox>
                             </HBox>
+
+
+
 
                             <VBox styleClass="orders-panel" spacing="15">
                                 <Label text="REPORT CONFIGURATION" styleClass="card-eyebrow"/>
@@ -1754,6 +2108,9 @@
                                             styleClass="order-update-button"/>
                                 </HBox>
                             </VBox>
+
+
+
 
                             <VBox styleClass="orders-panel" spacing="14">
                                 <HBox alignment="CENTER_LEFT">
@@ -1794,6 +2151,12 @@
                 </content>
             </ScrollPane>
 
+
+
+
         </StackPane>
     </center>
 </BorderPane>
+
+
+

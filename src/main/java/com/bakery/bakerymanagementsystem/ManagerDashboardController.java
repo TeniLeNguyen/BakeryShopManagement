@@ -1,5 +1,6 @@
 package com.bakery.bakerymanagementsystem;
 
+
 import bus.AuthBUS;
 import bus.ManagementBUS;
 import bus.OrderBUS;
@@ -16,6 +17,7 @@ import dto.OrderDetail;
 import dto.OrderStatus;
 import dto.Cake;
 import exception.BakeryException;
+
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -43,16 +45,23 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 
+
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
+
 import java.net.URL;
 import java.util.Locale;
 
 
+
+
 public class ManagerDashboardController {
+
+
 
 
     // Swap SampleDataProvider for a database-backed implementation later.
@@ -64,15 +73,21 @@ public class ManagerDashboardController {
     private final CakeBUS cakeBUS = new CakeBUS(cakeDAO);
     private final ManagementBUS managementBUS = new ManagementBUS(userDAO, orderDAO);
 
+
     private final Map<String, Order> dbOrderByDisplayId = new HashMap<>();
+
 
     // ------------------------------------------
     // MAIN PAGE CONTROLS
     // ------------------------------------------
 
 
+
+
     @FXML private BorderPane root;
     @FXML private StackPane pageContainer;
+
+
 
 
     @FXML private ScrollPane dashboardPage;
@@ -89,6 +104,8 @@ public class ManagerDashboardController {
     @FXML private ScrollPane reportsPage;
 
 
+
+
     @FXML private Button dashboardButton;
     @FXML private Button productsButton;
     @FXML private Button ordersButton;
@@ -100,8 +117,12 @@ public class ManagerDashboardController {
     @FXML private Button reportsButton;
 
 
+
+
     @FXML private Label dashboardDate;
     @FXML private LineChart<String, Number> revenueChart;
+
+
 
 
     // ------------------------------------------
@@ -109,9 +130,13 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML private TextField productSearch;
     @FXML private FlowPane productGrid;
     @FXML private Label noResultsMessage;
+
+
 
 
     // ------------------------------------------
@@ -119,7 +144,11 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML private ImageView detailImage;
+
+
 
 
     @FXML private Label detailCode;
@@ -130,7 +159,13 @@ public class ManagerDashboardController {
     @FXML private Label detailDescription;
 
 
+
+
     @FXML private VBox variantsContainer;
+
+
+
+
 
 
 
@@ -140,6 +175,8 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML private TextField orderSearch;
     @FXML private VBox orderRowsContainer;
     @FXML private Label noOrdersMessage;
@@ -147,10 +184,14 @@ public class ManagerDashboardController {
     @FXML private HBox orderTimeline;
 
 
+
+
     @FXML private Label totalOrdersValue;
     @FXML private Label pendingOrdersValue;
     @FXML private Label preparingOrdersValue;
     @FXML private Label deliveredOrdersValue;
+
+
 
 
     @FXML private Label orderDetailTitle;
@@ -166,6 +207,8 @@ public class ManagerDashboardController {
     @FXML private ComboBox<String> orderStatusChoice;
 
 
+
+
     @FXML private Button filterAllButton;
     @FXML private Button filterPendingButton;
     @FXML private Button filterPreparingButton;
@@ -174,9 +217,13 @@ public class ManagerDashboardController {
     @FXML private Button filterCancelledButton;
 
 
+
+
     private final List<OrderRecord> sampleOrders = new ArrayList<>();
     private String selectedOrderFilter = "All";
     private OrderRecord selectedOrder;
+
+
 
 
     static class OrderRecord {
@@ -188,6 +235,8 @@ public class ManagerDashboardController {
         private final String time;
         private final String note;
         private String status;
+
+
 
 
         OrderRecord(String id, String customer, String date,
@@ -207,6 +256,10 @@ public class ManagerDashboardController {
 
 
 
+
+
+
+
     // ------------------------------------------
     // EMPLOYEES MANAGEMENT (DATA SOURCE: SAMPLE PROVIDER)
     // ------------------------------------------
@@ -219,6 +272,8 @@ public class ManagerDashboardController {
     @FXML private Label employeeActiveValue;
     @FXML private Label employeeLeaveValue;
     @FXML private Label employeeDepartmentValue;
+
+
 
 
     @FXML private Label employeeProfileName;
@@ -243,16 +298,24 @@ public class ManagerDashboardController {
     @FXML private Button employeeFormSaveButton;
 
 
+
+
     private boolean creatingEmployee = false;
+
+
 
 
     private final List<EmployeeRecord> sampleEmployees = new ArrayList<>();
     private EmployeeRecord selectedEmployee;
 
 
+
+
     static class EmployeeRecord {
         private final String id;
         private String name, department, role, email, phone, startDate, status;
+
+
 
 
         EmployeeRecord(String id, String name, String department, String role,
@@ -271,6 +334,10 @@ public class ManagerDashboardController {
 
 
 
+
+
+
+
     // ------------------------------------------
     // INVENTORY MANAGEMENT (DATA SOURCE: SAMPLE PROVIDER)
     // ------------------------------------------
@@ -285,7 +352,11 @@ public class ManagerDashboardController {
     @FXML private Label inventoryCategoryValue;
 
 
+
+
     private final List<InventoryRecord> inventoryItems = new ArrayList<>();
+
+
 
 
     static class InventoryRecord {
@@ -295,6 +366,8 @@ public class ManagerDashboardController {
         private double quantity;
         private String unit;
         private double reorderLevel;
+
+
 
 
         InventoryRecord(String code, String name, String category,
@@ -308,12 +381,20 @@ public class ManagerDashboardController {
         }
 
 
+
+
         private String getStatus() {
             if (quantity <= 0) return "Out of Stock";
             if (quantity <= reorderLevel) return "Low Stock";
             return "In Stock";
         }
     }
+
+
+
+
+
+
 
 
 
@@ -333,6 +414,8 @@ public class ManagerDashboardController {
     @FXML private VBox revenuePaymentContainer;
 
 
+
+
     @FXML private ComboBox<String> reportTypeChoice;
     @FXML private ComboBox<String> reportPeriodChoice;
     @FXML private Label reportPeriodValue;
@@ -340,7 +423,11 @@ public class ManagerDashboardController {
     @FXML private VBox reportPreviewRows;
 
 
+
+
     private final List<String[]> currentReportRows = new ArrayList<>();
+
+
 
 
     // ------------------------------------------
@@ -361,7 +448,11 @@ public class ManagerDashboardController {
     @FXML private VBox membershipRowsContainer;
 
 
+
+
     private final List<CustomerRecord> customerRecords = new ArrayList<>();
+
+
 
 
     static class CustomerRecord {
@@ -372,6 +463,8 @@ public class ManagerDashboardController {
         private String tier;
         private int points;
         private String lastVisit;
+
+
 
 
         CustomerRecord(String id, String name, String email, String phone,
@@ -387,26 +480,40 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // INITIALIZE
     // ------------------------------------------
+
+
 
 
     @FXML
     public void initialize() {
 
 
+
+
         showDashboard();
+
+
 
 
         loadRevenueChart();
 
 
+
+
         loadDashboardDate();
+
+
 
 
         loadSampleOrders();
         refreshOrders();
+
+
 
 
         loadSampleEmployees();
@@ -422,9 +529,13 @@ public class ManagerDashboardController {
         refreshEmployees();
 
 
+
+
         loadSampleInventory();
         setupInventoryFilters();
         refreshInventory();
+
+
 
 
         loadSampleCustomers();
@@ -433,10 +544,14 @@ public class ManagerDashboardController {
         refreshMembership();
 
 
+
+
         setupRevenuePage();
         setupReportsPage();
         renderRevenue();
         generateReport();
+
+
 
 
         if (inventorySearch != null) {
@@ -456,6 +571,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         if (customerSearch != null) {
             customerSearch.textProperty().addListener(
                     (observable, oldValue, newValue) -> refreshCustomers()
@@ -473,6 +590,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         if (revenuePeriodFilter != null) {
             revenuePeriodFilter.valueProperty().addListener(
                     (observable, oldValue, newValue) -> renderRevenue()
@@ -487,6 +606,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         if (orderSearch != null) {
             orderSearch.textProperty().addListener((observable, oldValue, newValue) -> refreshOrders());
         }
@@ -495,6 +616,8 @@ public class ManagerDashboardController {
                     "PENDING", "CONFIRMED", "PAID", "CANCELLED"
             );
         }
+
+
 
 
         if (employeeSearch != null) {
@@ -514,6 +637,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         // Live product search
         if (productSearch != null) {
             productSearch.textProperty().addListener(
@@ -523,8 +648,12 @@ public class ManagerDashboardController {
         }
 
 
+
+
         System.out.println("LVT Maison Dashboard initialized.");
     }
+
+
 
 
     // ------------------------------------------
@@ -532,12 +661,18 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     private void loadDashboardDate() {
+
+
 
 
         if (dashboardDate == null) {
             return;
         }
+
+
 
 
         dashboardDate.setText(
@@ -551,9 +686,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // REVENUE LINE CHART
     // ------------------------------------------
+
+
 
 
     private void loadRevenueChart() {
@@ -561,11 +700,14 @@ public class ManagerDashboardController {
         revenueChart.getData().clear();
         revenueChart.setTitle(null);
 
+
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName("Daily Revenue (VND)");
 
+
         String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
         double[] values = new double[7];
+
 
         if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
             for (Order o : dbOrderByDisplayId.values()) {
@@ -576,6 +718,7 @@ public class ManagerDashboardController {
             }
         }
 
+
         for (int i = 0; i < days.length; i++) {
             series.getData().add(new XYChart.Data<>(days[i], values[i]));
         }
@@ -583,12 +726,18 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // LIVE PRODUCT SEARCH
     // ------------------------------------------
 
 
+
+
     private void filterProducts(String keyword) {
+
+
 
 
         if (productGrid == null || noResultsMessage == null) {
@@ -596,15 +745,23 @@ public class ManagerDashboardController {
         }
 
 
+
+
         String searchText = keyword == null
                 ? ""
                 : keyword.trim().toLowerCase(Locale.ROOT);
 
 
+
+
         int visibleCount = 0;
 
 
+
+
         for (Node node : productGrid.getChildren()) {
+
+
 
 
             if (node == noResultsMessage) {
@@ -612,16 +769,24 @@ public class ManagerDashboardController {
             }
 
 
+
+
             String searchableText = getNodeText(node)
                     .toLowerCase(Locale.ROOT);
+
+
 
 
             boolean matches = searchText.isEmpty()
                     || searchableText.contains(searchText);
 
 
+
+
             node.setVisible(matches);
             node.setManaged(matches);
+
+
 
 
             if (matches) {
@@ -630,7 +795,11 @@ public class ManagerDashboardController {
         }
 
 
+
+
         boolean noResults = visibleCount == 0;
+
+
 
 
         noResultsMessage.setVisible(noResults);
@@ -638,14 +807,22 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // Read every Label inside a product card.
     // This includes product name, code and flavours.
+
+
 
 
     private String getNodeText(Node node) {
 
 
+
+
         StringBuilder text = new StringBuilder();
+
+
 
 
         if (node instanceof Label label) {
@@ -653,7 +830,11 @@ public class ManagerDashboardController {
         }
 
 
+
+
         if (node instanceof Parent parent) {
+
+
 
 
             for (Node child : parent.getChildrenUnmodifiable()) {
@@ -662,8 +843,12 @@ public class ManagerDashboardController {
         }
 
 
+
+
         return text.toString();
     }
+
+
 
 
     // ------------------------------------------
@@ -671,54 +856,80 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     private void hideAllPages() {
         dashboardPage.setVisible(false);
         dashboardPage.setManaged(false);
+
+
 
 
         productsPage.setVisible(false);
         productsPage.setManaged(false);
 
 
+
+
         detailPage.setVisible(false);
         detailPage.setManaged(false);
+
+
 
 
         ordersPage.setVisible(false);
         ordersPage.setManaged(false);
 
 
+
+
         orderViewPage.setVisible(false);
         orderViewPage.setManaged(false);
+
+
 
 
         employeesPage.setVisible(false);
         employeesPage.setManaged(false);
 
 
+
+
         employeeProfilePage.setVisible(false);
         employeeProfilePage.setManaged(false);
+
+
 
 
         inventoryPage.setVisible(false);
         inventoryPage.setManaged(false);
 
 
+
+
         customersPage.setVisible(false);
         customersPage.setManaged(false);
+
+
 
 
         membershipPage.setVisible(false);
         membershipPage.setManaged(false);
 
 
+
+
         revenuePage.setVisible(false);
         revenuePage.setManaged(false);
+
+
 
 
         reportsPage.setVisible(false);
         reportsPage.setManaged(false);
     }
+
+
 
 
     @FXML
@@ -730,6 +941,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void showProducts() {
         hideAllPages();
@@ -737,6 +950,8 @@ public class ManagerDashboardController {
         productsPage.setManaged(true);
         setActiveNavigation(productsButton);
     }
+
+
 
 
     @FXML
@@ -748,6 +963,8 @@ public class ManagerDashboardController {
         setActiveNavigation(ordersButton);
         refreshOrders();
     }
+
+
 
 
     private void setActiveNavigation(Button activeButton) {
@@ -762,10 +979,16 @@ public class ManagerDashboardController {
         reportsButton.getStyleClass().remove("nav-active");
 
 
+
+
         if (activeButton != null && !activeButton.getStyleClass().contains("nav-active")) {
             activeButton.getStyleClass().add("nav-active");
         }
     }
+
+
+
+
 
 
 
@@ -781,6 +1004,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void backToEmployees() {
         hideAllPages();
@@ -788,6 +1013,10 @@ public class ManagerDashboardController {
         employeesPage.setManaged(true);
         setActiveNavigation(employeesButton);
     }
+
+
+
+
 
 
 
@@ -803,6 +1032,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void showCustomers() {
         hideAllPages();
@@ -814,6 +1045,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void showMembership() {
         hideAllPages();
@@ -823,6 +1056,8 @@ public class ManagerDashboardController {
         setActiveNavigation(membershipButton);
         refreshMembership();
     }
+
+
 
 
     private void refreshMembership() {
@@ -839,6 +1074,8 @@ public class ManagerDashboardController {
                         "Gold".equalsIgnoreCase(customer.tier)
                                 || "Diamond".equalsIgnoreCase(customer.tier)
                                 || "Diamond".equalsIgnoreCase(customer.tier)).count()));
+
+
 
 
         for (CustomerRecord customer : members) {
@@ -877,6 +1114,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void showRevenue() {
         hideAllPages();
@@ -886,6 +1125,8 @@ public class ManagerDashboardController {
         setActiveNavigation(revenueButton);
         renderRevenue();
     }
+
+
 
 
     @FXML
@@ -899,9 +1140,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // OPEN PRODUCT DETAILS
     // ------------------------------------------
+
+
 
 
     private void openProduct(
@@ -914,9 +1159,13 @@ public class ManagerDashboardController {
     ) {
 
 
+
+
         detailCode.setText(code);
         detailInfoCode.setText(code);
         detailName.setText(name);
+
+
 
 
         detailCount.setText(
@@ -924,19 +1173,29 @@ public class ManagerDashboardController {
         );
 
 
+
+
         detailBonus.setText(
                 bonusPoints + " points"
         );
 
 
+
+
         detailDescription.setText(description);
+
+
 
 
         // Load product image
         URL imageUrl = getClass().getResource(imagePath);
 
 
+
+
         if (imageUrl != null) {
+
+
 
 
             detailImage.setImage(
@@ -944,10 +1203,16 @@ public class ManagerDashboardController {
             );
 
 
+
+
         } else {
 
 
+
+
             detailImage.setImage(null);
+
+
 
 
             System.err.println(
@@ -956,12 +1221,18 @@ public class ManagerDashboardController {
         }
 
 
+
+
         // Clear previous variants
         variantsContainer.getChildren().clear();
 
 
+
+
         // Create variant rows
         for (int i = 0; i < variants.length; i++) {
+
+
 
 
             Label number = new Label(
@@ -969,12 +1240,18 @@ public class ManagerDashboardController {
             );
 
 
+
+
             number.getStyleClass().add(
                     "detail-variant-number"
             );
 
 
+
+
             Label variantName = new Label(variants[i]);
+
+
 
 
             variantName.getStyleClass().add(
@@ -982,7 +1259,11 @@ public class ManagerDashboardController {
             );
 
 
+
+
             variantName.setWrapText(true);
+
+
 
 
             HBox row = new HBox(
@@ -992,16 +1273,24 @@ public class ManagerDashboardController {
             );
 
 
+
+
             row.getStyleClass().add(
                     "detail-variant-row"
             );
 
 
+
+
             row.setMaxWidth(Double.MAX_VALUE);
+
+
 
 
             variantsContainer.getChildren().add(row);
         }
+
+
 
 
         // Switch to Product Details page
@@ -1016,15 +1305,25 @@ public class ManagerDashboardController {
 
 
 
+
+
+
+
+
+
     // ------------------------------------------
     // EMPLOYEES MANAGEMENT — DATA SOURCE: SAMPLE PROVIDER
     // ------------------------------------------
+
+
 
 
     private void loadSampleEmployees() {
         sampleEmployees.clear();
         sampleEmployees.addAll(dataProvider.employees());
     }
+
+
 
 
     private void setupEmployeeFilters() {
@@ -1043,9 +1342,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void refreshEmployees() {
         if (employeeRowsContainer == null) return;
         employeeRowsContainer.getChildren().clear();
+
+
 
 
         String keyword = employeeSearch == null || employeeSearch.getText() == null
@@ -1056,6 +1359,8 @@ public class ManagerDashboardController {
         String status = employeeStatusFilter == null
                 || employeeStatusFilter.getValue() == null
                 ? "All statuses" : employeeStatusFilter.getValue();
+
+
 
 
         int count = 0;
@@ -1070,11 +1375,15 @@ public class ManagerDashboardController {
                     || employee.status.equals(status);
 
 
+
+
             if (matchesSearch && matchesDepartment && matchesStatus) {
                 employeeRowsContainer.getChildren().add(createEmployeeRow(employee));
                 count++;
             }
         }
+
+
 
 
         if (noEmployeesMessage != null) {
@@ -1086,9 +1395,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private HBox createEmployeeRow(EmployeeRecord employee) {
         Label initials = new Label(employeeInitials(employee.name));
         initials.getStyleClass().add("employee-avatar");
+
+
 
 
         VBox nameBlock = new VBox(3);
@@ -1101,10 +1414,14 @@ public class ManagerDashboardController {
         HBox.setHgrow(nameBlock, javafx.scene.layout.Priority.ALWAYS);
 
 
+
+
         HBox identity = new HBox(10, initials, nameBlock);
         identity.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         identity.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(identity, javafx.scene.layout.Priority.ALWAYS);
+
+
 
 
         Label id = new Label(employee.id);
@@ -1118,9 +1435,13 @@ public class ManagerDashboardController {
         status.getStyleClass().addAll("employee-status", employeeStatusStyle(employee.status));
 
 
+
+
         Button view = new Button("View");
         view.getStyleClass().add("order-view-button");
         view.setOnAction(event -> showEmployeeProfile(employee));
+
+
 
 
         HBox row = new HBox(10, identity, id, department, role, status, view);
@@ -1128,6 +1449,8 @@ public class ManagerDashboardController {
         row.getStyleClass().add("employee-table-row");
         return row;
     }
+
+
 
 
     private String employeeInitials(String name) {
@@ -1138,6 +1461,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private String employeeStatusStyle(String status) {
         return switch (status) {
             case "Active" -> "employee-status-active";
@@ -1145,6 +1470,8 @@ public class ManagerDashboardController {
             default -> "employee-status-neutral";
         };
     }
+
+
 
 
     private void updateEmployeeStatistics() {
@@ -1157,6 +1484,8 @@ public class ManagerDashboardController {
         employeeDepartmentValue.setText(String.format("%02d",
                 sampleEmployees.stream().map(e -> e.department).distinct().count()));
     }
+
+
 
 
     private void showEmployeeProfile(EmployeeRecord employee) {
@@ -1177,6 +1506,8 @@ public class ManagerDashboardController {
         employeeProfileStatus.getStyleClass().add(employeeStatusStyle(employee.status));
 
 
+
+
         if (employeeEditForm != null) {
             employeeEditForm.setVisible(false);
             employeeEditForm.setManaged(false);
@@ -1187,6 +1518,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         hideAllPages();
         employeeProfilePage.setVisible(true);
         employeeProfilePage.setManaged(true);
@@ -1195,9 +1528,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void enableEmployeeProfileEdit() {
         if (selectedEmployee == null) return;
+
+
 
 
         editEmployeeName.setText(selectedEmployee.name);
@@ -1212,6 +1549,8 @@ public class ManagerDashboardController {
         employeeFormSaveButton.setText("SAVE CHANGES");
 
 
+
+
         employeeEditForm.setVisible(true);
         employeeEditForm.setManaged(true);
         editEmployeeButton.setVisible(false);
@@ -1219,10 +1558,14 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void cancelEmployeeProfileEdit() {
         employeeEditForm.setVisible(false);
         employeeEditForm.setManaged(false);
+
+
 
 
         if (creatingEmployee) {
@@ -1238,6 +1581,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void saveEmployeeProfile() {
         String name = editEmployeeName.getText() == null ? "" : editEmployeeName.getText().trim();
@@ -1247,6 +1592,8 @@ public class ManagerDashboardController {
         String role = editEmployeePosition.getText() == null ? "" : editEmployeePosition.getText().trim();
         String department = editEmployeeDepartment.getValue();
         String status = editEmployeeStatus.getValue();
+
+
 
 
         if (name.isEmpty() || email.isEmpty() || phone.isEmpty()
@@ -1259,6 +1606,8 @@ public class ManagerDashboardController {
             showEmployeeEditMessage("Please enter a valid email address.");
             return;
         }
+
+
 
 
         if (creatingEmployee) {
@@ -1275,7 +1624,11 @@ public class ManagerDashboardController {
         }
 
 
+
+
         if (selectedEmployee == null) return;
+
+
 
 
         selectedEmployee.name = name;
@@ -1285,6 +1638,8 @@ public class ManagerDashboardController {
         selectedEmployee.role = role;
         selectedEmployee.department = department;
         selectedEmployee.status = status;
+
+
 
 
         employeeProfileName.setText(selectedEmployee.name);
@@ -1301,9 +1656,13 @@ public class ManagerDashboardController {
         employeeProfileStatus.getStyleClass().add(employeeStatusStyle(selectedEmployee.status));
 
 
+
+
         cancelEmployeeProfileEdit();
         refreshEmployees();
     }
+
+
 
 
     private String generateNextEmployeeId() {
@@ -1319,6 +1678,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void showEmployeeEditMessage(String message) {
         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
                 javafx.scene.control.Alert.AlertType.INFORMATION
@@ -1330,10 +1691,14 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void prepareNewEmployee() {
         creatingEmployee = true;
         selectedEmployee = null;
+
+
 
 
         employeeProfileName.setText("New Employee");
@@ -1347,6 +1712,8 @@ public class ManagerDashboardController {
         employeeProfileStatus.setText("Draft");
 
 
+
+
         editEmployeeName.clear();
         editEmployeeEmail.clear();
         editEmployeePhone.clear();
@@ -1356,14 +1723,20 @@ public class ManagerDashboardController {
         editEmployeeStatus.setValue("Active");
 
 
+
+
         employeeFormHeading.setText("ADD NEW EMPLOYEE");
         employeeFormSaveButton.setText("ADD EMPLOYEE");
+
+
 
 
         employeeEditForm.setVisible(true);
         employeeEditForm.setManaged(true);
         editEmployeeButton.setVisible(false);
         editEmployeeButton.setManaged(false);
+
+
 
 
         hideAllPages();
@@ -1380,9 +1753,19 @@ public class ManagerDashboardController {
 
 
 
+
+
+
+
+
+
+
+
     // ------------------------------------------
     // REVENUE ANALYTICS — DATA SOURCE: SAMPLE PROVIDER
     // ------------------------------------------
+
+
 
 
     private void setupRevenuePage() {
@@ -1391,16 +1774,20 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void renderRevenue() {
         if (revenueBarsContainer == null) return;
         revenueBarsContainer.getChildren().clear();
         if (revenueCategoryContainer != null) revenueCategoryContainer.getChildren().clear();
         if (revenuePaymentContainer != null) revenuePaymentContainer.getChildren().clear();
 
+
         String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
         double[] dailyValues = new double[7];
         double totalRevenue = 0;
         int paidCount = 0;
+
 
         if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
             for (Order o : dbOrderByDisplayId.values()) {
@@ -1414,6 +1801,7 @@ public class ManagerDashboardController {
                 }
             }
         }
+
 
         if (revenueTotalValue != null) {
             revenueTotalValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", totalRevenue));
@@ -1429,33 +1817,40 @@ public class ManagerDashboardController {
             revenueRefundValue.setText("₫0");
         }
 
+
         double maxVal = 1.0;
         for (double v : dailyValues) {
             if (v > maxVal) maxVal = v;
         }
+
 
         for (int i = 0; i < days.length; i++) {
             HBox row = new HBox(12);
             row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             row.getStyleClass().add("revenue-bar-row");
 
+
             Label dayLabel = new Label(days[i]);
             dayLabel.setMinWidth(95);
             dayLabel.getStyleClass().add("inventory-cell-text");
+
 
             ProgressBar bar = new ProgressBar(dailyValues[i] / maxVal);
             bar.setMaxWidth(Double.MAX_VALUE);
             bar.getStyleClass().add("revenue-progress-bar");
             javafx.scene.layout.HBox.setHgrow(bar, javafx.scene.layout.Priority.ALWAYS);
 
+
             Label valLabel = new Label("₫" + String.format(Locale.ROOT, "%,.0f", dailyValues[i]));
             valLabel.setMinWidth(95);
             valLabel.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
             valLabel.getStyleClass().add("revenue-breakdown-value");
 
+
             row.getChildren().addAll(dayLabel, bar, valLabel);
             revenueBarsContainer.getChildren().add(row);
         }
+
 
         if (revenueCategoryContainer != null) {
             addRevenueBreakdown(revenueCategoryContainer, new String[][]{
@@ -1466,6 +1861,7 @@ public class ManagerDashboardController {
             });
         }
 
+
         if (revenuePaymentContainer != null) {
             addRevenueBreakdown(revenuePaymentContainer, new String[][]{
                     {"Cash at Counter", "65%"},
@@ -1473,6 +1869,8 @@ public class ManagerDashboardController {
             });
         }
     }
+
+
 
 
     private void addRevenueBreakdown(VBox target, String[][] values) {
@@ -1491,6 +1889,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void exportRevenueCsv() {
         StringBuilder csv = new StringBuilder("Day,Revenue (VND million)\n");
@@ -1503,9 +1903,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // REPORT CENTRE — DATA SOURCE: SAMPLE PROVIDER ONLY
     // ------------------------------------------
+
+
 
 
     private void setupReportsPage() {
@@ -1519,6 +1923,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void generateReport() {
         if (reportPreviewRows == null) return;
@@ -1526,10 +1932,14 @@ public class ManagerDashboardController {
         currentReportRows.clear();
 
 
+
+
         String type = reportTypeChoice == null ? "Business Summary" : reportTypeChoice.getValue();
         String period = reportPeriodChoice == null ? "This month" : reportPeriodChoice.getValue();
         reportPreviewTitle.setText(type + " · " + period);
         reportPeriodValue.setText(period);
+
+
 
 
         String[][] rows;
@@ -1561,6 +1971,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         for (String[] row : rows) {
             currentReportRows.add(row);
             GridPane line = new GridPane();
@@ -1585,6 +1997,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void exportReportCsv() {
         StringBuilder csv = new StringBuilder("Metric,Current,Previous,Change\n");
@@ -1597,6 +2011,8 @@ public class ManagerDashboardController {
         }
         saveCsvFile("LVT_Maison_Report.csv", csv.toString());
     }
+
+
 
 
     private void saveCsvFile(String suggestedName, String content) {
@@ -1629,9 +2045,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // CUSTOMER MANAGEMENT — DATA SOURCE: SAMPLE PROVIDER
     // ------------------------------------------
+
+
 
 
     private void loadSampleCustomers() {
@@ -1660,6 +2080,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void setupCustomerFilters() {
         customerTierFilter.getItems().setAll(
                 "All membership tiers", "Standard", "Silver", "Gold", "Diamond", "Guest"
@@ -1670,9 +2092,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void refreshCustomers() {
         if (customerRowsContainer == null) return;
         customerRowsContainer.getChildren().clear();
+
+
 
 
         String keyword = customerSearch == null || customerSearch.getText() == null
@@ -1681,6 +2107,8 @@ public class ManagerDashboardController {
                 ? "All membership tiers" : customerTierFilter.getValue();
         String type = customerTypeFilter == null || customerTypeFilter.getValue() == null
                 ? "All customers" : customerTypeFilter.getValue();
+
+
 
 
         int visibleCount = 0;
@@ -1696,11 +2124,15 @@ public class ManagerDashboardController {
                     || (type.equals("Guests only") && customer.tier.equals("Guest"));
 
 
+
+
             if (searchMatch && tierMatch && typeMatch) {
                 customerRowsContainer.getChildren().add(createCustomerRow(customer));
                 visibleCount++;
             }
         }
+
+
 
 
         boolean empty = visibleCount == 0;
@@ -1711,12 +2143,16 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private javafx.scene.layout.GridPane createCustomerRow(CustomerRecord customer) {
         javafx.scene.layout.GridPane row = new javafx.scene.layout.GridPane();
         row.getStyleClass().add("inventory-table-row");
         row.setHgap(8);
         row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         row.setMaxWidth(Double.MAX_VALUE);
+
+
 
 
         double[] widths = {23, 24, 15, 12, 13, 13};
@@ -1730,6 +2166,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         VBox identity = new VBox(3);
         Label name = new Label(customer.name);
         name.getStyleClass().add("inventory-row-name");
@@ -1738,12 +2176,16 @@ public class ManagerDashboardController {
         identity.getChildren().addAll(name, id);
 
 
+
+
         VBox contact = new VBox(3);
         Label email = new Label(customer.email);
         email.getStyleClass().add("inventory-cell-text");
         Label phone = new Label(customer.phone);
         phone.getStyleClass().add("inventory-row-code");
         contact.getChildren().addAll(email, phone);
+
+
 
 
         Label tier = new Label(customer.tier);
@@ -1757,6 +2199,8 @@ public class ManagerDashboardController {
         view.setOnAction(event -> showCustomerDetails(customer));
 
 
+
+
         row.add(identity, 0, 0);
         row.add(contact, 1, 0);
         row.add(tier, 2, 0);
@@ -1767,6 +2211,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private Label customerCell(String value) {
         Label label = new Label(value);
         label.getStyleClass().add("inventory-cell-text");
@@ -1774,6 +2220,8 @@ public class ManagerDashboardController {
         label.setMaxWidth(Double.MAX_VALUE);
         return label;
     }
+
+
 
 
     private String customerTierStyle(String tier) {
@@ -1787,6 +2235,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void updateCustomerStatistics() {
         customersTotalValue.setText(String.format(Locale.ROOT, "%02d", customerRecords.size()));
         customersMemberValue.setText(String.format(Locale.ROOT, "%02d",
@@ -1798,12 +2248,16 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void showCustomerDetails(CustomerRecord customer) {
         javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog =
                 createCustomerDialog("Customer Profile",
                         "A closer look at this Maison customer.");
         VBox details = new VBox(11);
         details.getStyleClass().add("customer-dialog-content");
+
+
 
 
         Label name = new Label(customer.name);
@@ -1825,6 +2279,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private VBox customerDetailLine(String labelText, String valueText) {
         Label label = new Label(labelText);
         label.getStyleClass().add("inventory-dialog-label");
@@ -1834,6 +2290,8 @@ public class ManagerDashboardController {
         line.getStyleClass().add("customer-detail-line");
         return line;
     }
+
+
 
 
     private String membershipBenefit(String tier) {
@@ -1847,10 +2305,14 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void prepareNewCustomer() {
         javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog =
                 createCustomerDialog("Add Customer", "Create a new customer profile for LVT Maison.");
+
+
 
 
         javafx.scene.control.TextField name = customerInput("Full name");
@@ -1863,6 +2325,8 @@ public class ManagerDashboardController {
         tier.setMaxWidth(Double.MAX_VALUE);
 
 
+
+
         VBox fields = new VBox(11,
                 customerFormField("FULL NAME", name),
                 customerFormField("EMAIL ADDRESS", email),
@@ -1871,6 +2335,8 @@ public class ManagerDashboardController {
         );
         fields.getStyleClass().add("customer-dialog-content");
         dialog.getDialogPane().setContent(fields);
+
+
 
 
         javafx.scene.control.ButtonType addType = new javafx.scene.control.ButtonType(
@@ -1882,10 +2348,14 @@ public class ManagerDashboardController {
         styleCustomerDialogButtons(dialog);
 
 
+
+
         dialog.showAndWait().filter(response -> response == addType).ifPresent(response -> {
             String cleanName = name.getText() == null ? "" : name.getText().trim();
             String cleanEmail = email.getText() == null ? "" : email.getText().trim();
             String cleanPhone = phone.getText() == null ? "" : phone.getText().trim();
+
+
 
 
             if (cleanName.isEmpty() || cleanEmail.isEmpty() || cleanPhone.isEmpty()) {
@@ -1914,6 +2384,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private javafx.scene.control.TextField customerInput(String prompt) {
         javafx.scene.control.TextField field = new javafx.scene.control.TextField();
         field.setPromptText(prompt);
@@ -1922,11 +2394,15 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private VBox customerFormField(String labelText, javafx.scene.Node input) {
         Label label = new Label(labelText);
         label.getStyleClass().add("inventory-dialog-label");
         return new VBox(6, label, input);
     }
+
+
 
 
     private javafx.scene.control.Dialog<javafx.scene.control.ButtonType> createCustomerDialog(
@@ -1955,6 +2431,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void styleCustomerDialogButtons(
             javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog) {
         for (javafx.scene.control.ButtonType type : dialog.getDialogPane().getButtonTypes()) {
@@ -1967,9 +2445,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // INVENTORY MANAGEMENT
     // ------------------------------------------
+
+
 
 
     private void loadSampleInventory() {
@@ -2003,6 +2485,7 @@ public class ManagerDashboardController {
         inventoryCategoryFilter.getItems().setAll(categories);
         inventoryCategoryFilter.setValue("All categories");
 
+
         inventoryStatusFilter.getItems().setAll(
                 "All stock levels", "In Stock", "Low Stock", "Out of Stock"
         );
@@ -2010,9 +2493,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void refreshInventory() {
         if (inventoryRowsContainer == null) return;
         inventoryRowsContainer.getChildren().clear();
+
+
 
 
         String keyword = inventorySearch == null || inventorySearch.getText() == null
@@ -2021,6 +2508,8 @@ public class ManagerDashboardController {
                 ? "All categories" : inventoryCategoryFilter.getValue();
         String status = inventoryStatusFilter == null || inventoryStatusFilter.getValue() == null
                 ? "All stock levels" : inventoryStatusFilter.getValue();
+
+
 
 
         int count = 0;
@@ -2034,11 +2523,15 @@ public class ManagerDashboardController {
                     || item.getStatus().equals(status);
 
 
+
+
             if (matchesSearch && matchesCategory && matchesStatus) {
                 inventoryRowsContainer.getChildren().add(createInventoryRow(item));
                 count++;
             }
         }
+
+
 
 
         if (noInventoryMessage != null) {
@@ -2050,12 +2543,16 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private javafx.scene.layout.GridPane createInventoryRow(InventoryRecord item) {
         javafx.scene.layout.GridPane row = new javafx.scene.layout.GridPane();
         row.getStyleClass().add("inventory-table-row");
         row.setHgap(8);
         row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         row.setMaxWidth(Double.MAX_VALUE);
+
+
 
 
         double[] widths = {27, 18, 11, 8, 13, 13, 10};
@@ -2069,6 +2566,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         VBox itemInfo = new VBox(3);
         Label name = new Label(item.name);
         name.getStyleClass().add("inventory-row-name");
@@ -2080,10 +2579,14 @@ public class ManagerDashboardController {
         itemInfo.setMaxWidth(Double.MAX_VALUE);
 
 
+
+
         Label category = inventoryCell(item.category);
         Label quantity = inventoryCell(formatInventoryQuantity(item.quantity));
         Label unit = inventoryCell(item.unit);
         Label reorder = inventoryCell(formatInventoryQuantity(item.reorderLevel));
+
+
 
 
         Label status = new Label(item.getStatus());
@@ -2092,10 +2595,14 @@ public class ManagerDashboardController {
         status.setMaxWidth(Double.MAX_VALUE);
 
 
+
+
         Button update = new Button("Adjust");
         update.getStyleClass().add("order-view-button");
         update.setMaxWidth(Double.MAX_VALUE);
         update.setOnAction(event -> adjustInventoryQuantity(item));
+
+
 
 
         row.add(itemInfo, 0, 0);
@@ -2109,6 +2616,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private Label inventoryCell(String value) {
         Label label = new Label(value);
         label.getStyleClass().add("inventory-cell-text");
@@ -2118,10 +2627,14 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private String formatInventoryQuantity(double value) {
         if (value == Math.rint(value)) return String.format(Locale.ROOT, "%.0f", value);
         return String.format(Locale.ROOT, "%.1f", value);
     }
+
+
 
 
     private String inventoryStatusStyle(String status) {
@@ -2131,6 +2644,8 @@ public class ManagerDashboardController {
             default -> "inventory-status-out";
         };
     }
+
+
 
 
     private void updateInventoryStatistics() {
@@ -2144,9 +2659,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void adjustInventoryQuantity(InventoryRecord item) {
         javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog =
                 createInventoryDialog("Adjust Stock", "Update the available quantity for this ingredient.");
+
+
 
 
         javafx.scene.control.TextField quantityField =
@@ -2155,13 +2674,19 @@ public class ManagerDashboardController {
         quantityField.getStyleClass().add("inventory-dialog-field");
 
 
+
+
         javafx.scene.control.Label itemName = new javafx.scene.control.Label(item.name);
         itemName.getStyleClass().add("inventory-dialog-item-name");
+
+
 
 
         javafx.scene.control.Label unitLabel =
                 new javafx.scene.control.Label("New quantity  ·  Unit: " + item.unit);
         unitLabel.getStyleClass().add("inventory-dialog-label");
+
+
 
 
         javafx.scene.layout.VBox content = new javafx.scene.layout.VBox(
@@ -2171,6 +2696,8 @@ public class ManagerDashboardController {
         dialog.getDialogPane().setContent(content);
 
 
+
+
         javafx.scene.control.ButtonType saveType = new javafx.scene.control.ButtonType(
                 "SAVE CHANGES", javafx.scene.control.ButtonBar.ButtonData.OK_DONE
         );
@@ -2178,6 +2705,8 @@ public class ManagerDashboardController {
                 javafx.scene.control.ButtonType.CANCEL, saveType
         );
         styleInventoryDialogButtons(dialog);
+
+
 
 
         dialog.showAndWait().filter(response -> response == saveType).ifPresent(response -> {
@@ -2196,15 +2725,21 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void prepareNewStockItem() {
         javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog =
                 createInventoryDialog("Add Stock Item", "Add a new ingredient or supply to your stock directory.");
 
 
+
+
         javafx.scene.control.TextField nameField = new javafx.scene.control.TextField();
         nameField.setPromptText("e.g. Almond Flour");
         nameField.getStyleClass().add("inventory-dialog-field");
+
+
 
 
         javafx.scene.control.ComboBox<String> categoryField =
@@ -2218,9 +2753,13 @@ public class ManagerDashboardController {
         categoryField.setMaxWidth(Double.MAX_VALUE);
 
 
+
+
         javafx.scene.control.TextField quantityField = new javafx.scene.control.TextField("0");
         quantityField.setPromptText("Opening quantity");
         quantityField.getStyleClass().add("inventory-dialog-field");
+
+
 
 
         javafx.scene.control.TextField unitField = new javafx.scene.control.TextField("units");
@@ -2228,9 +2767,13 @@ public class ManagerDashboardController {
         unitField.getStyleClass().add("inventory-dialog-field");
 
 
+
+
         javafx.scene.control.TextField reorderField = new javafx.scene.control.TextField("1");
         reorderField.setPromptText("Minimum stock level");
         reorderField.getStyleClass().add("inventory-dialog-field");
+
+
 
 
         javafx.scene.layout.GridPane fields = new javafx.scene.layout.GridPane();
@@ -2252,10 +2795,14 @@ public class ManagerDashboardController {
         fields.getColumnConstraints().setAll(leftColumn, rightColumn);
 
 
+
+
         javafx.scene.layout.VBox content = new javafx.scene.layout.VBox(13);
         content.getStyleClass().add("inventory-dialog-content");
         content.getChildren().add(fields);
         dialog.getDialogPane().setContent(content);
+
+
 
 
         javafx.scene.control.ButtonType addType = new javafx.scene.control.ButtonType(
@@ -2267,6 +2814,8 @@ public class ManagerDashboardController {
         styleInventoryDialogButtons(dialog);
 
 
+
+
         dialog.showAndWait().filter(response -> response == addType).ifPresent(response -> {
             String cleanName = nameField.getText() == null ? "" : nameField.getText().trim();
             String unit = unitField.getText() == null ? "" : unitField.getText().trim();
@@ -2274,6 +2823,8 @@ public class ManagerDashboardController {
                 showInventoryMessage("Please complete the item name and unit.");
                 return;
             }
+
+
 
 
             try {
@@ -2284,6 +2835,8 @@ public class ManagerDashboardController {
                     showInventoryMessage("Quantity and reorder level must be zero or greater.");
                     return;
                 }
+
+
 
 
                 int highestCode = 0;
@@ -2309,6 +2862,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private javafx.scene.control.Dialog<javafx.scene.control.ButtonType> createInventoryDialog(
             String title, String subtitle) {
         javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog =
@@ -2318,11 +2873,15 @@ public class ManagerDashboardController {
         dialog.setResizable(false);
 
 
+
+
         javafx.scene.control.DialogPane pane = dialog.getDialogPane();
         pane.getStyleClass().add("inventory-dialog");
         pane.getStylesheets().add(
                 getClass().getResource("manager-dashboard.css").toExternalForm()
         );
+
+
 
 
         javafx.scene.layout.VBox heading = new javafx.scene.layout.VBox(5);
@@ -2339,6 +2898,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private javafx.scene.layout.VBox inventoryDialogField(
             String labelText, javafx.scene.Node input) {
         javafx.scene.control.Label label = new javafx.scene.control.Label(labelText);
@@ -2349,6 +2910,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void styleInventoryDialogButtons(
             javafx.scene.control.Dialog<javafx.scene.control.ButtonType> dialog) {
         javafx.scene.control.Button cancel =
@@ -2356,6 +2919,8 @@ public class ManagerDashboardController {
                         javafx.scene.control.ButtonType.CANCEL
                 );
         cancel.getStyleClass().add("inventory-dialog-cancel");
+
+
 
 
         for (javafx.scene.control.ButtonType type : dialog.getDialogPane().getButtonTypes()) {
@@ -2368,11 +2933,15 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void setupInventoryFiltersWithOther() {
         if (!inventoryCategoryFilter.getItems().contains("Other Supplies")) {
             inventoryCategoryFilter.getItems().add("Other Supplies");
         }
     }
+
+
 
 
     private void showInventoryMessage(String message) {
@@ -2386,9 +2955,17 @@ public class ManagerDashboardController {
     }
 
 
+
+
     // ------------------------------------------
     // ORDERS MANAGEMENT — DATA SOURCE: SAMPLE PROVIDER
     // ------------------------------------------
+
+
+
+
+
+
 
 
 
@@ -2399,6 +2976,7 @@ public class ManagerDashboardController {
         sampleOrders.clear();
         dbOrderByDisplayId.clear();
 
+
         if (AuthBUS.isCashier()) {
             List<Order> dbOrders = orderBUS.getAllOrdersForCashier();
             if (dbOrders != null && !dbOrders.isEmpty()) {
@@ -2408,6 +2986,7 @@ public class ManagerDashboardController {
                 }
                 java.time.format.DateTimeFormatter dateFmt = java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH);
                 java.time.format.DateTimeFormatter timeFmt = java.time.format.DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH);
+
 
                 for (Order o : dbOrders) {
                     String displayId = String.format(Locale.ROOT, "#%d", o.getId());
@@ -2420,6 +2999,7 @@ public class ManagerDashboardController {
                     String totalStr = "₫" + String.format(Locale.ROOT, "%,.0f", o.getTotalAmount());
                     String statusStr = o.getStatus() != null ? o.getStatus().name() : "PENDING";
 
+
                     sampleOrders.add(new OrderRecord(
                             displayId, custName, dateStr, totalUnits + " units",
                             totalStr, timeStr, statusStr,
@@ -2431,11 +3011,14 @@ public class ManagerDashboardController {
             }
         }
 
+
         for (OrderRecord order : dataProvider.orders()) {
             order.status = normalizeOrderStatus(order.status);
             sampleOrders.add(order);
         }
     }
+
+
 
 
     private String normalizeOrderStatus(String status) {
@@ -2456,19 +3039,27 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private boolean isLogicOrderStatus(String status) {
         return "PENDING".equals(status) || "CONFIRMED".equals(status)
                 || "PAID".equals(status) || "CANCELLED".equals(status);
     }
 
 
+
+
     private void refreshOrders() {
         if (orderRowsContainer == null) return;
+
+
 
 
         orderRowsContainer.getChildren().clear();
         String keyword = orderSearch == null || orderSearch.getText() == null
                 ? "" : orderSearch.getText().trim().toLowerCase(Locale.ROOT);
+
+
 
 
         int visibleCount = 0;
@@ -2480,11 +3071,15 @@ public class ManagerDashboardController {
                     || order.status.equals(selectedOrderFilter);
 
 
+
+
             if (matchesSearch && matchesStatus) {
                 orderRowsContainer.getChildren().add(createOrderRow(order));
                 visibleCount++;
             }
         }
+
+
 
 
         if (noOrdersMessage != null) {
@@ -2494,8 +3089,12 @@ public class ManagerDashboardController {
         }
 
 
+
+
         updateOrderStatistics();
     }
+
+
 
 
     private HBox createOrderRow(OrderRecord order) {
@@ -2504,22 +3103,32 @@ public class ManagerDashboardController {
         id.getStyleClass().add("order-row-id");
 
 
+
+
         Label customer = new Label(order.customer);
         customer.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(customer, javafx.scene.layout.Priority.ALWAYS);
+
+
 
 
         Label date = new Label(order.date);
         date.setMinWidth(105);
 
 
+
+
         Label items = new Label(order.items);
         items.setMinWidth(65);
+
+
 
 
         Label total = new Label(order.total);
         total.setMinWidth(105);
         total.getStyleClass().add("order-row-total");
+
+
 
 
         Label status = new Label(order.status);
@@ -2528,9 +3137,13 @@ public class ManagerDashboardController {
         status.getStyleClass().add(statusStyleClass(order.status));
 
 
+
+
         Button viewButton = new Button("View");
         viewButton.getStyleClass().add("order-view-button");
         viewButton.setOnAction(event -> showOrderDetails(order));
+
+
 
 
         HBox row = new HBox(8, id, customer, date, items, total, status, viewButton);
@@ -2538,6 +3151,8 @@ public class ManagerDashboardController {
         row.getStyleClass().add("orders-directory-row");
         return row;
     }
+
+
 
 
     private String statusStyleClass(String status) {
@@ -2549,6 +3164,8 @@ public class ManagerDashboardController {
             default -> "order-status-unmapped";
         };
     }
+
+
 
 
     private void updateOrderStatistics() {
@@ -2563,8 +3180,12 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void showOrderDetails(OrderRecord order) {
         selectedOrder = order;
+
+
 
 
         orderDetailTitle.setText(order.id);
@@ -2579,12 +3200,16 @@ public class ManagerDashboardController {
         buildOrderTimeline(order.status);
 
 
+
+
         hideAllPages();
         orderViewPage.setVisible(true);
         orderViewPage.setManaged(true);
         orderViewPage.setVvalue(0);
         setActiveNavigation(ordersButton);
     }
+
+
 
 
     private void updateOrderDetailStatusStyle(String status) {
@@ -2595,6 +3220,8 @@ public class ManagerDashboardController {
         );
         orderDetailStatus.getStyleClass().add(statusStyleClass(status));
     }
+
+
 
 
     private void buildOrderItems(OrderRecord order) {
@@ -2631,6 +3258,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     private void buildOrderTimeline(String status) {
         orderTimeline.getChildren().clear();
         String[] stages = {"PENDING", "CONFIRMED", "PAID"};
@@ -2640,6 +3269,8 @@ public class ManagerDashboardController {
             case "PAID" -> 2;
             default -> -1;
         };
+
+
 
 
         if ("CANCELLED".equals(status)) {
@@ -2656,6 +3287,8 @@ public class ManagerDashboardController {
         }
 
 
+
+
         for (int i = 0; i < stages.length; i++) {
             VBox stage = new VBox(6);
             stage.setAlignment(javafx.geometry.Pos.CENTER);
@@ -2663,9 +3296,13 @@ public class ManagerDashboardController {
             HBox.setHgrow(stage, javafx.scene.layout.Priority.ALWAYS);
 
 
+
+
             Label marker = new Label(i <= current ? "✓" : String.valueOf(i + 1));
             marker.getStyleClass().add(i <= current
                     ? "order-timeline-marker-done" : "order-timeline-marker");
+
+
 
 
             Label name = new Label(stages[i]);
@@ -2677,6 +3314,8 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void backToOrders() {
         hideAllPages();
@@ -2686,11 +3325,14 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML
     private void updateSelectedOrderStatus() {
         if (selectedOrder == null || orderStatusChoice.getValue() == null) return;
         String targetStatus = orderStatusChoice.getValue();
         if (!isLogicOrderStatus(targetStatus)) return;
+
 
         Order dbOrder = dbOrderByDisplayId.get(selectedOrder.id);
         if (dbOrder != null && AuthBUS.isCashier()) {
@@ -2719,10 +3361,13 @@ public class ManagerDashboardController {
             selectedOrder.status = targetStatus;
         }
 
+
         updateOrderDetailStatusStyle(selectedOrder.status);
         buildOrderTimeline(selectedOrder.status);
         refreshOrders();
     }
+
+
 
 
     private void setOrderFilter(String status, Button activeButton) {
@@ -2741,9 +3386,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML private void showAllOrders() {
         setOrderFilter("All", filterAllButton);
     }
+
+
 
 
     @FXML private void showPendingOrders() {
@@ -2751,9 +3400,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML private void showPreparingOrders() {
         setOrderFilter("CONFIRMED", filterPreparingButton);
     }
+
+
 
 
     @FXML private void showDeliveredOrders() {
@@ -2761,9 +3414,13 @@ public class ManagerDashboardController {
     }
 
 
+
+
     @FXML private void showCancelledOrders() {
         setOrderFilter("CANCELLED", filterCancelledButton);
     }
+
+
 
 
     // ------------------------------------------
@@ -2771,8 +3428,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB01Details() {
+
+
 
 
         openProduct(
@@ -2780,6 +3441,8 @@ public class ManagerDashboardController {
                 "Sponge Cake Base",
                 "/com/bakery/bakerymanagementsystem/images/B01-vanilla-strawberry-sponge.jpeg",
                 "A delicate sponge cake base with six signature flavours.",
+
+
 
 
                 new String[]{
@@ -2792,9 +3455,13 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 3
         );
     }
+
+
 
 
     // ------------------------------------------
@@ -2802,8 +3469,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB02Details() {
+
+
 
 
         openProduct(
@@ -2811,6 +3482,8 @@ public class ManagerDashboardController {
                 "Cheesecake Base",
                 "/com/bakery/bakerymanagementsystem/images/B02-blueberry-cheesecake.jpg",
                 "A rich and creamy cheesecake base with five flavour variations.",
+
+
 
 
                 new String[]{
@@ -2822,9 +3495,13 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 3
         );
     }
+
+
 
 
     // ------------------------------------------
@@ -2832,8 +3509,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB03Details() {
+
+
 
 
         openProduct(
@@ -2841,6 +3522,8 @@ public class ManagerDashboardController {
                 "Croissant Dough",
                 "/com/bakery/bakerymanagementsystem/images/B03-butter-croissant.jpg",
                 "A delicate laminated dough for classic French-style croissants.",
+
+
 
 
                 new String[]{
@@ -2852,9 +3535,13 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 2
         );
     }
+
+
 
 
     // ------------------------------------------
@@ -2862,8 +3549,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB04Details() {
+
+
 
 
         openProduct(
@@ -2871,6 +3562,8 @@ public class ManagerDashboardController {
                 "Milk Bread Dough",
                 "/com/bakery/bakerymanagementsystem/images/B04-plain-milk-bread.jpg",
                 "A soft and fluffy milk bread base with five variations.",
+
+
 
 
                 new String[]{
@@ -2882,9 +3575,13 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 1
         );
     }
+
+
 
 
     // ------------------------------------------
@@ -2892,8 +3589,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB05Details() {
+
+
 
 
         openProduct(
@@ -2901,6 +3602,8 @@ public class ManagerDashboardController {
                 "Cookie Dough",
                 "/com/bakery/bakerymanagementsystem/images/B05-chocolate-chip-cookie.jpg",
                 "A freshly prepared cookie dough with four signature flavours.",
+
+
 
 
                 new String[]{
@@ -2911,9 +3614,13 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 1
         );
     }
+
+
 
 
     // ------------------------------------------
@@ -2921,8 +3628,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB06Details() {
+
+
 
 
         openProduct(
@@ -2930,6 +3641,8 @@ public class ManagerDashboardController {
                 "Muffin Batter",
                 "/com/bakery/bakerymanagementsystem/images/B06-blueberry-muffin.jpg",
                 "A soft muffin batter prepared in four delicious flavours.",
+
+
 
 
                 new String[]{
@@ -2940,9 +3653,13 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 2
         );
     }
+
+
 
 
     // ------------------------------------------
@@ -2950,8 +3667,12 @@ public class ManagerDashboardController {
     // ------------------------------------------
 
 
+
+
     @FXML
     private void showB07Details() {
+
+
 
 
         openProduct(
@@ -2959,6 +3680,8 @@ public class ManagerDashboardController {
                 "Sweet Tart Shell",
                 "/com/bakery/bakerymanagementsystem/images/B07-chocolate-ganache-tart.jpeg",
                 "A delicate tart shell paired with four elegant fillings.",
+
+
 
 
                 new String[]{
@@ -2969,8 +3692,12 @@ public class ManagerDashboardController {
                 },
 
 
+
+
                 2
         );
     }
 }
+
+
 

@@ -61,11 +61,15 @@
 .footer-text { -fx-font-size: 8px; -fx-text-fill: #DCC5A5; -fx-letter-spacing: 1px; }
 
 
+
+
 /* Whole storefront scrolls vertically as one continuous page. */
 .customer-page-scroll { -fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent; }
 .customer-page-scroll > .viewport { -fx-background-color: transparent; }
 .customer-page-scroll > .scroll-bar:vertical { -fx-background-color: #F5EBDD; -fx-pref-width: 11px; }
 .customer-page-scroll > .scroll-bar:vertical .thumb { -fx-background-color: #B99A6B; -fx-background-radius: 8px; }
+
+
 
 
 /* Dedicated Collection page */
@@ -78,6 +82,10 @@
 .stamp-caption { -fx-font-size: 7px; -fx-font-weight: bold; -fx-text-fill: #8B7254; -fx-text-alignment: center; -fx-alignment: center; }
 .collection-intro { -fx-padding: 16px 32px 8px 32px; }
 .collection-count { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 12px; -fx-text-fill: #8B7254; }
+
+
+
+
 
 
 
@@ -102,6 +110,10 @@
 
 
 
+
+
+
+
 /* Transparent welcome poster layered over the live Home page. */
 .customer-scene { -fx-background-color: #F5EBDD; }
 .welcome-overlay { -fx-alignment: CENTER; -fx-background-color: transparent; -fx-padding: 18px; }
@@ -109,6 +121,8 @@
 .poster-placeholder-title { -fx-font-family: "Georgia"; -fx-font-size: 26px; -fx-text-fill: #3A1118; }
 .welcome-enter-button { -fx-background-color: #3A1118; -fx-text-fill: #FFF8EE; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 13px 30px; -fx-background-radius: 2px; -fx-border-color: #B99A6B; -fx-border-width: 1px; -fx-cursor: hand; }
 .welcome-enter-button:hover { -fx-background-color: #6A3038; }
+
+
 
 
 /* Customer navigation dialogs */
@@ -136,6 +150,8 @@
     -fx-background-radius: 3px;
     -fx-padding: 8px 18px;
 }
+
+
 
 
 /* Additional catalogue controls Ă¢â‚¬â€ Maison palette retained. */
@@ -244,6 +260,8 @@
 }
 
 
+
+
 /* Order history: compact, balanced cards with clear hierarchy */
 .orders-title {
     -fx-font-family: "Georgia";
@@ -277,6 +295,10 @@
 .orders-empty-title { -fx-font-family: "Georgia"; -fx-font-size: 15px; -fx-text-fill: #3A1118; }
 .maison-dialog-message { -fx-font-family: "Georgia"; -fx-font-size: 15px; -fx-text-fill: #493126; }
 .checkout-dialog-content { -fx-padding: 14px 18px; }
+
+
+
+
 
 
 
@@ -320,6 +342,8 @@
 .checkout-button { -fx-font-size: 9px; -fx-padding: 13px 9px; -fx-background-radius: 5px; }
 .checkout-button:hover { -fx-effect: dropshadow(gaussian, rgba(58,17,24,0.20), 9, 0.12, 0, 2); }
 .cart-scroll { -fx-pref-height: 285px; }
+
+
 
 
 /* LVT Maison frameless dialog treatment: no default grey title bar or blue Alert icon */
@@ -394,6 +418,10 @@
 
 
 
+
+
+
+
 /* FINAL DIALOG POLISH â€” apply to the separate JavaFX Dialog scene as well */
 .maison-dialog {
     -fx-font-family: "Avenir Next";
@@ -424,6 +452,10 @@
     -fx-border-color: #B99A6B;
     -fx-text-fill: #FFF8EE;
 }
+
+
+
+
 
 
 
@@ -485,6 +517,10 @@
     -fx-font-size: 16px;
     -fx-text-fill: #493126;
 }
+
+
+
+
 
 
 
@@ -565,6 +601,10 @@
 
 
 
+
+
+
+
 /* Remove the unwanted outer white inset/frame around custom Maison dialogs. */
 .maison-dialog {
     -fx-padding: 0;
@@ -577,6 +617,8 @@
     -fx-padding: 16px 22px;
     -fx-background-insets: 0;
 }
+
+
 
 
 /* True transparent window edge: remove the square white Scene/Stage halo. */
@@ -594,6 +636,10 @@
     -fx-background-insets: 0;
     -fx-background-radius: 12px 12px 0 0;
 }
+
+
+
+
 
 
 
@@ -641,6 +687,10 @@
     -fx-cursor: hand;
 }
 .orders-back-button:hover { -fx-background-color: #DCC3A5; }
+
+
+
+
 
 
 
@@ -700,6 +750,8 @@
 .account-footnote { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 10px; -fx-text-fill: #9A8062; }
 
 
+
+
 /* My Account edit mode controls. Kept within the existing LVT Maison palette. */
 .account-actions { -fx-padding: 8px 0 0 0; }
 .account-save-button {
@@ -732,4 +784,6 @@
     -fx-background-color: #FFFCF7;
 }
 .account-footnote { -fx-min-height: 28px; }
+
+
 
