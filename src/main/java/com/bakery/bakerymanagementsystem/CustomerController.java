@@ -131,6 +131,12 @@ public class CustomerController {
         loadProducts();
         buildCategorySlider();
         renderProducts();
+        if (productGrid != null && productGrid.getParent() instanceof Region) {
+            productGrid.prefWrapLengthProperty().bind(((Region) productGrid.getParent()).widthProperty());
+        }
+        if (collectionGrid != null && collectionGrid.getParent() instanceof Region) {
+            collectionGrid.prefWrapLengthProperty().bind(((Region) collectionGrid.getParent()).widthProperty());
+        }
         showHome();
         if (storefrontScroll != null) {
             storefrontScroll.setFocusTraversable(true);
@@ -1548,6 +1554,7 @@ public class CustomerController {
         if (cart.isEmpty()) {
             Label empty = new Label("Your bag is waiting for something sweet.");
             empty.getStyleClass().add("cart-empty");
+            empty.setWrapText(true);
             target.getChildren().add(empty);
             return;
         }

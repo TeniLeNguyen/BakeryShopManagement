@@ -75,11 +75,11 @@
                                         <Button text="Muffins" onAction="#showMuffins" styleClass="category-button"/>
                                         <Button text="Tarts" onAction="#showTarts" styleClass="category-button"/>
                                         <Region VBox.vgrow="ALWAYS"/>
-                                        <VBox styleClass="sidebar-note" spacing="5"><Label text="A little note" styleClass="note-heading"/><Label text="Baked fresh. Shared with love." styleClass="category-note"/></VBox>
+                                        <VBox styleClass="sidebar-note" spacing="5"><Label text="A little note" styleClass="note-heading"/><Label text="Baked fresh. Shared with love." styleClass="category-note" wrapText="true" minWidth="0"/></VBox>
                                     </VBox>
                                     <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="catalog-area">
                                         <HBox alignment="CENTER_LEFT" spacing="12"><VBox spacing="3"><Label text="THE LVT MAISON COLLECTION" styleClass="section-eyebrow"/><Label text="A little sweetness for every day" styleClass="page-title"/></VBox><Region HBox.hgrow="ALWAYS"/><Button text="VIEW ALL 33  →" onAction="#showCollection" styleClass="hero-button"/></HBox>
-                                        <FlowPane fx:id="productGrid" hgap="15" vgap="17" styleClass="product-grid"/>
+                                        <FlowPane fx:id="productGrid" hgap="15" vgap="17" prefWrapLength="720" styleClass="product-grid"/>
                                     </VBox>
                                     <VBox spacing="12" prefWidth="245" styleClass="cart-panel">
                                         <Label text="YOUR LITTLE TREATS" styleClass="section-eyebrow"/><Label text="Shopping bag" styleClass="cart-heading"/><Separator styleClass="gold-separator"/>

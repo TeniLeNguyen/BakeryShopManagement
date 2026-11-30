@@ -29,7 +29,7 @@
 .category-button:hover { -fx-background-color: #E8EEF2; -fx-text-fill: #3A1118; }
 .sidebar-note { -fx-background-color: #F1E4D4; -fx-padding: 12px; -fx-background-radius: 4px; }
 .note-heading { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 14px; -fx-text-fill: #7D3037; }
-.category-note { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 12px; -fx-text-fill: #8B7254; }
+.category-note { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 12px; -fx-text-fill: #8B7254; -fx-wrap-text: true; }
 .page-title { -fx-font-family: "Georgia"; -fx-font-size: 27px; -fx-text-fill: #3A1118; }
 .search-field { -fx-background-color: #FFFAF3; -fx-border-color: #DCC7A9; -fx-border-radius: 3px; -fx-background-radius: 3px; -fx-padding: 10px 12px; -fx-prompt-text-fill: #AA9987; -fx-font-size: 10px; }
 .search-field:focused { -fx-border-color: #8B5A52; }
@@ -48,7 +48,7 @@
 .add-button { -fx-background-color: #3A1118; -fx-text-fill: #FFF8EE; -fx-font-size: 8px; -fx-font-weight: bold; -fx-padding: 9px; -fx-background-radius: 3px; -fx-cursor: hand; }
 .add-button:hover, .checkout-button:hover { -fx-background-color: #6A3038; }
 .empty-label { -fx-font-family: "Georgia"; -fx-font-size: 16px; -fx-text-fill: #8B7254; -fx-padding: 20px; }
-.cart-empty { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 13px; -fx-text-fill: #9A8876; -fx-padding: 12px 2px; }
+.cart-empty { -fx-font-family: "Georgia"; -fx-font-style: italic; -fx-font-size: 13px; -fx-text-fill: #9A8876; -fx-padding: 12px 2px; -fx-wrap-text: true; }
 .cart-row { -fx-padding: 8px 0; -fx-border-color: transparent transparent #E9DCCB transparent; -fx-border-width: 0 0 1px 0; }
 .cart-item-name { -fx-font-size: 9px; -fx-text-fill: #493126; -fx-wrap-text: true; }
 .cart-item-price { -fx-font-size: 8px; -fx-text-fill: #927D68; }
