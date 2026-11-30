@@ -42,4 +42,9 @@ public class MockUserDAO implements IUserDAO {
                 .filter(c -> c.getFullName().toLowerCase().contains(kw) || c.getPhone().contains(kw))
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public boolean updateUserProfile(int userId, String fullName, String phone) {
+        return true;
+    }
 }

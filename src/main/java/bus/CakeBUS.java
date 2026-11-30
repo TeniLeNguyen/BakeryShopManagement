@@ -4,6 +4,7 @@ import dao.ICakeDAO;
 import dto.Cake;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class CakeBUS {
@@ -21,6 +22,23 @@ public class CakeBUS {
     public Cake getProductDetails(int cakeId) {
         if (cakeId <= 0) return null;
         return cakeDAO.getCakeById(cakeId);
+    }
+
+    // Find cake by shop code (e.g. "M101") from imagePath or description
+    public Cake getCakeByCode(String code) {
+        if (code == null || code.trim().isEmpty()) return null;
+        String target = code.trim().toUpperCase(Locale.ROOT);
+        List<Cake> allCakes = cakeDAO.getAllCakes();
+        if (allCakes == null) return null;
+
+        for (Cake cake : allCakes) {
+            String img = cake.getImagePath() == null ? "" : cake.getImagePath().toUpperCase(Locale.ROOT);
+            String desc = cake.getDescription() == null ? "" : cake.getDescription().toUpperCase(Locale.ROOT);
+            if (img.contains(target) || desc.contains("CODE: " + target)) {
+                return cake;
+            }
+        }
+        return null;
     }
 
     // Overloading Method 1: Filter cake by keyword only
@@ -44,15 +62,15 @@ public class CakeBUS {
         if (allCakes == null) return new ArrayList<>();
 
         return allCakes.stream()
-            .filter(c -> keyword == null || keyword.trim().isEmpty() ||
-                         c.getName().toLowerCase().contains(keyword.trim().toLowerCase()))
-            .filter(c -> category == null || category.trim().isEmpty() || category.equalsIgnoreCase("ALL") ||
-                         c.getCategory().equalsIgnoreCase(category.trim()))
-            .filter(c -> ingredient == null || ingredient.trim().isEmpty() ||
-                         c.getIngredients().stream().anyMatch(i -> i.toLowerCase().contains(ingredient.trim().toLowerCase())))
-            .filter(c -> minPrice == null || c.getPrice() >= minPrice)
-            .filter(c -> maxPrice == null || c.getPrice() <= maxPrice)
-            .collect(Collectors.toList());
+                .filter(c -> keyword == null || keyword.trim().isEmpty() ||
+                        c.getName().toLowerCase().contains(keyword.trim().toLowerCase()))
+                .filter(c -> category == null || category.trim().isEmpty() || category.equalsIgnoreCase("ALL") ||
+                        c.getCategory().equalsIgnoreCase(category.trim()))
+                .filter(c -> ingredient == null || ingredient.trim().isEmpty() ||
+                        c.getIngredients().stream().anyMatch(i -> i.toLowerCase().contains(ingredient.trim().toLowerCase())))
+                .filter(c -> minPrice == null || c.getPrice() >= minPrice)
+                .filter(c -> maxPrice == null || c.getPrice() <= maxPrice)
+                .collect(Collectors.toList());
     }
 
     // Use case (Cashier): Check stock
@@ -66,7 +84,7 @@ public class CakeBUS {
         if (allCakes == null) return new ArrayList<>();
 
         return allCakes.stream()
-            .filter(c -> c.getStock() <= threshold)
-            .collect(Collectors.toList());
+                .filter(c -> c.getStock() <= threshold)
+                .collect(Collectors.toList());
     }
 }

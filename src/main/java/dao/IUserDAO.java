@@ -8,4 +8,5 @@ public interface IUserDAO {
     User checkLogin(String username, String password);
     User getUserById(int userId);
     List<Customer> searchCustomers(String keyword);
+    boolean updateUserProfile(int userId, String fullName, String phone);
 }

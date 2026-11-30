@@ -21,7 +21,6 @@ public class ManagementBUS {
         this.orderDAO = orderDAO;
     }
 
-    // Use case (Cashier): View customer profile
     public Customer viewCustomerProfile(int customerId) {
         if (!AuthBUS.isCashier()) return null;
         User user = userDAO.getUserById(customerId);
@@ -31,17 +30,19 @@ public class ManagementBUS {
         return null;
     }
 
+    public List<Customer> getAllCustomers() {
+        return searchCustomers("");
+    }
+
     public List<Customer> searchCustomers(String keyword) {
         if (!AuthBUS.isCashier()) return new ArrayList<>();
         return userDAO.searchCustomers(keyword == null ? "" : keyword.trim());
     }
 
-    // Overloading Method 1: Calculate today's revenue
     public double calculateDailyRevenue() {
         return calculateDailyRevenue(LocalDate.now());
     }
 
-    // Overloading Method 2: Calculate revenue for a specific date
     public double calculateDailyRevenue(LocalDate date) {
         if (!AuthBUS.isCashier() || date == null) return 0.0;
 
@@ -62,7 +63,6 @@ public class ManagementBUS {
         return orderDAO.getPaidOrdersByDate(date);
     }
 
-    // Use case (Cashier): Revenue of several days (data for the revenue chart)
     public Map<LocalDate, Double> getRevenueByDateRange(LocalDate from, LocalDate to) {
         if (!AuthBUS.isCashier() || from == null || to == null || to.isBefore(from)) {
             return new TreeMap<>();

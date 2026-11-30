@@ -14,13 +14,13 @@ import java.util.Map;
 
 public class PostgresCakeDAO implements ICakeDAO {
     private static final String SELECT_CAKES =
-            "SELECT c.cake_id, c.name, cat.name AS category, c.price, c.stock_qty, "
-          + "c.description, c.image_path "
-          + "FROM cakes c JOIN categories cat ON cat.category_id = c.category_id ";
+            "SELECT c.cake_id, c.code, c.name, cat.name AS category, c.price, c.stock_qty, "
+                    + "c.description, c.image_path "
+                    + "FROM cakes c JOIN categories cat ON cat.category_id = c.category_id ";
 
     private static final String SELECT_INGREDIENTS =
             "SELECT ci.cake_id, i.name FROM cake_ingredients ci "
-          + "JOIN ingredients i ON i.ingredient_id = ci.ingredient_id ";
+                    + "JOIN ingredients i ON i.ingredient_id = ci.ingredient_id ";
 
     private static final String UPDATE_STOCK =
             "UPDATE cakes SET stock_qty = ? WHERE cake_id = ?";
@@ -85,25 +85,26 @@ public class PostgresCakeDAO implements ICakeDAO {
         }
     }
 
-    // ---------------------------------------------------------------- helpers
-
     private Cake mapCake(ResultSet rs) throws SQLException {
+        String code = rs.getString("code");
         String description = rs.getString("description");
         String imagePath = rs.getString("image_path");
+        String resolvedDesc = (description != null && !description.isBlank())
+                ? description
+                : (code != null && !code.isBlank() ? "Code: " + code.trim() : "");
         return new Cake(
                 rs.getInt("cake_id"),
                 rs.getString("name"),
                 rs.getString("category"),
                 rs.getDouble("price"),
                 rs.getInt("stock_qty"),
-                description != null ? description : "",
+                resolvedDesc,
                 imagePath != null ? imagePath : "");
     }
 
-    /** Loads ingredient names of one cake (cakeId != null) or of all cakes (cakeId == null). */
     private Map<Integer, List<String>> loadIngredients(Connection conn, Integer cakeId) throws SQLException {
         String sql = SELECT_INGREDIENTS + (cakeId != null ? "WHERE ci.cake_id = ? " : "")
-                   + "ORDER BY ci.cake_id, i.name";
+                + "ORDER BY ci.cake_id, i.name";
         Map<Integer, List<String>> result = new HashMap<>();
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             if (cakeId != null) {

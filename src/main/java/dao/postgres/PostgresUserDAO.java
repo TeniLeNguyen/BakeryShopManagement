@@ -96,4 +96,21 @@ public class PostgresUserDAO implements IUserDAO {
         }
         return new Customer(id, username, null, fullName, phone, rs.getInt("loyalty_points"));
     }
+
+    private static final String UPDATE_PROFILE_SQL =
+            "UPDATE users SET full_name = ?, phone = ? WHERE user_id = ?";
+
+    @Override
+    public boolean updateUserProfile(int userId, String fullName, String phone) {
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(UPDATE_PROFILE_SQL)) {
+            ps.setString(1, fullName);
+            ps.setString(2, phone);
+            ps.setInt(3, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            DBConnection.logError("updateUserProfile", e);
+            return false;
+        }
+    }
 }

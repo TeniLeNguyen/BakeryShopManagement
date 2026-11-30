@@ -9,7 +9,9 @@ import dto.OrderStatus;
 import exception.BakeryException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class OrderBUS {
     private final IOrderDAO orderDAO;
@@ -34,7 +36,6 @@ public class OrderBUS {
             throw new BakeryException("Cake ID " + cakeId + " does not exist!");
         }
 
-        // Check if the cake is already in the cart
         for (OrderDetail item : cart) {
             if (item.getCakeId() == cakeId) {
                 int updatedQty = item.getQuantity() + quantity;
@@ -47,7 +48,6 @@ public class OrderBUS {
             }
         }
 
-        // If not in cart, validate stock and add new item
         if (cake.getStock() < quantity) {
             throw new BakeryException("Only " + cake.getStock() + " unit(s) of '" + cake.getName() + "' left in stock!");
         }
@@ -56,7 +56,6 @@ public class OrderBUS {
         cart.add(newItem);
     }
 
-    // Remove an item completely from the cart
     public boolean removeItemFromCart(List<OrderDetail> cart, int cakeId) throws BakeryException {
         if (cart == null || cart.isEmpty()) {
             throw new BakeryException("Your cart is already empty!");
@@ -68,7 +67,6 @@ public class OrderBUS {
         return true;
     }
 
-    // Update quantity of an item in the cart (removes item if newQuantity <= 0)
     public void updateItemQuantity(List<OrderDetail> cart, int cakeId, int newQuantity) throws BakeryException {
         if (cart == null) {
             throw new BakeryException("Cart is not initialized!");
@@ -96,7 +94,6 @@ public class OrderBUS {
         throw new BakeryException("Item not found in your cart!");
     }
 
-    // Calculate current cart total before placing order
     public double calculateCartTotal(List<OrderDetail> cart) {
         if (cart == null || cart.isEmpty()) return 0.0;
         double total = 0.0;
@@ -106,11 +103,6 @@ public class OrderBUS {
         return total;
     }
 
-    // =========================================================================
-    // 2. PLACE ORDER & CANCEL ORDER
-    // =========================================================================
-
-    // Use case (Customer): Place order from cart items
     public int placeOrder(List<OrderDetail> cartItems) throws BakeryException {
         if (!AuthBUS.isCustomer()) {
             throw new BakeryException("Please log in with a Customer account!");
@@ -142,17 +134,16 @@ public class OrderBUS {
         newOrder.setOrderDate(LocalDateTime.now());
         newOrder.setTotalAmount(totalAmount);
         newOrder.setStatus(OrderStatus.PENDING);
-        newOrder.setDetails(new ArrayList<>(cartItems)); // Clone list to avoid reference issues
+        newOrder.setDetails(new ArrayList<>(cartItems));
 
         int createdId = orderDAO.insertOrder(newOrder);
         if (createdId <= 0) {
             throw new BakeryException("System Error: Could not create order!");
         }
-        cartItems.clear(); // Clear cart after successful order
+        cartItems.clear();
         return createdId;
     }
 
-    // Cancel an existing order (Customer can cancel PENDING orders; Cashier can cancel PENDING/CONFIRMED orders)
     public boolean cancelOrder(int orderId) throws BakeryException {
         if (!AuthBUS.isLoggedIn()) {
             throw new BakeryException("Please log in first!");
@@ -170,7 +161,6 @@ public class OrderBUS {
         }
 
         if (AuthBUS.isCustomer()) {
-            // Customer can only cancel their own PENDING orders
             if (order.getCustomerId() != AuthBUS.currentUser.getId()) {
                 throw new BakeryException("You do not have permission to cancel this order!");
             }
@@ -181,7 +171,6 @@ public class OrderBUS {
         }
 
         if (AuthBUS.isCashier()) {
-            // If order was already CONFIRMED, restore deducted stock back to inventory
             if (order.getStatus() == OrderStatus.CONFIRMED && order.getDetails() != null) {
                 for (OrderDetail item : order.getDetails()) {
                     Cake cake = cakeDAO.getCakeById(item.getCakeId());
@@ -196,7 +185,6 @@ public class OrderBUS {
         throw new BakeryException("Unauthorized action!");
     }
 
-    // Use case (Customer): View order history
     public List<Order> getMyOrderHistory() {
         if (!AuthBUS.isCustomer()) return new ArrayList<>();
         return orderDAO.getOrdersByCustomerId(AuthBUS.currentUser.getId());
@@ -207,13 +195,26 @@ public class OrderBUS {
         return orderDAO.getOrdersByStatus(OrderStatus.PENDING);
     }
 
-    // Overloading Method 1: Confirm order by Order ID
+    // Load all orders across OrderStatus values for Cashier/Manager view
+    public List<Order> getAllOrdersForCashier() {
+        if (!AuthBUS.isCashier()) return new ArrayList<>();
+        Map<Integer, Order> merged = new LinkedHashMap<>();
+        for (OrderStatus status : OrderStatus.values()) {
+            List<Order> list = orderDAO.getOrdersByStatus(status);
+            if (list != null) {
+                for (Order o : list) {
+                    merged.put(o.getId(), o);
+                }
+            }
+        }
+        return new ArrayList<>(merged.values());
+    }
+
     public boolean confirmOrder(int orderId) throws BakeryException {
         Order order = orderDAO.getOrderById(orderId);
         return confirmOrder(order);
     }
 
-    // Overloading Method 2: Confirm order by Order object
     public boolean confirmOrder(Order order) throws BakeryException {
         if (!AuthBUS.isCashier()) {
             throw new BakeryException("Only a Cashier can confirm orders!");
@@ -237,18 +238,15 @@ public class OrderBUS {
         return orderDAO.updateOrderStatus(order.getId(), OrderStatus.CONFIRMED, AuthBUS.currentUser.getId());
     }
 
-    // Use case (Cashier): Calculate change
     public double calculateChange(double totalAmount, double customerPaid) {
         return customerPaid - totalAmount;
     }
 
-    // Overloading Method 1: Process transaction by Order ID
     public boolean processTransaction(int orderId, double customerPaid) throws BakeryException {
         Order order = orderDAO.getOrderById(orderId);
         return processTransaction(order, customerPaid);
     }
 
-    // Overloading Method 2: Process transaction by Order object
     public boolean processTransaction(Order order, double customerPaid) throws BakeryException {
         if (!AuthBUS.isCashier()) {
             throw new BakeryException("Unauthorized access!");
