@@ -121,6 +121,12 @@ public class ManagerDashboardController {
 
     @FXML private Label dashboardDate;
     @FXML private LineChart<String, Number> revenueChart;
+    @FXML private Label kpiDailyOrdersValue;
+    @FXML private Label kpiRevenueTodayValue;
+    @FXML private Label kpiConfirmedTodayValue;
+    @FXML private Label kpiPaidTodayValue;
+    @FXML private Label kpiDailyOrdersDelta;
+    @FXML private Label kpiRevenueTodayDelta;
 
 
 
@@ -496,22 +502,12 @@ public class ManagerDashboardController {
 
 
         showDashboard();
-
-
-
-
-        loadRevenueChart();
-
-
-
-
         loadDashboardDate();
-
-
-
 
         loadSampleOrders();
         refreshOrders();
+        updateDashboardKpis();
+        loadRevenueChart();
 
 
 
@@ -685,7 +681,88 @@ public class ManagerDashboardController {
         );
     }
 
+    // ------------------------------------------
+    // UPDATE DASHBOARD KPIs
+    // ------------------------------------------
 
+    private void updateDashboardKpis() {
+        java.time.LocalDate today = java.time.LocalDate.now();
+        int dailyOrders = 0;
+        int confirmedCount = 0;
+        int paidCount = 0;
+
+        if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
+            for (Order o : dbOrderByDisplayId.values()) {
+                boolean isToday = o.getOrderDate() != null && o.getOrderDate().toLocalDate().equals(today);
+                if (isToday && o.getStatus() != OrderStatus.CANCELLED) {
+                    dailyOrders++;
+                }
+                if (o.getStatus() == OrderStatus.CONFIRMED) {
+                    confirmedCount++;
+                } else if (o.getStatus() == OrderStatus.PAID && isToday) {
+                    paidCount++;
+                }
+            }
+        }
+
+        double todayRevenue = AuthBUS.isCashier()
+                ? managementBUS.calculateDailyRevenue(today)
+                : 0.0;
+
+        if (kpiDailyOrdersValue != null) {
+            kpiDailyOrdersValue.setText(String.valueOf(dailyOrders));
+        }
+        if (kpiRevenueTodayValue != null) {
+            if (todayRevenue >= 1_000_000) {
+                kpiRevenueTodayValue.setText(String.format(Locale.ROOT, "₫%.2fM", todayRevenue / 1_000_000.0));
+            } else {
+                kpiRevenueTodayValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", todayRevenue));
+            }
+        }
+        if (kpiConfirmedTodayValue != null) {
+            kpiConfirmedTodayValue.setText(String.valueOf(confirmedCount));
+        }
+        if (kpiPaidTodayValue != null) {
+            kpiPaidTodayValue.setText(String.valueOf(paidCount));
+        }
+
+        java.time.LocalDate yesterday = today.minusDays(1);
+        int yesterdayOrders = 0;
+
+        if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
+            for (Order o : dbOrderByDisplayId.values()) {
+                if (o.getOrderDate() != null
+                        && o.getOrderDate().toLocalDate().equals(yesterday)
+                        && o.getStatus() != OrderStatus.CANCELLED) {
+                    yesterdayOrders++;
+                }
+            }
+        }
+
+        double yesterdayRevenue = AuthBUS.isCashier()
+                ? managementBUS.calculateDailyRevenue(yesterday)
+                : 0.0;
+
+        if (kpiDailyOrdersDelta != null) {
+            kpiDailyOrdersDelta.setText(formatComparison(dailyOrders, yesterdayOrders));
+        }
+        if (kpiRevenueTodayDelta != null) {
+            kpiRevenueTodayDelta.setText(formatComparison(todayRevenue, yesterdayRevenue));
+        }
+
+    }
+
+    private String formatComparison(double todayVal, double yesterdayVal) {
+        if (yesterdayVal <= 0) {
+            return todayVal > 0 ? "↑ 100% compared with yesterday" : "0% compared with yesterday";
+        }
+        double diffPercent = ((todayVal - yesterdayVal) / yesterdayVal) * 100.0;
+        if (Math.abs(diffPercent) < 0.5) {
+            return "0% compared with yesterday";
+        }
+        String arrow = diffPercent > 0 ? "↑" : "↓";
+        return String.format(Locale.ROOT, "%s %.0f%% compared with yesterday", arrow, Math.abs(diffPercent));
+    }
 
 
     // ------------------------------------------
@@ -700,28 +777,25 @@ public class ManagerDashboardController {
         revenueChart.getData().clear();
         revenueChart.setTitle(null);
 
-
         XYChart.Series<String, Number> series = new XYChart.Series<>();
-        series.setName("Daily Revenue (VND)");
+        series.setName("Daily Revenue (₫M)");
 
+        java.time.LocalDate today = java.time.LocalDate.now();
+        java.time.LocalDate startDate = today.minusDays(6); // 6 ngày trước + hôm nay = 7 ngày gần nhất
+        java.time.format.DateTimeFormatter labelFmt =
+                java.time.format.DateTimeFormatter.ofPattern("dd/MM", Locale.ENGLISH);
 
-        String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-        double[] values = new double[7];
+        Map<java.time.LocalDate, Double> last7DaysMap = AuthBUS.isCashier()
+                ? managementBUS.getRevenueByDateRange(startDate, today)
+                : new HashMap<>();
 
-
-        if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
-            for (Order o : dbOrderByDisplayId.values()) {
-                if (o.getStatus() == OrderStatus.PAID && o.getOrderDate() != null) {
-                    int idx = o.getOrderDate().getDayOfWeek().getValue() - 1;
-                    values[idx] += o.getTotalAmount();
-                }
-            }
+        for (int i = 0; i < 7; i++) {
+            java.time.LocalDate date = startDate.plusDays(i);
+            double revenueVnd = last7DaysMap.getOrDefault(date, 0.0);
+            double revenueMillion = revenueVnd / 1_000_000.0;
+            series.getData().add(new XYChart.Data<>(date.format(labelFmt), revenueMillion));
         }
 
-
-        for (int i = 0; i < days.length; i++) {
-            series.getData().add(new XYChart.Data<>(days[i], values[i]));
-        }
         revenueChart.getData().add(series);
     }
 
@@ -3348,6 +3422,7 @@ public class ManagerDashboardController {
                 loadSampleOrders();
                 loadSampleCustomers();
                 refreshCustomers();
+                updateDashboardKpis();
                 loadRevenueChart();
                 loadSampleInventory();
                 refreshInventory();

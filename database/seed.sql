@@ -454,7 +454,7 @@ INSERT INTO orders (order_id, customer_id, cashier_id, order_date, status, confi
  ( 9, 1, 2,    NOW() - INTERVAL '1 day',  'PAID',      NOW() - INTERVAL '1 day'  + INTERVAL '10 minutes', NOW() - INTERVAL '1 day'  + INTERVAL '20 minutes'),
  (10, 5, 2,    NOW() - INTERVAL '1 day',  'PAID',      NOW() - INTERVAL '1 day'  + INTERVAL '10 minutes', NOW() - INTERVAL '1 day'  + INTERVAL '40 minutes'),
  (11, 1, NULL, NOW() - INTERVAL '3 days', 'CANCELLED', NULL, NULL),
- (12, 4, NULL, NOW() - INTERVAL '30 minutes', 'PENDING', NULL, NULL);
+ (12, 4, NULL, CURRENT_DATE + INTERVAL '00:05:00', 'PENDING', NULL, NULL);
 SELECT setval(pg_get_serial_sequence('orders', 'order_id'), (SELECT MAX(order_id) FROM orders));
 
 INSERT INTO order_items (order_id, cake_id, quantity, unit_price)

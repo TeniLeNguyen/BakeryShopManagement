@@ -200,22 +200,16 @@
                             <!-- KPI CARDS -->
                             <HBox spacing="14" styleClass="dashboard-kpi-row">
 
-
-
-
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
                                         <Label text="DAILY ORDERS" styleClass="dashboard-kpi-label"/>
                                         <Region HBox.hgrow="ALWAYS"/>
                                         <Label text="▣" styleClass="dashboard-kpi-icon"/>
                                     </HBox>
-                                    <Label text="48" styleClass="dashboard-kpi-value"/>
-                                    <Label text="↑ 12% compared with yesterday"
+                                    <Label fx:id="kpiDailyOrdersValue" text="0" styleClass="dashboard-kpi-value"/>
+                                    <Label fx:id="kpiDailyOrdersDelta" text="0% compared with yesterday"
                                            styleClass="dashboard-kpi-positive"/>
                                 </VBox>
-
-
-
 
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
@@ -223,13 +217,10 @@
                                         <Region HBox.hgrow="ALWAYS"/>
                                         <Label text="₫" styleClass="dashboard-kpi-icon"/>
                                     </HBox>
-                                    <Label text="₫12.45M" styleClass="dashboard-kpi-value"/>
-                                    <Label text="↑ 8% compared with yesterday"
+                                    <Label fx:id="kpiRevenueTodayValue" text="₫0" styleClass="dashboard-kpi-value"/>
+                                    <Label fx:id="kpiRevenueTodayDelta" text="0% compared with yesterday"
                                            styleClass="dashboard-kpi-positive"/>
                                 </VBox>
-
-
-
 
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
@@ -237,13 +228,10 @@
                                         <Region HBox.hgrow="ALWAYS"/>
                                         <Label text="➤" styleClass="dashboard-kpi-icon"/>
                                     </HBox>
-                                    <Label text="16" styleClass="dashboard-kpi-value"/>
+                                    <Label fx:id="kpiConfirmedTodayValue" text="0" styleClass="dashboard-kpi-value"/>
                                     <Label text="Orders on the way to customers"
                                            styleClass="dashboard-kpi-caption"/>
                                 </VBox>
-
-
-
 
                                 <VBox HBox.hgrow="ALWAYS" styleClass="dashboard-kpi-card">
                                     <HBox alignment="CENTER_LEFT">
@@ -251,13 +239,10 @@
                                         <Region HBox.hgrow="ALWAYS"/>
                                         <Label text="✓" styleClass="dashboard-kpi-icon"/>
                                     </HBox>
-                                    <Label text="32" styleClass="dashboard-kpi-value"/>
+                                    <Label fx:id="kpiPaidTodayValue" text="0" styleClass="dashboard-kpi-value"/>
                                     <Label text="Successfully delivered"
                                            styleClass="dashboard-kpi-caption"/>
                                 </VBox>
-
-
-
 
                             </HBox>
 
@@ -418,7 +403,7 @@
                                       styleClass="dashboard-panel" spacing="10">
                                     <VBox spacing="4">
                                         <Label text="REVENUE OVERVIEW" styleClass="card-eyebrow"/>
-                                        <Label text="Weekly performance" styleClass="card-title"/>
+                                        <Label text="Last 7 days" styleClass="card-title"/>
                                     </VBox>
 
 
