@@ -441,9 +441,6 @@
                             <!-- LOWER ROW -->
                             <HBox spacing="15" alignment="TOP_LEFT">
 
-
-
-
                                 <!-- INVENTORY ALERTS -->
                                 <VBox prefWidth="340" HBox.hgrow="NEVER"
                                       styleClass="dashboard-panel" spacing="13">
@@ -452,56 +449,11 @@
                                         <Label text="Inventory alerts" styleClass="card-title"/>
                                     </VBox>
 
+                                    <VBox fx:id="dashboardInventoryAlertsContainer" spacing="13"/>
 
-
-
-                                    <HBox alignment="CENTER_LEFT" spacing="10"
-                                          styleClass="inventory-alert-row">
-                                        <Label text="◉" styleClass="inventory-alert-icon"/>
-                                        <VBox spacing="3" HBox.hgrow="ALWAYS">
-                                            <Label text="All-purpose flour" styleClass="best-seller-name"/>
-                                            <Label text="Low stock · 5 kg remaining"
-                                                   styleClass="inventory-warning"/>
-                                        </VBox>
-                                        <Label text="LOW" styleClass="inventory-low-tag"/>
-                                    </HBox>
-
-
-
-
-                                    <HBox alignment="CENTER_LEFT" spacing="10"
-                                          styleClass="inventory-alert-row">
-                                        <Label text="◉" styleClass="inventory-alert-icon"/>
-                                        <VBox spacing="3" HBox.hgrow="ALWAYS">
-                                            <Label text="Unsalted butter" styleClass="best-seller-name"/>
-                                            <Label text="Low stock · 1.2 kg remaining"
-                                                   styleClass="inventory-warning"/>
-                                        </VBox>
-                                        <Label text="LOW" styleClass="inventory-low-tag"/>
-                                    </HBox>
-
-
-
-
-                                    <HBox alignment="CENTER_LEFT" spacing="10"
-                                          styleClass="inventory-alert-row">
-                                        <Label text="◉" styleClass="inventory-alert-icon"/>
-                                        <VBox spacing="3" HBox.hgrow="ALWAYS">
-                                            <Label text="Dark chocolate" styleClass="best-seller-name"/>
-                                            <Label text="Out of stock" styleClass="inventory-danger"/>
-                                        </VBox>
-                                        <Label text="OUT" styleClass="inventory-out-tag"/>
-                                    </HBox>
-
-
-
-
-                                    <Label text="Sample stock alerts · connect inventory data later"
+                                    <Label text="Live stock alerts · synced with PostgreSQL inventory"
                                            styleClass="dashboard-panel-footnote"/>
                                 </VBox>
-
-
-
 
                                 <!-- RECENT ORDERS -->
                                 <VBox HBox.hgrow="ALWAYS"
@@ -515,9 +467,6 @@
                                         <Label text="LATEST 4" styleClass="dashboard-date"/>
                                     </HBox>
 
-
-
-
                                     <HBox styleClass="orders-table-header" spacing="8">
                                         <Label text="ORDER" HBox.hgrow="ALWAYS"/>
                                         <Label text="CUSTOMER" HBox.hgrow="ALWAYS"/>
@@ -527,62 +476,9 @@
                                         <Label text="TIME" HBox.hgrow="ALWAYS"/>
                                     </HBox>
 
+                                    <VBox fx:id="dashboardRecentOrdersContainer" spacing="13"/>
 
-
-
-                                    <HBox styleClass="orders-table-row" spacing="8">
-                                        <Label text="#LVT241" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Nguyen An" HBox.hgrow="ALWAYS"/>
-                                        <Label text="3 items" HBox.hgrow="ALWAYS"/>
-                                        <Label text="₫425,000" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Delivered" styleClass="status-delivered"
-                                               HBox.hgrow="ALWAYS"/>
-                                        <Label text="09:15" HBox.hgrow="ALWAYS"/>
-                                    </HBox>
-
-
-
-
-                                    <HBox styleClass="orders-table-row" spacing="8">
-                                        <Label text="#LVT240" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Tran Minh" HBox.hgrow="ALWAYS"/>
-                                        <Label text="2 items" HBox.hgrow="ALWAYS"/>
-                                        <Label text="₫280,000" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Preparing" styleClass="status-preparing"
-                                               HBox.hgrow="ALWAYS"/>
-                                        <Label text="08:49" HBox.hgrow="ALWAYS"/>
-                                    </HBox>
-
-
-
-
-                                    <HBox styleClass="orders-table-row" spacing="8">
-                                        <Label text="#LVT239" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Le Thu" HBox.hgrow="ALWAYS"/>
-                                        <Label text="4 items" HBox.hgrow="ALWAYS"/>
-                                        <Label text="₫560,000" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Pending" styleClass="status-pending-pill"
-                                               HBox.hgrow="ALWAYS"/>
-                                        <Label text="08:30" HBox.hgrow="ALWAYS"/>
-                                    </HBox>
-
-
-
-
-                                    <HBox styleClass="orders-table-row" spacing="8">
-                                        <Label text="#LVT238" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Pham Linh" HBox.hgrow="ALWAYS"/>
-                                        <Label text="1 item" HBox.hgrow="ALWAYS"/>
-                                        <Label text="₫95,000" HBox.hgrow="ALWAYS"/>
-                                        <Label text="Delivered" styleClass="status-delivered"
-                                               HBox.hgrow="ALWAYS"/>
-                                        <Label text="Yesterday" HBox.hgrow="ALWAYS"/>
-                                    </HBox>
-
-
-
-
-                                    <Label text="Sample transactions · database integration comes later"
+                                    <Label text="Latest transactions · synced with PostgreSQL orders"
                                            styleClass="dashboard-panel-footnote"/>
                                 </VBox>
                             </HBox>
@@ -1935,7 +1831,7 @@
 
 
 
-            <!-- PAGE 11: REVENUE ANALYTICS -->
+            <!-- REVENUE ANALYTICS -->
             <ScrollPane fx:id="revenuePage" fitToWidth="true"
                         hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
                         visible="false" managed="false" styleClass="revenue-scroll">
@@ -1990,15 +1886,14 @@
                                 <HBox alignment="CENTER_LEFT" spacing="12">
                                     <VBox spacing="4">
                                         <Label text="SALES PERFORMANCE" styleClass="card-eyebrow"/>
-                                        <Label text="Revenue by day" styleClass="card-title"/>
+                                        <Label text="Revenue by day · Last 7 days" styleClass="card-title"/>
                                     </VBox>
                                     <Region HBox.hgrow="ALWAYS"/>
-                                    <ComboBox fx:id="revenuePeriodFilter" prefWidth="155"
-                                              styleClass="employee-filter"/>
+                                    <Label text="LAST 7 DAYS" styleClass="dashboard-date"/>
                                 </HBox>
                                 <VBox fx:id="revenueBarsContainer" spacing="13"
                                       styleClass="revenue-bars-container"/>
-                                <Label text="Illustrative sales figures · Sample data only"
+                                <Label text="Live 7-day paid revenue · synced with PostgreSQL"
                                        styleClass="orders-footnote"/>
                             </VBox>
 

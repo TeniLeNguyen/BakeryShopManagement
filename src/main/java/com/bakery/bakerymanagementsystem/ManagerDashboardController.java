@@ -127,6 +127,8 @@ public class ManagerDashboardController {
     @FXML private Label kpiPaidTodayValue;
     @FXML private Label kpiDailyOrdersDelta;
     @FXML private Label kpiRevenueTodayDelta;
+    @FXML private VBox dashboardInventoryAlertsContainer;
+    @FXML private VBox dashboardRecentOrdersContainer;
 
 
 
@@ -414,7 +416,6 @@ public class ManagerDashboardController {
     @FXML private Label revenueOrdersValue;
     @FXML private Label revenueAverageValue;
     @FXML private Label revenueRefundValue;
-    @FXML private ComboBox<String> revenuePeriodFilter;
     @FXML private VBox revenueBarsContainer;
     @FXML private VBox revenueCategoryContainer;
     @FXML private VBox revenuePaymentContainer;
@@ -530,6 +531,7 @@ public class ManagerDashboardController {
         loadSampleInventory();
         setupInventoryFilters();
         refreshInventory();
+        updateDashboardLowerPanels();
 
 
 
@@ -587,12 +589,6 @@ public class ManagerDashboardController {
 
 
 
-
-        if (revenuePeriodFilter != null) {
-            revenuePeriodFilter.valueProperty().addListener(
-                    (observable, oldValue, newValue) -> renderRevenue()
-            );
-        }
         if (reportPeriodChoice != null) {
             reportPeriodChoice.valueProperty().addListener(
                     (observable, oldValue, newValue) -> {
@@ -762,6 +758,93 @@ public class ManagerDashboardController {
         }
         String arrow = diffPercent > 0 ? "↑" : "↓";
         return String.format(Locale.ROOT, "%s %.0f%% compared with yesterday", arrow, Math.abs(diffPercent));
+    }
+
+    private void updateDashboardLowerPanels() {
+        // 1. INVENTORY ALERTS (lấy từ inventoryItems
+        if (dashboardInventoryAlertsContainer != null) {
+            dashboardInventoryAlertsContainer.getChildren().clear();
+
+            List<InventoryRecord> alertItems = inventoryItems.stream()
+                    .filter(item -> !"In Stock".equals(item.getStatus()))
+                    .sorted(java.util.Comparator.comparingDouble(item -> item.quantity))
+                    .limit(3)
+                    .toList();
+
+            if (alertItems.isEmpty()) {
+                Label okLabel = new Label("All cakes are well stocked (> 5 pcs).");
+                okLabel.getStyleClass().add("best-seller-caption");
+                dashboardInventoryAlertsContainer.getChildren().add(okLabel);
+            } else {
+                for (InventoryRecord item : alertItems) {
+                    boolean isOut = item.quantity <= 0;
+
+                    Label icon = new Label("◉");
+                    icon.getStyleClass().add("inventory-alert-icon");
+
+                    Label name = new Label(item.name);
+                    name.getStyleClass().add("best-seller-name");
+
+                    Label sub = new Label(isOut
+                            ? "Out of stock"
+                            : String.format(Locale.ROOT, "Low stock · %.0f %s remaining", item.quantity, item.unit));
+                    sub.getStyleClass().add(isOut ? "inventory-danger" : "inventory-warning");
+
+                    VBox info = new VBox(3, name, sub);
+                    HBox.setHgrow(info, javafx.scene.layout.Priority.ALWAYS);
+
+                    Label tag = new Label(isOut ? "OUT" : "LOW");
+                    tag.getStyleClass().add(isOut ? "inventory-out-tag" : "inventory-low-tag");
+
+                    HBox row = new HBox(10, icon, info, tag);
+                    row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+                    row.getStyleClass().add("inventory-alert-row");
+                    dashboardInventoryAlertsContainer.getChildren().add(row);
+                }
+            }
+        }
+
+        // 2. RECENT ORDERS
+        if (dashboardRecentOrdersContainer != null) {
+            dashboardRecentOrdersContainer.getChildren().clear();
+
+            List<OrderRecord> latest4 = sampleOrders.stream().limit(4).toList();
+            for (OrderRecord order : latest4) {
+                Label idLbl = new Label(order.id);
+                idLbl.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(idLbl, javafx.scene.layout.Priority.ALWAYS);
+
+                Label custLbl = new Label(order.customer);
+                custLbl.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(custLbl, javafx.scene.layout.Priority.ALWAYS);
+
+                Label itemsLbl = new Label(order.items);
+                itemsLbl.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(itemsLbl, javafx.scene.layout.Priority.ALWAYS);
+
+                Label totalLbl = new Label(order.total);
+                totalLbl.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(totalLbl, javafx.scene.layout.Priority.ALWAYS);
+
+                Label statusLbl = new Label(order.status);
+                statusLbl.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(statusLbl, javafx.scene.layout.Priority.ALWAYS);
+                String statusCss = switch (order.status) {
+                    case "PAID" -> "status-delivered";
+                    case "CONFIRMED" -> "status-preparing";
+                    default -> "status-pending-pill";
+                };
+                statusLbl.getStyleClass().add(statusCss);
+
+                Label timeLbl = new Label(order.time);
+                timeLbl.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(timeLbl, javafx.scene.layout.Priority.ALWAYS);
+
+                HBox row = new HBox(8, idLbl, custLbl, itemsLbl, totalLbl, statusLbl, timeLbl);
+                row.getStyleClass().add("orders-table-row");
+                dashboardRecentOrdersContainer.getChildren().add(row);
+            }
+        }
     }
 
 
@@ -1836,19 +1919,14 @@ public class ManagerDashboardController {
 
 
     // ------------------------------------------
-    // REVENUE ANALYTICS — DATA SOURCE: SAMPLE PROVIDER
+    // REVENUE ANALYTICS
     // ------------------------------------------
 
 
 
 
     private void setupRevenuePage() {
-        revenuePeriodFilter.getItems().setAll("This week", "Last week", "This month");
-        revenuePeriodFilter.setValue("This week");
     }
-
-
-
 
     private void renderRevenue() {
         if (revenueBarsContainer == null) return;
@@ -1856,94 +1934,126 @@ public class ManagerDashboardController {
         if (revenueCategoryContainer != null) revenueCategoryContainer.getChildren().clear();
         if (revenuePaymentContainer != null) revenuePaymentContainer.getChildren().clear();
 
+        java.time.LocalDate today = java.time.LocalDate.now();
+        java.time.LocalDate startDate = today.minusDays(6);
+        java.time.format.DateTimeFormatter dayFmt =
+                java.time.format.DateTimeFormatter.ofPattern("EEE, dd/MM", Locale.ENGLISH);
 
-        String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
-        double[] dailyValues = new double[7];
-        double totalRevenue = 0;
-        int paidCount = 0;
-
-
-        if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
-            for (Order o : dbOrderByDisplayId.values()) {
-                if (o.getStatus() == OrderStatus.PAID) {
-                    totalRevenue += o.getTotalAmount();
-                    paidCount++;
-                    if (o.getOrderDate() != null) {
-                        int idx = o.getOrderDate().getDayOfWeek().getValue() - 1;
-                        dailyValues[idx] += o.getTotalAmount();
-                    }
+        // 1. Lấy map category từ danh sách bánh thật trong DB
+        Map<String, String> cakeCategoryMap = new HashMap<>();
+        if (AuthBUS.isCashier()) {
+            List<Cake> menu = cakeBUS.getMenu();
+            if (menu != null) {
+                for (Cake c : menu) {
+                    cakeCategoryMap.put(c.getName(),
+                            (c.getCategory() != null && !c.getCategory().isBlank()) ? c.getCategory() : "Other");
                 }
             }
         }
 
+        // 2. Tính tổng doanh thu, số đơn, doanh thu từng ngày (7 ngày gần nhất) và doanh thu theo category từ DB
+        double[] dailyValues = new double[7];
+        double totalRevenue7Days = 0;
+        int paidCount7Days = 0;
+        double cancelledTotal7Days = 0;
+        Map<String, Double> categoryTotals = new HashMap<>();
 
+        if (AuthBUS.isCashier() && !dbOrderByDisplayId.isEmpty()) {
+            for (Order o : dbOrderByDisplayId.values()) {
+                if (o.getOrderDate() == null) continue;
+                java.time.LocalDate oDate = o.getOrderDate().toLocalDate();
+                if (oDate.isBefore(startDate) || oDate.isAfter(today)) continue;
+
+                if (o.getStatus() == OrderStatus.PAID) {
+                    totalRevenue7Days += o.getTotalAmount();
+                    paidCount7Days++;
+                    int idx = (int) java.time.temporal.ChronoUnit.DAYS.between(startDate, oDate);
+                    if (idx >= 0 && idx < 7) {
+                        dailyValues[idx] += o.getTotalAmount();
+                    }
+                    if (o.getDetails() != null) {
+                        for (OrderDetail d : o.getDetails()) {
+                            String cat = cakeCategoryMap.getOrDefault(d.getCakeName(), "Pastries");
+                            double lineVal = d.getQuantity() * d.getUnitPrice();
+                            categoryTotals.merge(cat, lineVal, Double::sum);
+                        }
+                    }
+                } else if (o.getStatus() == OrderStatus.CANCELLED) {
+                    cancelledTotal7Days += o.getTotalAmount();
+                }
+            }
+        }
+
+        // 3. Cập nhật 4 thẻ KPI của trang Revenue Analytics
         if (revenueTotalValue != null) {
-            revenueTotalValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", totalRevenue));
+            revenueTotalValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", totalRevenue7Days));
         }
         if (revenueOrdersValue != null) {
-            revenueOrdersValue.setText(String.format(Locale.ROOT, "%02d", paidCount));
+            revenueOrdersValue.setText(String.format(Locale.ROOT, "%02d", paidCount7Days));
         }
         if (revenueAverageValue != null) {
-            double avg = paidCount > 0 ? totalRevenue / paidCount : 0;
+            double avg = paidCount7Days > 0 ? totalRevenue7Days / paidCount7Days : 0;
             revenueAverageValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", avg));
         }
         if (revenueRefundValue != null) {
-            revenueRefundValue.setText("₫0");
+            revenueRefundValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", cancelledTotal7Days));
         }
 
-
+        // 4. Vẽ 7 thanh doanh thu với màu nâu
         double maxVal = 1.0;
         for (double v : dailyValues) {
             if (v > maxVal) maxVal = v;
         }
 
-
-        for (int i = 0; i < days.length; i++) {
+        for (int i = 0; i < 7; i++) {
+            java.time.LocalDate date = startDate.plusDays(i);
             HBox row = new HBox(12);
             row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             row.getStyleClass().add("revenue-bar-row");
 
-
-            Label dayLabel = new Label(days[i]);
-            dayLabel.setMinWidth(95);
+            Label dayLabel = new Label(date.format(dayFmt));
+            dayLabel.setMinWidth(105);
             dayLabel.getStyleClass().add("inventory-cell-text");
-
 
             ProgressBar bar = new ProgressBar(dailyValues[i] / maxVal);
             bar.setMaxWidth(Double.MAX_VALUE);
-            bar.getStyleClass().add("revenue-progress-bar");
-            javafx.scene.layout.HBox.setHgrow(bar, javafx.scene.layout.Priority.ALWAYS);
-
+            bar.setPrefHeight(12);
+            bar.setStyle("-fx-accent: #6B4423; -fx-control-inner-background: #EFE6DA; -fx-background-radius: 6;");
+            HBox.setHgrow(bar, javafx.scene.layout.Priority.ALWAYS);
 
             Label valLabel = new Label("₫" + String.format(Locale.ROOT, "%,.0f", dailyValues[i]));
-            valLabel.setMinWidth(95);
+            valLabel.setMinWidth(105);
             valLabel.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
             valLabel.getStyleClass().add("revenue-breakdown-value");
-
 
             row.getChildren().addAll(dayLabel, bar, valLabel);
             revenueBarsContainer.getChildren().add(row);
         }
 
-
+        // 5. Product contribution
         if (revenueCategoryContainer != null) {
-            addRevenueBreakdown(revenueCategoryContainer, new String[][]{
-                    {"Sponge & Cheesecakes", "38%"},
-                    {"Croissants & Viennoiserie", "27%"},
-                    {"Milk Bread & Loaves", "19%"},
-                    {"Cookies, Muffins & Tarts", "16%"}
-            });
+            if (categoryTotals.isEmpty() || totalRevenue7Days <= 0) {
+                addRevenueBreakdown(revenueCategoryContainer, new String[][]{{"No paid orders in last 7 days", "0%"}});
+            } else {
+                var sortedCats = new ArrayList<>(categoryTotals.entrySet());
+                sortedCats.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
+                String[][] catRows = new String[sortedCats.size()][2];
+                for (int i = 0; i < sortedCats.size(); i++) {
+                    double pct = (sortedCats.get(i).getValue() / totalRevenue7Days) * 100.0;
+                    catRows[i][0] = sortedCats.get(i).getKey();
+                    catRows[i][1] = String.format(Locale.ROOT, "%.0f%%", pct);
+                }
+                addRevenueBreakdown(revenueCategoryContainer, catRows);
+            }
         }
 
-
+        // 6. Payment methods
         if (revenuePaymentContainer != null) {
             addRevenueBreakdown(revenuePaymentContainer, new String[][]{
-                    {"Cash at Counter", "65%"},
-                    {"Bank Transfer / QR", "35%"}
+                    {"Counter / POS Settlement", "100%"}
             });
         }
     }
-
 
 
 
@@ -3426,6 +3536,8 @@ public class ManagerDashboardController {
                 loadRevenueChart();
                 loadSampleInventory();
                 refreshInventory();
+                updateDashboardLowerPanels();
+                renderRevenue();
                 Order refreshed = dbOrderByDisplayId.get(selectedOrder.id);
                 selectedOrder.status = refreshed != null ? refreshed.getStatus().name() : targetStatus;
             } catch (BakeryException ex) {
