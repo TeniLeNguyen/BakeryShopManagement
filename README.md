@@ -1,93 +1,100 @@
-# Bakery Shop Management
+# 🥐 LVT Maison — Bakery Management System
 
-Hệ thống quản lý tiệm bánh viết bằng **Java** và **PostgreSQL**, theo mô hình **MVC 3 tầng**. Không dùng ORM, không dùng MongoDB, không dùng Spring Boot ở tầng Controller và Database (chỉ giao diện được phép).
+**A modern JavaFX & PostgreSQL desktop application for artisanal bakery operations, customer ordering, and real-time sales analytics.**
 
-## Chức năng
+![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-27.0.1-4285F4?style=for-the-badge&logo=java&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Wrapper-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 
-| Người dùng | Chức năng |
-| :--- | :--- |
-| Customer | Chọn bánh từ menu (thêm món, xóa món, hủy đơn), lọc bánh (theo tên, loại, nguyên liệu, khoảng giá), xem chi tiết sản phẩm, xem lịch sử đơn hàng |
-| Cashier | Tính tiền và xử lý thanh toán, xác nhận đơn của khách, xem hồ sơ khách (tìm theo số điện thoại), kiểm tra tồn kho, xem doanh thu theo ngày và nhiều ngày |
+---
 
-Quy tắc kho: đơn của khách ở trạng thái `PENDING` **chưa** trừ kho. Kho chỉ bị trừ khi cashier xác nhận (`CONFIRMED`). Khách chỉ hủy được đơn `PENDING`. Nếu cashier hủy đơn đã `CONFIRMED` thì hàng được cộng lại vào kho. Đơn đã `PAID` không hủy được.
+## ✨ Overview
 
-## Kiến trúc 3 tầng
+**LVT Maison** streamlines daily bakery workflows through a clean, layered architecture (`DTO` → `DAO` → `BUS` → `Controller`). The system serves two distinct user experiences:
 
+* **Customer Storefront:** Browse curated pastries, filter by category, manage a live shopping cart, and submit online orders.
+* **Manager & Cashier Dashboard:** Track 7-day revenue analytics, monitor product inventory in real time, and process/approve incoming customer orders.
+
+---
+
+## 🛠️ Tech Stack & Prerequisites
+
+To build and run the project after extracting the `.zip` archive, ensure your environment has:
+
+* **JDK 25+** *(configured via `<maven.compiler.release>25</maven.compiler.release>`)*
+* **PostgreSQL 14+** *(with `pgAdmin 4` or `psql` CLI)*
+* **IntelliJ IDEA** *(recommended for automatic Maven & JavaFX module resolution)*
+* **Build & Core Libraries** *(automatically resolved by the bundled Maven Wrapper)*:
+  * `JavaFX Controls & FXML` (`27.0.1`) — UI layout & analytics charts
+  * `PostgreSQL JDBC Driver` (`42.7.2`) — Database connectivity
+  * `Kotlin Standard Library` (`2.4.10`) — Runtime module support
+  * `JavaFX Maven Plugin` (`0.0.8`) — Direct application execution
+
+---
+
+## 🚀 Quick Start Guide
+
+### 1. Set Up PostgreSQL Database
+Create a new database named **`bakery_db`** in **pgAdmin 4** (or `psql`), then run the two SQL scripts inside `database/` in order:
+1. `database/schema.sql` — Creates all tables (`users`, `cakes`, `orders`, `order_details`, etc.).
+2. `database/seed.sql` — Loads 33 bakery items, demo accounts, and 7-day sample transactions.
+
+### 2. Configure Database Credentials
+Duplicate **`db.properties.example`** in the project root, rename it to **`db.properties`**, and adjust your PostgreSQL credentials if needed:
+
+```properties
+db.url=jdbc:postgresql://localhost:5432/bakery_db
+db.user=postgres
+db.password=postgres
 ```
-GUI (View)  ──>  Controller (bus)  ──>  Database (dao.postgres)  ──>  PostgreSQL
-                       │                         ▲
-                       └── dùng interface dao.I*DAO và dto ──┘
+
+### 3. Build & Launch
+Via IntelliJ IDEA:
+
+Open the project folder (pom.xml) and confirm Project SDK is set to JDK 25.
+
+Run src/main/java/com/bakery/bakerymanagementsystem/Launcher.java (Shift + F10).
+
+Windows
+
+.\mvnw.cmd clean javafx:run
+
+macOS / Linux
+
+./mvnw clean javafx:run
+
+## 🔐 Demo Accounts
+Use these pre-seeded accounts from database/seed.sql to test both portals immediately:
+
+Cashier / Manager: Username Cashier | Password 5678
+
+Customer: Username Customer | Password 1234
+
+## 📂 Project Architecture
 ```
-
-| Tầng | Package (trong module `Logic`) | Nội dung |
-| :--- | :--- | :--- |
-| View | `src/main/java/com/bakery/bakerymanagementsystem` | Giao diện JavaFX (đăng nhập, Customer, dashboard). Hiện chưa nối với `bus`; màn hình Cashier đang được làm |
-| Controller | `bus`, `dto`, `exception`, `dao` (interface) | `AuthBUS`, `CakeBUS`, `OrderBUS`, `ManagementBUS`; các lớp dữ liệu `Cake`, `Order`, `OrderDetail`, `User`, `Customer`, `Cashier`; interface `ICakeDAO`, `IOrderDAO`, `IUserDAO` |
-| Database | `dao.postgres`, thư mục `database/` | `PostgresCakeDAO`, `PostgresOrderDAO`, `PostgresUserDAO`, `DBConnection`; `schema.sql`, `seed.sql`. Mọi câu SQL được viết tay và chạy bằng `PreparedStatement` |
-
-`dao.mock` chứa dữ liệu giả để Controller test khi chưa có database. Để dùng PostgreSQL, thay `new MockXxxDAO()` bằng `new PostgresXxxDAO()`.
-
-## Cấu trúc thư mục
-
-```text
 BakeryShopManagement/
-├── README.md
-├── db.properties.example        # mẫu cấu hình kết nối (copy thành db.properties)
 ├── database/
-│   ├── schema.sql               # tạo 7 bảng
-│   ├── seed.sql                 # 33 bánh (menu của GUI), tài khoản, khách mẫu, đơn hàng mẫu
-│   ├── controller_changes.patch # các chỗ đã sửa nhẹ trong code Controller
-│   └── README_DATABASE.md
-├── pom.xml, src/main/       # giao diện JavaFX (Maven)
-└── Logic/
-    ├── lib/postgresql-42.7.2.jar
-    └── src/
-        ├── bus/                 # Controller: logic nghiệp vụ
-        ├── dto/                 # các lớp dữ liệu
-        ├── exception/
-        ├── dao/                 # interface của tầng Database
-        │   ├── mock/            # DAO giả (dữ liệu trong bộ nhớ)
-        │   └── postgres/        # DAO thật dùng PostgreSQL
-        └── main/                # MainTest (Mock), PostgresDemoTest (PostgreSQL)
+│   ├── schema.sql                # PostgreSQL schema definitions
+│   └── seed.sql                  # Initial products, users & order data
+├── src/main/
+│   ├── java/
+│   │   ├── bus/                  # Business logic (AuthBUS, CakeBUS, OrderBUS, ManagementBUS)
+│   │   ├── dao/                  # Data access interfaces & PostgreSQL implementations
+│   │   ├── dto/                  # Domain models (Cake, Order, User, OrderDetail, ...)
+│   │   ├── exception/            # Custom business exception handling
+│   │   ├── com/bakery/bakerymanagementsystem/
+│   │   │   ├── Launcher.java                   # Entry point
+│   │   │   ├── HelloApplication.java           # JavaFX stage setup
+│   │   │   ├── HelloController.java            # Authentication & registration view
+│   │   │   ├── CustomerController.java         # Storefront & cart view
+│   │   │   └── ManagerDashboardController.java # Analytics & order management view
+│   │   └── module-info.java      # Java Module System configuration
+│   └── resources/com/bakery/bakerymanagementsystem/
+│       ├── images/               # Product photography, banners & brand logo
+│       ├── *.fxml                # JavaFX view templates
+│       └── *.css                 # Custom stylesheets
+├── db.properties.example         # Database configuration template
+└── pom.xml                       # Maven build & dependency manifest
+
 ```
-
-## Cài đặt và chạy
-
-1. Cài **JDK** (đúng phiên bản trong `pom.xml`) và **PostgreSQL**.
-2. Tạo database và nạp dữ liệu:
-   ```
-   createdb -U postgres bakery_db
-   psql -U postgres -d bakery_db -f database/schema.sql
-   psql -U postgres -d bakery_db -f database/seed.sql
-   ```
-3. Copy `db.properties.example` thành `db.properties` (cùng thư mục với README này) và sửa user, password PostgreSQL của bạn. File này không được commit.
-4. Trong IntelliJ: File > Project Structure > Libraries > + > Java > chọn `Logic/lib/postgresql-42.7.2.jar`.
-5. Chạy `main.PostgresDemoTest` để xem toàn bộ luồng Customer và Cashier in ra terminal (mong đợi dòng cuối `RESULT: 42 passed, 0 failed`). Chạy lại `schema.sql` và `seed.sql` trước mỗi lần chạy vì chương trình thay đổi dữ liệu.
-
-## Tài khoản đăng nhập
-
-| Vai trò | Username | Password |
-| :--- | :--- | :--- |
-| Customer | `Customer` | `1234` |
-| Cashier | `Cashier` | `5678` |
-
-Mật khẩu được lưu dạng bcrypt (pgcrypto) và kiểm tra ngay trong PostgreSQL.
-
-## Phân công
-
-| Thành viên | Vai trò | Phần việc |
-| :--- | :--- | :--- |
-| [Tên] | Database | `database/`, `dao.postgres` |
-| [Tên] | Controller | `bus`, `dto`, `exception`, interface `dao`, `dao.mock` |
-| [Tên] | GUI | Giao diện web |
-
-## Quy trình Git
-
-1. Không push trực tiếp lên nhánh `main`.
-2. Mỗi tính năng tạo một nhánh riêng từ `main`:
-   ```
-   git checkout main
-   git pull origin main
-   git checkout -b feature/ten-tinh-nang
-   ```
-3. Hoàn thành thì tạo Pull Request để cả nhóm review rồi merge vào `main`.
