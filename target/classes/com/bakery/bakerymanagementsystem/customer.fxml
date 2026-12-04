@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.bakery.bakerymanagementsystem.CustomerController"
+           stylesheets="@customer.css" styleClass="customer-scene">
+    <children>
+        <ScrollPane fx:id="storefrontScroll" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="customer-page-scroll">
+            <content>
+                <BorderPane styleClass="customer-root">
+                    <top>
+                        <VBox spacing="0">
+                            <HBox alignment="CENTER" styleClass="announcement-bar">
+                                <Label text="✦  FRESHLY BAKED EVERY DAY  ·  A LITTLE JOY IN EVERY BITE  ✦" styleClass="announcement-text"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="22" styleClass="topbar">
+                                <padding><Insets top="8" right="38" bottom="8" left="38"/></padding>
+                                <ImageView fx:id="brandLogoImage" fitWidth="66" fitHeight="66"
+                                           preserveRatio="true" smooth="true" onMouseClicked="#showHome"
+                                           accessibleText="LVT Maison logo" styleClass="brand-logo-image"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="HOME" onAction="#showHome" styleClass="top-link"/>
+                                <Button text="THE COLLECTION" onAction="#showCollection" styleClass="top-link"/>
+                                <Button text="MY ORDERS" onAction="#showMyOrders" styleClass="top-link"/>
+                                <Button text="MY ACCOUNT" onAction="#showMyAccount" styleClass="top-link"/>
+                                <Button onAction="#showBag" styleClass="bag-indicator-button" accessibleText="Open shopping bag">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="2" styleClass="bag-indicator">
+                                            <Label text="MY BAG" styleClass="bag-caption"/>
+                                            <Label fx:id="cartCountLabel" text="0" styleClass="bag-count"/>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="30" styleClass="hero-strip">
+                                <padding><Insets top="30" right="52" bottom="30" left="52"/></padding>
+                                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                    <Label text="MADE WITH LOVE · SERVED WITH ELEGANCE" styleClass="hero-eyebrow"/>
+                                    <Label text="A little sweetness, for your sweetest moments." styleClass="hero-title"/>
+                                    <Label text="Discover the signature collection of LVT Maison — handcrafted pastries, freshly baked for you every day." styleClass="hero-description"/>
+                                    <Button text="EXPLORE OUR MENU  ↓" onAction="#showCollection" styleClass="hero-button"/>
+                                </VBox>
+                                <ImageView fx:id="heroLogoImage" fitWidth="158" fitHeight="158"
+                                           preserveRatio="true" smooth="true" accessibleText="LVT Maison emblem"
+                                           styleClass="hero-logo-image"/>
+                            </HBox>
+                            <HBox alignment="CENTER" styleClass="service-ribbon" spacing="34">
+                                <Label text="✧  FRESHLY BAKED DAILY" styleClass="service-text"/>
+                                <Label text="✧  HANDCRAFTED WITH CARE" styleClass="service-text"/>
+                                <Label text="✧  A GIFT FOR EVERY MOMENT" styleClass="service-text"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+                    <center>
+                        <StackPane fx:id="pageStack">
+                            <VBox fx:id="homePage" spacing="0">
+                                <StackPane fx:id="homeBannerFrame" styleClass="home-banner-frame">
+                                    <ImageView fx:id="homeBannerImage" preserveRatio="true" smooth="true" mouseTransparent="true"/>
+                                    <Label fx:id="homeBannerFallback" text="LVT MAISON  ·  FRESHLY BAKED EVERY DAY" styleClass="home-banner-fallback" visible="false" managed="false"/>
+                                </StackPane>
+                                <HBox spacing="22" styleClass="main-content">
+                                    <padding><Insets top="25" right="30" bottom="28" left="30"/></padding>
+                                    <VBox spacing="12" prefWidth="172" styleClass="category-panel">
+                                        <Label text="DISCOVER" styleClass="section-eyebrow"/>
+                                        <Label text="Our Menu" styleClass="category-heading"/>
+                                        <Separator styleClass="gold-separator"/>
+                                        <Button text="All pastries" onAction="#showAll" styleClass="category-button"/>
+                                        <Button text="Sponge cakes" onAction="#showSponge" styleClass="category-button"/>
+                                        <Button text="Cheesecakes" onAction="#showCheesecake" styleClass="category-button"/>
+                                        <Button text="Croissants" onAction="#showCroissant" styleClass="category-button"/>
+                                        <Button text="Milk breads" onAction="#showBread" styleClass="category-button"/>
+                                        <Button text="Cookies" onAction="#showCookies" styleClass="category-button"/>
+                                        <Button text="Muffins" onAction="#showMuffins" styleClass="category-button"/>
+                                        <Button text="Tarts" onAction="#showTarts" styleClass="category-button"/>
+                                        <Region VBox.vgrow="ALWAYS"/>
+                                        <VBox styleClass="sidebar-note" spacing="5"><Label text="A little note" styleClass="note-heading"/><Label text="Baked fresh. Shared with love." styleClass="category-note" wrapText="true" minWidth="0"/></VBox>
+                                    </VBox>
+                                    <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="catalog-area">
+                                        <HBox alignment="CENTER_LEFT" spacing="12"><VBox spacing="3"><Label text="THE LVT MAISON COLLECTION" styleClass="section-eyebrow"/><Label text="A little sweetness for every day" styleClass="page-title"/></VBox><Region HBox.hgrow="ALWAYS"/><Button text="VIEW ALL 33  →" onAction="#showCollection" styleClass="hero-button"/></HBox>
+                                        <FlowPane fx:id="productGrid" hgap="15" vgap="17" prefWrapLength="720" styleClass="product-grid"/>
+                                    </VBox>
+                                    <VBox spacing="12" prefWidth="245" styleClass="cart-panel">
+                                        <Label text="YOUR LITTLE TREATS" styleClass="section-eyebrow"/><Label text="Shopping bag" styleClass="cart-heading"/><Separator styleClass="gold-separator"/>
+                                        <ScrollPane fx:id="collectionCartScroll" fitToWidth="true" prefHeight="330" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" styleClass="cart-scroll"><content><VBox fx:id="collectionCartItemsBox" spacing="10"/></content></ScrollPane>
+                                        <Separator styleClass="gold-separator"/>
+                                        <HBox alignment="CENTER_LEFT"><Label text="Subtotal" styleClass="subtotal-label"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="collectionCartTotalLabel" text="₫0" styleClass="subtotal-value"/></HBox>
+                                        <Button text="CONTINUE TO CHECKOUT  →" onAction="#checkout" styleClass="checkout-button" maxWidth="Infinity"/><Label text="Final quantities are subject to stock availability." styleClass="cart-footnote" wrapText="true"/><Label text="A beautiful treat is just a few clicks away." styleClass="cart-footnote" wrapText="true"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            <VBox fx:id="collectionPage" visible="false" managed="false" spacing="0" styleClass="collection-page">
+                                <HBox alignment="CENTER_LEFT" styleClass="collection-hero" spacing="20"><padding><Insets top="28" right="48" bottom="28" left="48"/></padding><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="THE ART OF EVERYDAY INDULGENCE" styleClass="hero-eyebrow"/><Label text="Our Collection" styleClass="collection-title"/><Label text="A carefully crafted selection of little pleasures, made fresh and served with love." styleClass="collection-subtitle"/></VBox><VBox alignment="CENTER" styleClass="collection-stamp"><Label text="33" styleClass="stamp-number"/><Label text="SIGNATURE
+TREATS" styleClass="stamp-caption"/></VBox></HBox>
+                                <HBox alignment="CENTER" spacing="12" styleClass="collection-intro"><Label text="EXPLORE THE COLLECTION" styleClass="section-eyebrow"/><Region HBox.hgrow="ALWAYS"/><Label text="33 handcrafted favourites · LVT Maison" styleClass="collection-count"/></HBox>
+                                <VBox spacing="14" styleClass="collection-content">
+                                    <VBox spacing="8" styleClass="category-carousel-section">
+                                        <HBox alignment="CENTER_LEFT" spacing="10">
+                                            <Label text="FIND YOUR FAVOURITE" styleClass="section-eyebrow"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Label text="SWIPE TO EXPLORE  →" styleClass="carousel-hint"/>
+                                        </HBox>
+                                        <ScrollPane fx:id="categorySliderScroll" fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" styleClass="category-slider-scroll">
+                                            <content><HBox fx:id="categorySlider" alignment="CENTER_LEFT" spacing="12" styleClass="category-slider"/></content>
+                                        </ScrollPane>
+                                    </VBox>
+                                    <HBox spacing="18" styleClass="collection-lower-content">
+                                        <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="catalog-area">
+                                            <HBox alignment="CENTER_LEFT" spacing="12"><VBox spacing="3"><Label text="FRESH FROM OUR KITCHEN" styleClass="section-eyebrow"/><Label fx:id="pageTitleLabel" text="All Signature Pastries" styleClass="page-title"/></VBox><Region HBox.hgrow="ALWAYS"/><TextField fx:id="searchField" promptText="Search name or product code..." styleClass="search-field" prefWidth="240"/></HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="catalog-filter-bar">
+                                                <ComboBox fx:id="ingredientFilter" promptText="Ingredient" prefWidth="145" styleClass="catalog-filter-control"/>
+                                                <TextField fx:id="minPriceField" promptText="Min ₫" prefWidth="78" styleClass="catalog-filter-control"/>
+                                                <Label text="—" styleClass="filter-dash"/>
+                                                <TextField fx:id="maxPriceField" promptText="Max ₫" prefWidth="78" styleClass="catalog-filter-control"/>
+                                                <Button text="RESET" onAction="#resetFilters" styleClass="filter-reset-button"/>
+                                                <Region HBox.hgrow="ALWAYS"/><Label fx:id="filterCountLabel" text="33 / 33 pastries" styleClass="filter-count-label"/>
+                                            </HBox>
+                                            <FlowPane fx:id="collectionGrid" hgap="15" vgap="17" styleClass="product-grid"/>
+                                        </VBox>
+                                        <VBox spacing="12" prefWidth="245" styleClass="cart-panel">
+                                            <Label text="YOUR LITTLE TREATS" styleClass="section-eyebrow"/><Label text="Shopping bag" styleClass="cart-heading"/><Separator styleClass="gold-separator"/>
+                                            <ScrollPane fx:id="mainCartScroll" fitToWidth="true" prefHeight="330" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" styleClass="cart-scroll"><content><VBox fx:id="cartItemsBox" spacing="10"/></content></ScrollPane>
+                                            <Separator styleClass="gold-separator"/>
+                                            <HBox alignment="CENTER_LEFT"><Label text="Subtotal" styleClass="subtotal-label"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="cartTotalLabel" text="₫0" styleClass="subtotal-value"/></HBox>
+                                            <Button text="CONTINUE TO CHECKOUT  →" onAction="#checkout" styleClass="checkout-button" maxWidth="Infinity"/><Label text="Final quantities are subject to stock availability." styleClass="cart-footnote" wrapText="true"/><Label text="A beautiful treat is just a few clicks away." styleClass="cart-footnote" wrapText="true"/>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+                            <VBox fx:id="ordersPage" visible="false" managed="false" spacing="0" styleClass="orders-page">
+                                <VBox spacing="9" styleClass="orders-page-hero">
+                                    <Label text="LVT MAISON  ·  YOUR MAISON MOMENTS" styleClass="section-eyebrow"/>
+                                    <Label text="My Order History" styleClass="orders-page-heading"/>
+                                    <Label text="A little history of your treats, all in one place." styleClass="orders-page-subtitle"/>
+                                </VBox>
+                                <VBox spacing="16" styleClass="orders-page-content">
+                                    <HBox alignment="CENTER_LEFT" spacing="12">
+                                        <VBox spacing="4">
+                                            <Label text="YOUR ORDERS" styleClass="section-eyebrow"/>
+                                            <Label text="Every order, every sweet moment." styleClass="orders-page-section-title"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="← BACK TO SHOP" onAction="#showHome" styleClass="orders-back-button"/>
+                                    </HBox>
+                                    <VBox fx:id="ordersListBox" spacing="14" styleClass="orders-list"/>
+                                </VBox>
+                            </VBox>
+                            <VBox fx:id="accountPage" visible="false" managed="false" spacing="0" styleClass="account-page">
+                                <VBox spacing="9" styleClass="account-page-hero">
+                                    <Label text="LVT MAISON  ·  YOUR PERSONAL MAISON" styleClass="section-eyebrow"/>
+                                    <Label text="My Maison Account" styleClass="orders-page-heading"/>
+                                    <Label text="A personal space for the little details that make every visit yours." styleClass="orders-page-subtitle"/>
+                                </VBox>
+                                <VBox spacing="22" styleClass="account-page-content">
+                                    <HBox alignment="CENTER_LEFT" spacing="12">
+                                        <VBox spacing="4">
+                                            <Label text="PERSONAL DETAILS" styleClass="section-eyebrow"/>
+                                            <Label text="Your account, beautifully in order." styleClass="orders-page-section-title"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="← BACK TO SHOP" onAction="#showHome" styleClass="orders-back-button"/>
+                                    </HBox>
+                                    <HBox spacing="24" alignment="TOP_LEFT" styleClass="account-layout">
+                                        <VBox alignment="CENTER" spacing="12" styleClass="account-profile-card">
+                                            <StackPane styleClass="account-avatar">
+                                                <ImageView fx:id="accountLogoImage" fitWidth="86" fitHeight="86"
+                                                           preserveRatio="true" smooth="true" accessibleText="LVT Maison logo"/>
+                                            </StackPane>
+                                            <Label text="MAISON MEMBER" styleClass="account-member-label"/>
+                                            <Label text="Welcome to LVT Maison" styleClass="account-member-name"/>
+                                            <Label text="Your moments, your little indulgences." wrapText="true" styleClass="account-member-note"/>
+                                        </VBox>
+                                        <VBox spacing="18" HBox.hgrow="ALWAYS" styleClass="account-details-card">
+                                            <VBox spacing="5"><Label text="YOUR DETAILS" styleClass="section-eyebrow"/><Label text="Keep your contact information close at hand." styleClass="account-details-intro"/></VBox>
+                                            <GridPane hgap="18" vgap="16" styleClass="account-form-grid">
+                                                <columnConstraints><ColumnConstraints minWidth="130" prefWidth="150"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                                                <Label text="FULL NAME" styleClass="account-field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                                <TextField fx:id="accountNameField" text="Guest Customer" editable="false" styleClass="account-field" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                                <Label text="PHONE NUMBER" styleClass="account-field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                                <TextField fx:id="accountPhoneField" promptText="Enter your phone number" editable="false" styleClass="account-field" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                                <Label text="EMAIL ADDRESS" styleClass="account-field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                                <TextField fx:id="accountEmailField" promptText="Enter your email address" editable="false" styleClass="account-field" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                            </GridPane>
+                                            <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="account-actions">
+                                                <Label fx:id="accountStatusLabel" text="Your profile is currently in view mode." wrapText="true" styleClass="account-footnote" HBox.hgrow="ALWAYS"/>
+                                                <Button fx:id="accountCancelButton" text="CANCEL" onAction="#cancelAccountEdit" visible="false" managed="false" styleClass="account-secondary-button"/>
+                                                <Button fx:id="accountSaveButton" text="SAVE CHANGES" onAction="#saveAccountProfile" visible="false" managed="false" styleClass="account-save-button"/>
+                                                <Button fx:id="accountEditButton" text="EDIT PROFILE" onAction="#enableAccountEdit" styleClass="account-save-button"/>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+                        </StackPane>
+                    </center>
+                    <bottom>
+                        <HBox alignment="CENTER" styleClass="footer">
+                            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+                            <Label text="LVT MAISON  ✦  VINTAGE FRENCH PÂTISSERIE  ✦  MADE WITH CARE" styleClass="footer-text"/>
+                        </HBox>
+                    </bottom>
+                </BorderPane>
+            </content>
+        </ScrollPane>
+        <StackPane fx:id="welcomeOverlay" styleClass="welcome-overlay">
+            <VBox alignment="CENTER" spacing="22" styleClass="welcome-card">
+                <ImageView fx:id="welcomePosterImage" fitWidth="760" fitHeight="570"
+                           preserveRatio="true" smooth="true" mouseTransparent="true"/>
+                <Label fx:id="posterPlaceholderLabel" text="LVT MAISON" styleClass="poster-placeholder-title"/>
+                <Button text="ENTER THE MAISON  →" onAction="#enterMaison" styleClass="welcome-enter-button"/>
+            </VBox>
+        </StackPane>
+    </children>
+</StackPane>
+
+
+

@@ -1,0 +1,235 @@
+
+/* ==========================================
+   LVT MAISON
+   VINTAGE FRENCH PATISSERIE
+   LOGIN INTERFACE
+   Matching Cashier Dashboard
+   ========================================== */
+
+/* GLOBAL */
+
+.root {
+    -fx-font-family: "Avenir Next";
+    -fx-background-color: #F4E8D9;
+}
+
+.page-shell {
+    -fx-background-color: #F4E8D9;
+}
+
+/* ==========================================
+   LEFT BRAND PANEL
+   ========================================== */
+
+.brand-panel {
+    -fx-background-color: #3A1118;
+
+    -fx-background-image:
+            url("images/maison-background.png");
+
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+/* BRAND */
+
+.brand-monogram {
+    -fx-font-family: "Didot";
+    -fx-font-size: 64px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #E8D4B5;
+}
+
+.brand-name {
+    -fx-font-family: "Didot";
+    -fx-font-size: 30px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FFF8EE;
+}
+
+.brand-subtitle {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #DCC5A5;
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+.hero-eyebrow {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C5A574;
+}
+
+.hero-title {
+    -fx-font-family: "Baskerville";
+    -fx-font-size: 48px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FFF8EE;
+    -fx-line-spacing: 7px;
+}
+
+.gold-line {
+    -fx-background-color: #B99A70;
+    -fx-min-height: 1px;
+    -fx-max-height: 1px;
+    -fx-pref-width: 65px;
+}
+
+.hero-description {
+    -fx-font-family: "Baskerville";
+    -fx-font-size: 15px;
+    -fx-text-fill: #F0E4D5;
+    -fx-line-spacing: 5px;
+}
+
+.brand-footer {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #DCC5A5;
+}
+
+/* ==========================================
+   RIGHT PANEL
+   ========================================== */
+
+.form-panel {
+    -fx-background-color: #F4E8D9;
+    -fx-padding: 40px;
+    -fx-alignment: center;
+}
+
+/* LOGIN FORM */
+
+.login-content {
+    -fx-pref-width: 390px;
+    -fx-max-width: 390px;
+}
+
+/* ==========================================
+   HEADING
+   ========================================== */
+
+.form-eyebrow {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #947A5E;
+}
+
+.form-title {
+    -fx-font-family: "Baskerville";
+    -fx-font-size: 37px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #3A1118;
+    -fx-line-spacing: 6px;
+}
+
+.form-description {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+    -fx-text-fill: #897766;
+}
+
+/* ==========================================
+   INPUT FIELDS
+   ========================================== */
+
+.field-label {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #493126;
+}
+
+.input-field {
+    -fx-background-color: #FFFAF2;
+    -fx-border-color: #E5D4BF;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+
+    -fx-padding: 0 15px;
+
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+    -fx-text-fill: #493126;
+    -fx-prompt-text-fill: #B4A596;
+}
+
+.input-field:focused {
+    -fx-border-color: #94734F;
+    -fx-background-color: #FFFFFF;
+}
+
+/* ==========================================
+   CHECKBOX & HYPERLINK
+   ========================================== */
+
+.remember-check {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-text-fill: #796858;
+}
+
+.remember-check .box {
+    -fx-background-color: #FFFAF2;
+    -fx-border-color: #CDBDAA;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.remember-check:selected .mark {
+    -fx-background-color: #3A1118;
+}
+
+.forgot-link {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-text-fill: #8B7254;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+.forgot-link:hover {
+    -fx-text-fill: #3A1118;
+    -fx-underline: true;
+}
+
+/* ==========================================
+   SIGN IN BUTTON
+   ========================================== */
+
+.sign-in-button {
+    -fx-background-color: #3A1118;
+    -fx-background-radius: 5px;
+
+    -fx-text-fill: #FFF8EE;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+}
+
+.sign-in-button:hover {
+    -fx-background-color: #54232B;
+}
+
+.sign-in-button:pressed {
+    -fx-background-color: #2B0C12;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.security-note {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 9px;
+    -fx-text-fill: #947A5E;
+}
