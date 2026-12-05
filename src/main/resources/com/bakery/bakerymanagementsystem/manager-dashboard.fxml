@@ -132,6 +132,10 @@
 
                 <Region VBox.vgrow="ALWAYS"/>
 
+                <Button fx:id="managerLogoutButton" text="LOG OUT" onAction="#handleLogout" maxWidth="Infinity"
+                        style="-fx-background-color: #3B1E1A; -fx-text-fill: #F5EFE6; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 18; -fx-cursor: hand;"/>
+
+
 
 
 

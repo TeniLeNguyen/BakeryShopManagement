@@ -115,6 +115,8 @@ public class ManagerDashboardController {
     @FXML private Button membershipButton;
     @FXML private Button revenueButton;
     @FXML private Button reportsButton;
+    @FXML private Button managerLogoutButton;
+
 
 
 
@@ -3884,6 +3886,20 @@ public class ManagerDashboardController {
                 2
         );
     }
+
+    @FXML private void handleLogout() {
+        try {
+            bus.AuthBUS.currentUser = null;
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("hello-view.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage stage = (javafx.stage.Stage) managerLogoutButton.getScene().getWindow();
+            stage.setScene(new javafx.scene.Scene(root));
+            stage.setMaximized(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }
 
 

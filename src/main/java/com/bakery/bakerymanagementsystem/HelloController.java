@@ -62,6 +62,7 @@ public class HelloController {
                     .getScene().getWindow();
 
             stage.setScene(scene);
+            stage.setMaximized(true);
 
             stage.setTitle(
                     AuthBUS.isCustomer()

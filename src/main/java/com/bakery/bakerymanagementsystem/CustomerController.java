@@ -67,6 +67,7 @@ public class CustomerController {
     @FXML private Button accountEditButton;
     @FXML private Button accountSaveButton;
     @FXML private Button accountCancelButton;
+    @FXML private Button customerLogoutButton;
     @FXML private Label accountStatusLabel;
     @FXML private VBox ordersListBox;
     @FXML private TextField searchField;
@@ -154,11 +155,11 @@ public class CustomerController {
             storefrontScroll.setManaged(true);
         }
         if (welcomeOverlay != null) {
-            welcomeOverlay.setVisible(true);
-            welcomeOverlay.setManaged(true);
-            welcomeOverlay.setStyle("-fx-background-color: transparent;");
-            welcomeOverlay.setPickOnBounds(false);
+            welcomeOverlay.setVisible(false);
+            welcomeOverlay.setManaged(false);
+            welcomeOverlay.setMouseTransparent(true);
         }
+
         refreshCart();
         if (searchField != null) searchField.textProperty().addListener((obs, oldValue, newValue) -> renderProducts());
         if (ingredientFilter != null) {
@@ -168,6 +169,8 @@ public class CustomerController {
         }
         if (minPriceField != null) minPriceField.textProperty().addListener((obs, oldValue, newValue) -> renderProducts());
         if (maxPriceField != null) maxPriceField.textProperty().addListener((obs, oldValue, newValue) -> renderProducts());
+
+
     }
 
 
@@ -1687,5 +1690,19 @@ public class CustomerController {
         Product copy() { return new Product(id, name, category, price); }
         Product copyWithQuantity() { Product copy = copy(); copy.quantity = quantity; return copy; }
     }
+
+    @FXML private void handleLogout() {
+        try {
+            AuthBUS.currentUser = null;
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("hello-view.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage stage = (javafx.stage.Stage) pageStack.getScene().getWindow();
+            stage.setScene(new javafx.scene.Scene(root));
+            stage.setMaximized(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
+
 
