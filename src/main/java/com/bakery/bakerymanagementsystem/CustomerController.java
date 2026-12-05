@@ -168,6 +168,20 @@ public class CustomerController {
         }
         if (minPriceField != null) minPriceField.textProperty().addListener((obs, oldValue, newValue) -> renderProducts());
         if (maxPriceField != null) maxPriceField.textProperty().addListener((obs, oldValue, newValue) -> renderProducts());
+
+        javafx.application.Platform.runLater(() -> {
+            if (welcomeOverlay != null) {
+                welcomeOverlay.setVisible(true);
+                welcomeOverlay.setManaged(true);
+                welcomeOverlay.toFront();
+                if (welcomeOverlay.getParent() instanceof javafx.scene.Parent parent) {
+                    parent.applyCss();
+                    parent.layout();
+                }
+                welcomeOverlay.requestFocus();
+            }
+        });
+
     }
 
 
@@ -223,13 +237,12 @@ public class CustomerController {
     private void loadWelcomePoster() {
         if (welcomePosterImage == null || welcomeOverlay == null) return;
 
-
-        welcomeOverlay.setStyle("-fx-background-color: transparent;");
-        welcomeOverlay.setPickOnBounds(false);
         welcomePosterImage.setPreserveRatio(true);
         welcomePosterImage.setSmooth(true);
-        welcomePosterImage.fitWidthProperty().bind(welcomeOverlay.widthProperty().multiply(0.62));
-        welcomePosterImage.fitHeightProperty().bind(welcomeOverlay.heightProperty().multiply(0.72));
+        welcomePosterImage.fitWidthProperty().unbind();
+        welcomePosterImage.fitHeightProperty().unbind();
+        welcomePosterImage.setFitWidth(620);
+        welcomePosterImage.setFitHeight(450);
 
 
         URL posterUrl = firstExistingResource(
@@ -1687,5 +1700,26 @@ public class CustomerController {
         Product copy() { return new Product(id, name, category, price); }
         Product copyWithQuantity() { Product copy = copy(); copy.quantity = quantity; return copy; }
     }
+
+    @FXML
+    private void handleLogout() {
+        new AuthBUS(userDAO).logout();
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("hello-view.fxml")
+            );
+            javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
+
+            javafx.stage.Stage stage = (javafx.stage.Stage) (
+                    productGrid.getScene().getWindow()
+            );
+            stage.setScene(scene);
+            stage.setTitle("LVT Maison | Sign In");
+            stage.show();
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
 

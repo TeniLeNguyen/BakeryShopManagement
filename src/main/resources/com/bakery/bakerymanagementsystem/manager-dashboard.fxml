@@ -132,7 +132,10 @@
 
                 <Region VBox.vgrow="ALWAYS"/>
 
-
+                <Button text="   ⎋   Log Out"
+                        maxWidth="Infinity"
+                        onAction="#handleLogout"
+                        styleClass="nav-item"/>
 
 
                 <VBox styleClass="sidebar-footer" spacing="5">

@@ -170,6 +170,7 @@ TREATS" styleClass="stamp-caption"/></VBox></HBox>
                                             <Label text="MAISON MEMBER" styleClass="account-member-label"/>
                                             <Label text="Welcome to LVT Maison" styleClass="account-member-name"/>
                                             <Label text="Your moments, your little indulgences." wrapText="true" styleClass="account-member-note"/>
+                                            <Button text="LOG OUT" onAction="#handleLogout" styleClass="account-secondary-button" maxWidth="Infinity"/>
                                         </VBox>
                                         <VBox spacing="18" HBox.hgrow="ALWAYS" styleClass="account-details-card">
                                             <VBox spacing="5"><Label text="YOUR DETAILS" styleClass="section-eyebrow"/><Label text="Keep your contact information close at hand." styleClass="account-details-intro"/></VBox>

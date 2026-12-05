@@ -1904,20 +1904,6 @@ public class ManagerDashboardController {
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     // ------------------------------------------
     // REVENUE ANALYTICS
     // ------------------------------------------
@@ -1939,7 +1925,6 @@ public class ManagerDashboardController {
         java.time.format.DateTimeFormatter dayFmt =
                 java.time.format.DateTimeFormatter.ofPattern("EEE, dd/MM", Locale.ENGLISH);
 
-        // 1. Lấy map category từ danh sách bánh thật trong DB
         Map<String, String> cakeCategoryMap = new HashMap<>();
         if (AuthBUS.isCashier()) {
             List<Cake> menu = cakeBUS.getMenu();
@@ -1951,7 +1936,6 @@ public class ManagerDashboardController {
             }
         }
 
-        // 2. Tính tổng doanh thu, số đơn, doanh thu từng ngày (7 ngày gần nhất) và doanh thu theo category từ DB
         double[] dailyValues = new double[7];
         double totalRevenue7Days = 0;
         int paidCount7Days = 0;
@@ -1984,7 +1968,6 @@ public class ManagerDashboardController {
             }
         }
 
-        // 3. Cập nhật 4 thẻ KPI của trang Revenue Analytics
         if (revenueTotalValue != null) {
             revenueTotalValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", totalRevenue7Days));
         }
@@ -1999,7 +1982,6 @@ public class ManagerDashboardController {
             revenueRefundValue.setText("₫" + String.format(Locale.ROOT, "%,.0f", cancelledTotal7Days));
         }
 
-        // 4. Vẽ 7 thanh doanh thu với màu nâu
         double maxVal = 1.0;
         for (double v : dailyValues) {
             if (v > maxVal) maxVal = v;
@@ -2030,7 +2012,6 @@ public class ManagerDashboardController {
             revenueBarsContainer.getChildren().add(row);
         }
 
-        // 5. Product contribution
         if (revenueCategoryContainer != null) {
             if (categoryTotals.isEmpty() || totalRevenue7Days <= 0) {
                 addRevenueBreakdown(revenueCategoryContainer, new String[][]{{"No paid orders in last 7 days", "0%"}});
@@ -2047,7 +2028,6 @@ public class ManagerDashboardController {
             }
         }
 
-        // 6. Payment methods
         if (revenuePaymentContainer != null) {
             addRevenueBreakdown(revenuePaymentContainer, new String[][]{
                     {"Counter / POS Settlement", "100%"}
@@ -3884,6 +3864,28 @@ public class ManagerDashboardController {
                 2
         );
     }
+
+    @FXML
+    private void handleLogout() {
+        new AuthBUS(userDAO).logout();
+
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("hello-view.fxml")
+            );
+            javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
+
+            javafx.stage.Stage stage = (javafx.stage.Stage) (
+            root.getScene().getWindow()
+            );
+            stage.setScene(scene);
+            stage.setTitle("LVT Maison | Sign In");
+            stage.show();
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
 
 

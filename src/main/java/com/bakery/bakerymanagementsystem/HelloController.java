@@ -58,18 +58,19 @@ public class HelloController {
 
             Scene scene = new Scene(loader.load());
 
-            Stage stage = (Stage) usernameField
-                    .getScene().getWindow();
+            Stage loginStage = (Stage) usernameField.getScene().getWindow();
 
-            stage.setScene(scene);
-
-            stage.setTitle(
+            Stage mainStage = new Stage();
+            mainStage.setScene(scene);
+            mainStage.setTitle(
                     AuthBUS.isCustomer()
                             ? "LVT Maison | Customer"
                             : "LVT Maison | Cashier"
             );
+            mainStage.setMaximized(true);
+            mainStage.show();
 
-            stage.show();
+            loginStage.close();
 
         } catch (IOException | RuntimeException e) {
             e.printStackTrace();
