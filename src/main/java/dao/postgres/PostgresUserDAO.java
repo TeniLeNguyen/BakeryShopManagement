@@ -15,8 +15,7 @@ import java.util.List;
 
 public class PostgresUserDAO implements IUserDAO {
     private static final String COLUMNS =
-            "user_id, username, role, full_name, phone, loyalty_points, shift";
-
+            "user_id, username, role, full_name, phone, email, loyalty_points, shift";
     // the password is verified inside PostgreSQL (bcrypt), it never comes back to Java
     private static final String LOGIN_SQL =
             "SELECT " + COLUMNS + " FROM users "
@@ -91,10 +90,12 @@ public class PostgresUserDAO implements IUserDAO {
         String username = rs.getString("username");
         String fullName = rs.getString("full_name");
         String phone = rs.getString("phone");
-        if (role == Role.CASHIER) {
-            return new Cashier(id, username, null, fullName, phone, rs.getString("shift"));
-        }
-        return new Customer(id, username, null, fullName, phone, rs.getInt("loyalty_points"));
+        String email = rs.getString("email");
+        User user = (role == Role.CASHIER)
+                ? new Cashier(id, username, null, fullName, phone, rs.getString("shift"))
+                : new Customer(id, username, null, fullName, phone, rs.getInt("loyalty_points"));
+        user.setEmail(email);
+        return user;
     }
 
     private static final String UPDATE_PROFILE_SQL =
@@ -107,6 +108,23 @@ public class PostgresUserDAO implements IUserDAO {
             ps.setString(1, fullName);
             ps.setString(2, phone);
             ps.setInt(3, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            DBConnection.logError("updateUserProfile", e);
+            return false;
+        }
+    }
+
+    private static final String UPDATE_PROFILE_WITH_EMAIL_SQL =
+            "UPDATE users SET full_name = ?, phone = ?, email = ? WHERE user_id = ?";
+
+    public boolean updateUserProfile(int userId, String fullName, String phone, String email) {
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(UPDATE_PROFILE_WITH_EMAIL_SQL)) {
+            ps.setString(1, fullName);
+            ps.setString(2, phone);
+            ps.setString(3, (email == null || email.isBlank()) ? null : email.trim());
+            ps.setInt(4, userId);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             DBConnection.logError("updateUserProfile", e);
