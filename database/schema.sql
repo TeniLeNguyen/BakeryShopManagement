@@ -76,3 +76,4 @@ CREATE TABLE order_items (
 CREATE INDEX idx_orders_customer ON orders(customer_id);
 CREATE INDEX idx_orders_status   ON orders(status);
 CREATE INDEX idx_orders_paid_at  ON orders(paid_at);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(100);

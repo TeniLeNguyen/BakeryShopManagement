@@ -87,4 +87,12 @@ public class CakeBUS {
                 .filter(c -> c.getStock() <= threshold)
                 .collect(Collectors.toList());
     }
+
+    // Use case (Cashier): Update cake stock quantity
+    public boolean updateStock(int cakeId, int newStock) {
+        if (cakeId <= 0 || newStock < 0) {
+            return false;
+        }
+        return cakeDAO.updateStock(cakeId, newStock);
+    }
 }

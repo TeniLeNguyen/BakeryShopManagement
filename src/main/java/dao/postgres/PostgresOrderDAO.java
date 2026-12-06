@@ -43,6 +43,22 @@ public class PostgresOrderDAO implements IOrderDAO {
           + "paid_at = CASE WHEN ?::text = 'PAID' THEN NOW() ELSE paid_at END "
           + "WHERE order_id = ?";
 
+
+    private static final String ADD_LOYALTY_POINTS =
+            "UPDATE users SET loyalty_points = loyalty_points + COALESCE(("
+                    + "  SELECT SUM(oi.quantity * CASE "
+                    + "    WHEN cat.name ILIKE '%Sponge%' OR cat.name ILIKE '%Cheesecake%' THEN 3 "
+                    + "    WHEN cat.name ILIKE '%Croissant%' OR cat.name ILIKE '%Muffin%' OR cat.name ILIKE '%Tart%' THEN 2 "
+                    + "    ELSE 1 "
+                    + "  END) "
+                    + "  FROM order_items oi "
+                    + "  JOIN cakes c ON c.cake_id = oi.cake_id "
+                    + "  JOIN categories cat ON cat.category_id = c.category_id "
+                    + "  WHERE oi.order_id = ?"
+                    + "), 0) "
+                    + "WHERE user_id = (SELECT customer_id FROM orders WHERE order_id = ?)";
+
+
     private static final String REVENUE_BY_DAY =
             "SELECT paid_at::date AS day, SUM(total_amount) AS revenue FROM orders "
           + "WHERE status = 'PAID' AND paid_at >= ? AND paid_at < ? "
@@ -185,7 +201,16 @@ public class PostgresOrderDAO implements IOrderDAO {
             ps.setString(3, status.name());
             ps.setString(4, status.name());
             ps.setInt(5, orderId);
-            return ps.executeUpdate() == 1;
+
+            boolean updated = ps.executeUpdate() == 1;
+            if (updated && status == OrderStatus.PAID) {
+                try (PreparedStatement ptsPs = conn.prepareStatement(ADD_LOYALTY_POINTS)) {
+                    ptsPs.setInt(1, orderId);
+                    ptsPs.setInt(2, orderId);
+                    ptsPs.executeUpdate();
+                }
+            }
+            return updated;
         } catch (SQLException e) {
             DBConnection.logError("updateOrderStatus", e);
             return false;

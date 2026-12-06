@@ -1095,6 +1095,8 @@ public class ManagerDashboardController {
         dashboardPage.setVisible(true);
         dashboardPage.setManaged(true);
         setActiveNavigation(dashboardButton);
+        updateDashboardKpis();
+        updateDashboardLowerPanels();
     }
 
 
@@ -2227,10 +2229,17 @@ public class ManagerDashboardController {
                     String tier = c.getLoyaltyPoints() >= 1000 ? "Diamond"
                             : c.getLoyaltyPoints() >= 500 ? "Gold"
                             : c.getLoyaltyPoints() >= 200 ? "Silver" : "Standard";
+
+                    String emailDisplay = (c.getEmail() != null && !c.getEmail().isBlank())
+                            ? c.getEmail()
+                            : ((c.getUsername() != null && !c.getUsername().isBlank())
+                            ? (c.getUsername().contains("@") ? c.getUsername() : c.getUsername().toLowerCase(Locale.ROOT) + "@lvtmaison.com")
+                            : "customer@lvtmaison.com");
+
                     customerRecords.add(new CustomerRecord(
                             String.format(Locale.ROOT, "C%03d", c.getId()),
                             c.getFullName(),
-                            c.getUsername() != null ? c.getUsername() : "—",
+                            emailDisplay,
                             c.getPhone() != null ? c.getPhone() : "—",
                             tier,
                             c.getLoyaltyPoints(),
@@ -2880,8 +2889,20 @@ public class ManagerDashboardController {
                     showInventoryMessage("Quantity must be zero or greater.");
                     return;
                 }
+
+                // Save to PostgreSQL via CakeBUS (3-Tier MVC)
+                if (AuthBUS.isCashier() && item.code != null && item.code.startsWith("CAKE-")) {
+                    int cakeId = Integer.parseInt(item.code.replace("CAKE-", "").trim());
+                    boolean saved = cakeBUS.updateStock(cakeId, (int) Math.round(newQuantity));
+                    if (!saved) {
+                        showInventoryMessage("Could not update stock in database.");
+                        return;
+                    }
+                }
+
                 item.quantity = newQuantity;
                 refreshInventory();
+                updateDashboardLowerPanels();
             } catch (NumberFormatException ex) {
                 showInventoryMessage("Please enter a valid number.");
             }

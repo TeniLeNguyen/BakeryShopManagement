@@ -41,4 +41,19 @@ public class AuthBUS {
     public static boolean isCustomer() {
         return currentUser != null && currentUser.getRole() == Role.CUSTOMER;
     }
+
+    public boolean updateProfile(String fullName, String phone, String email) {
+        if (currentUser == null || fullName == null || fullName.trim().isEmpty()) {
+            return false;
+        }
+        boolean updated = (userDAO instanceof dao.postgres.PostgresUserDAO pgUserDAO)
+                ? pgUserDAO.updateUserProfile(currentUser.getId(), fullName.trim(), phone, email)
+                : userDAO.updateUserProfile(currentUser.getId(), fullName.trim(), phone);
+        if (updated) {
+            currentUser.setFullName(fullName.trim());
+            currentUser.setPhone(phone);
+            currentUser.setEmail(email);
+        }
+        return updated;
+    }
 }

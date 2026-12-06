@@ -86,7 +86,7 @@
                                         <ScrollPane fx:id="collectionCartScroll" fitToWidth="true" prefHeight="330" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" styleClass="cart-scroll"><content><VBox fx:id="collectionCartItemsBox" spacing="10"/></content></ScrollPane>
                                         <Separator styleClass="gold-separator"/>
                                         <HBox alignment="CENTER_LEFT"><Label text="Subtotal" styleClass="subtotal-label"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="collectionCartTotalLabel" text="₫0" styleClass="subtotal-value"/></HBox>
-                                        <Button text="CONTINUE TO CHECKOUT  →" onAction="#checkout" styleClass="checkout-button" maxWidth="Infinity"/><Label text="Final quantities are subject to stock availability." styleClass="cart-footnote" wrapText="true"/><Label text="A beautiful treat is just a few clicks away." styleClass="cart-footnote" wrapText="true"/>
+                                        <Button text="CONTINUE TO CHECKOUT  →" onAction="#checkout" styleClass="checkout-button" maxWidth="Infinity"/><Label text="A beautiful treat is just a few clicks away." styleClass="cart-footnote" wrapText="true"/>
                                     </VBox>
                                 </HBox>
                             </VBox>

@@ -193,8 +193,13 @@ public class CustomerController {
             if (AuthBUS.currentUser.getPhone() != null) {
                 savedAccountPhone = AuthBUS.currentUser.getPhone();
             }
-            if (AuthBUS.currentUser instanceof Customer c) {
-                savedAccountEmail = "Points: " + c.getLoyaltyPoints();
+            if (AuthBUS.currentUser.getEmail() != null && !AuthBUS.currentUser.getEmail().isBlank()) {
+                savedAccountEmail = AuthBUS.currentUser.getEmail();
+            } else if (savedAccountEmail == null || savedAccountEmail.isBlank() || savedAccountEmail.startsWith("Points:")) {
+                String username = AuthBUS.currentUser.getUsername();
+                savedAccountEmail = (username != null && !username.isBlank())
+                        ? (username.contains("@") ? username : username.toLowerCase(Locale.ROOT) + "@lvtmaison.com")
+                        : "customer@lvtmaison.com";
             }
         }
     }
@@ -1342,15 +1347,15 @@ public class CustomerController {
 
 
         if (AuthBUS.currentUser != null) {
-            boolean ok = userDAO.updateUserProfile(AuthBUS.currentUser.getId(), name, phone);
+            boolean ok = new AuthBUS(userDAO).updateProfile(name, phone, email);
             if (!ok) {
                 showAccountValidationError("Could not save profile to database.", accountNameField);
                 return;
             }
             AuthBUS.currentUser.setFullName(name);
             AuthBUS.currentUser.setPhone(phone);
+            AuthBUS.currentUser.setEmail(email);
         }
-
 
         savedAccountName = name;
         savedAccountPhone = phone;
